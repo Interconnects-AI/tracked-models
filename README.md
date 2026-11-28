@@ -12,6 +12,8 @@ The main tracked model list. These are the core frontier models used in ATOM Pro
 
 A secondary list of models that are tracked but not yet included in the main charts. These are candidates for promotion to `models.csv` in the future. Useful for broader ecosystem analysis, coverage of niche orgs, and filling gaps in existing org catalogs.
 
+**Domain-specific fine-tunes** (such as healthcare/medical, finance, legal, or narrow vertical/task adaptations like `LingSante`, `BioGPT`, `EXAONE-Path`, or `-Extract` variants) belong in `extra_models.csv` rather than `models.csv` so the primary list stays focused on general-purpose core models.
+
 **New orgs in extra list**: AI-MO, AIDC-AI, apple, bigcode, CohereLabs, docling-project, GSAI-ML, h2oai, ibm-research, LGAI-EXAONE, LiquidAI, llm-jp, marin-community, opendatalab, OpenHands, openvla, Salesforce, state-spaces, swiss-ai, TinyLlama, typhoon-ai
 
 **Existing orgs with additional models**: allenai, arcee-ai, google, microsoft, Qwen
@@ -199,6 +201,15 @@ Models intentionally excluded from tracking despite high download counts:
 - **Models released before ChatGPT** (Nov 30, 2022).
 
 ## Changelog
+
+### 2026-11-23
+- Weekly Hugging Face sync
+- Added 8 models to `models.csv`: microsoft, tencent, thinkingmachines
+- Added 17 models to `extra_models.csv`: ATH-MaaS, inclusionAI, microsoft, nvidia, tencent
+- Promoted 16 core LiquidAI `LFM2` and `LFM2.5` checkpoints from `extra_models.csv` to `models.csv` with reviewed parameter metadata, and added a LiquidAI core-model inclusion rule in `policy/model_policy.yml`
+- Added reviewed parameter metadata for the new `models.csv` rows
+- Documented that healthcare and other domain-specific fine-tunes belong in `extra_models.csv`
+- 258 candidates rejected, 12 left for manual review
 
 ### 2026-11-16
 - Weekly Hugging Face sync
