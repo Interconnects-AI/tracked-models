@@ -143,9 +143,14 @@ orgs:
   inclusionAI:
     primary_family_patterns:
       - "^Ling-2\\.6(?:$|[-_])"
-      - "^Ling-3\\.0(?:$|[-_])"
+      - "^Ling-3\\.0(?!.*-(?:Fin|Sante)(?:$|[-_]))(?:$|[-_])"
       - "^Ring-2\\.6(?:$|[-_])"
       - "^LLaDA2\\.0(?:$|[-_])"
+
+    # Domain-specific fine-tunes (e.g. healthcare/finance) go to extra_models.csv.
+    extra_family_patterns:
+      - "^LingSante(?:$|[-_])"
+      - "^Ling-.*-(?:Fin|Sante)(?:$|[-_])"
 
   internlm:
     primary_family_patterns:
