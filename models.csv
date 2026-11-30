@@ -188,6 +188,9 @@ baidu,ERNIE-4.5-VL-424B-A47B-Base-PT,baidu/ERNIE-4.5-VL-424B-A47B-Base-PT
 baidu,ERNIE-4.5-VL-424B-A47B-PT,baidu/ERNIE-4.5-VL-424B-A47B-PT
 baidu,ERNIE-5.5-Flash-Base,baidu/ERNIE-5.5-Flash-Base
 baidu,ERNIE-5.5-Flash-Base-BF16,baidu/ERNIE-5.5-Flash-Base-BF16
+baidu,ERNIE-5.5-Flash-Preview,baidu/ERNIE-5.5-Flash-Preview
+baidu,ERNIE-5.5-Flash-Preview-BF16,baidu/ERNIE-5.5-Flash-Preview-BF16
+baidu,ERNIE-5.5-Flash-Preview-FP8,baidu/ERNIE-5.5-Flash-Preview-FP8
 baidu,Qianfan-OCR,baidu/Qianfan-OCR
 baidu,Qianfan-VL-3B,baidu/Qianfan-VL-3B
 baidu,Qianfan-VL-70B,baidu/Qianfan-VL-70B
