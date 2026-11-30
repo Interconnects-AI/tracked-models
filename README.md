@@ -207,6 +207,7 @@ Models intentionally excluded from tracking despite high download counts:
 - Added 3 models to `models.csv`: baidu
 - Added 1 models to `extra_models.csv`: inclusionAI
 - 211 candidates rejected, 27 left for manual review
+- Added reviewed parameter metadata for the 3 ERNIE 5.5 Flash Preview checkpoints the sync added
 
 ### 2026-11-23
 - Weekly Hugging Face sync

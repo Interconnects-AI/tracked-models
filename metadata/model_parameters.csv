@@ -1765,3 +1765,6 @@ tencent/Hy4-flash,155.5,11.3,true,"Reported backbone total and text active count
 tencent/Hy4-flash-base,155.5,11.3,true,"Reported backbone total and text active count; excludes 63.5B Engram conditional memory, 0.43B ViT, and 0.85B DFly2 draft module."
 tencent/Hy4-flash-FP8,155.5,11.3,true,"Official FP8 checkpoint; reported backbone total and text active count exclude 63.5B Engram conditional memory, 0.43B ViT, and 0.85B DFly2 draft module."
 thinkingmachines/Inkling-2-Mini,26.4,3.4,true,Publisher-reported total and active parameters (5.4B effective active across three looped passes).
+baidu/ERNIE-5.5-Flash-Preview,280,14,true,Publisher-reported total and per-token active count for the FP8 checkpoint with MXFP4 experts; shipped weights also include the DSpark draft head.
+baidu/ERNIE-5.5-Flash-Preview-BF16,280,14,true,Publisher-reported total and per-token active count for the BF16 checkpoint; shipped weights also include the DSpark draft head.
+baidu/ERNIE-5.5-Flash-Preview-FP8,280,14,true,Publisher-reported total and per-token active count for the FP8 checkpoint; shipped weights also include the DSpark draft head.
