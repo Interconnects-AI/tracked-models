@@ -107,6 +107,7 @@ inclusionAI,Duo-1.0-causal-base,inclusionAI/Duo-1.0-causal-base
 inclusionAI,Duo-1.0-distill-quant,inclusionAI/Duo-1.0-distill-quant
 inclusionAI,Duo-1.2-causal-base,inclusionAI/Duo-1.2-causal-base
 inclusionAI,LingSante-3.1-air-VL,inclusionAI/LingSante-3.1-air-VL
+inclusionAI,LingSante-3.1-air-VL-MXFP4,inclusionAI/LingSante-3.1-air-VL-MXFP4
 inclusionAI,LingSante-3.1-flash,inclusionAI/LingSante-3.1-flash
 inclusionAI,LingSante-3.1-flash-MXFP4,inclusionAI/LingSante-3.1-flash-MXFP4
 LGAI-EXAONE,EXAONE-3.0-7.8B-Instruct,LGAI-EXAONE/EXAONE-3.0-7.8B-Instruct

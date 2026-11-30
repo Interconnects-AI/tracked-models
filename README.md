@@ -202,6 +202,12 @@ Models intentionally excluded from tracking despite high download counts:
 
 ## Changelog
 
+### 2026-11-30
+- Weekly Hugging Face sync
+- Added 3 models to `models.csv`: baidu
+- Added 1 models to `extra_models.csv`: inclusionAI
+- 211 candidates rejected, 27 left for manual review
+
 ### 2026-11-23
 - Weekly Hugging Face sync
 - Added 8 models to `models.csv`: microsoft, tencent, thinkingmachines
