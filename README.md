@@ -210,6 +210,8 @@ Models intentionally excluded from tracking despite high download counts:
 - Added 27 models to `extra_models.csv`: facebook (MobileLLM-R2), XingChen-AGI (the Xing 4.0 Intent fine-tune), and the new namespaces IFM, InfiX-ai, nex-agi and yandex
 - Added regions for the 8 new namespaces and reviewed parameter metadata for the new `models.csv` rows
 - Policy: the Qwen rule now matches Qwen4 and later generations, the Ling rule matches every 3.x release, and each new namespace has a family rule so the weekly sync adds its later checkpoints
+- Added 151 release-date corrections: 86 for checkpoints released since August 2026 (weights-public dates read from launch posts and model cards) and 65 for variants that went public in a launch whose date was already recorded for a sibling
+- Removed two corrections that outside activity on the repository contradicts: `Qwen/Qwen3-235B-A22B-Instruct-2507` and `deepseek-ai/DeepSeek-V3-0324` were both public on their Hugging Face creation date
 
 ### 2026-11-30
 - Weekly Hugging Face sync
