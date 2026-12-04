@@ -1768,3 +1768,37 @@ thinkingmachines/Inkling-2-Mini,26.4,3.4,true,Publisher-reported total and activ
 baidu/ERNIE-5.5-Flash-Preview,280,14,true,Publisher-reported total and per-token active count for the FP8 checkpoint with MXFP4 experts; shipped weights also include the DSpark draft head.
 baidu/ERNIE-5.5-Flash-Preview-BF16,280,14,true,Publisher-reported total and per-token active count for the BF16 checkpoint; shipped weights also include the DSpark draft head.
 baidu/ERNIE-5.5-Flash-Preview-FP8,280,14,true,Publisher-reported total and per-token active count for the FP8 checkpoint; shipped weights also include the DSpark draft head.
+Amazon-FMR/Ergo,1100,55,true,"Official model card reports 1.1T total and 55B active parameters (256 routed experts, 8 active per token, plus 1 shared); this repository is the MXFP4 release."
+Amazon-FMR/Ergo-bf16,1100,55,true,"Official model card reports 1.1T total and 55B active parameters (256 routed experts, 8 active per token, plus 1 shared)."
+Amazon-FMR/Ergo-mxfp8,1100,55,true,"Official MXFP8 release; its model card reports 1.1T total and 55B active parameters."
+Qwen/Qwen4-35B-A3B,35,3,true,"Official model card reports 35B with 3B activated, plus a 20B n-gram embedding and a 2B MTP module outside that count; the Hub tensor count is 56.8B."
+Qwen/Qwen4-35B-A3B-FP8,35,3,true,"Official FP8 release; its model card reports 35B with 3B activated, plus a 20B n-gram embedding and a 2B MTP module outside that count; the Hub tensor count is 56.8B."
+inclusionAI/Ling-3.2-air,124,5.5,true,Official reported total and active count.
+allenai/Molmo3-4B,4,,false,Rounded checkpoint-name size for the Qwen3-4B language model; the Hub tensor count with the SigLIP 2 vision encoder is 4.88B.
+allenai/Molmo3-8B,8,,false,Rounded checkpoint-name size for the Qwen3-8B language model; the Hub tensor count with the SigLIP 2 vision encoder is 8.70B.
+allenai/olmicro-275m-base,0.2755,,false,Official model card total; 211.3M non-embedding.
+allenai/olmicro-450m-base,0.4542,,false,Official model card total; 377.1M non-embedding.
+allenai/olmicro-810m-base,0.8104,,false,Official model card total; 707.6M non-embedding.
+allenai/olmicro-1.4b-base,1.42,,false,Official model card total; 1.29B non-embedding.
+allenai/olmicro-2.7b-base,2.69,,false,Official model card total; 2.53B non-embedding.
+RecursiveSI/flint,39.8,2.5,true,Official model card reports 39.8B total and approximately 2.5B active per token; the active count includes the output head and excludes the input embedding matrix.
+RecursiveSI/flint-v1.1,39.8,2.5,true,Official model card reports 39.8B total and approximately 2.5B active per token; the active count includes the output head and excludes the input embedding matrix.
+RecursiveSI/flint-v1.1-nvfp4,39.8,2.5,true,"Official NVFP4 build of Flint 1.1 with the same tensor count; its own card gives no totals, so these are the Flint 1.1 model card's."
+ricursiveAI/Ripple-65B-Base-Preview,65,,false,Official model card reports a 65B dense Transformer; base checkpoint.
+ricursiveAI/Ripple-65B-Preview,65,,false,Official model card reports a 65B dense Transformer.
+ricursiveAI/Ripple-65B-Preview-NVFP4,65,,false,Official NVFP4 release; its model card reports a 65B dense Transformer.
+XingChen-AGI/TeleOCR,1.2,,,Official model card reports approximately 1.2B parameters; the Hub tensor count is 1.42B.
+XingChen-AGI/Xing4.0-29B-A4B,29,4,true,Official model card reports 29B total and 4B active.
+XingChen-AGI/Xing4.0-29B-A4B-FP8,29,4,true,Official FP8 release; its model card reports 29B total and 4B active.
+XingChen-AGI/Xing4.1-Preview,285,17,true,Official model card reports 285B total and 17B activated per token.
+XingChen-AGI/Xing4.1-Preview-FP8,285,17,true,Official FP8 release; its model card reports 285B total and 17B activated per token.
+XingChen-AGI/Xing4.1-Preview-NVFP4,285,17,true,Official NVFP4 release; its model card reports 285B total and 17B activated per token.
+Nanbeige/Nanbeige4-3B-Base,3,,,Official model card reports a 3B-parameter base model; the Hub tensor count is 3.93B.
+Nanbeige/Nanbeige4-3B-Thinking-2510,3,,,Official model card reports a 3B-parameter reasoning model.
+Nanbeige/Nanbeige4-3B-Thinking-2511,3,,,Reported rounded model size; the Hub tensor count is 3.93B.
+Nanbeige/Nanbeige4.1-3B,3,,,Reported rounded model size; the Hub tensor count is 3.93B.
+Nanbeige/Nanbeige4.2-3B-Base,4,,false,"Base checkpoint of Nanbeige4.2-3B, whose model card reports 4B total and 3B non-embedding; looped dense transformer."
+Nanbeige/Nanbeige4.2-3B-FP8,4,,false,Official FP8 release; its model card reports 4B total and 3B non-embedding; looped dense transformer.
+Nanbeige/Nanbeige4.3-33B,33,,,Rounded checkpoint-name size; the model card describes the ~30B parameter class and the Hub tensor count is 33.1B.
+Nanbeige/Nanbeige4.3-33B-Base,33,,,Rounded checkpoint-name size; the model card describes the ~30B parameter class and the Hub tensor count is 33.1B. Base checkpoint.
+Nanbeige/Nanbeige4.3-33B-FP8,33,,,Rounded checkpoint-name size; the model card describes the ~30B parameter class and the Hub tensor count is 33.1B. Official FP8 release.
