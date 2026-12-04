@@ -70,12 +70,17 @@ orgs:
   allenai:
     primary_family_patterns:
       - "^BAR-(?:$|[-_0-9A-Za-z])"
-      - "^Molmo2(?:$|[-_])"
+      - "^Molmo[23](?:$|[-_])"
+      - "^olmicro(?:$|[-_])"
 
     reject_name_patterns:
       - "(?i)^intent-aware-lfqa-"
       - "^EMO$"
       - "^(?:Dense|EMO|Emo|StdMoE)_"
+
+  Aleph-Alpha:
+    primary_family_patterns:
+      - "^Bienenelfe(?:$|[-_])"
 
   Amazon-FMR:
     # Amazon's first-party namespace ("FMR at Amazon"). Ergo's default repository
@@ -94,6 +99,10 @@ orgs:
       - "^Ovis\\d"
       - "^OvisOCR\\d"
       - "^Marco-(?:Mini|Nano|DeepResearch)(?:$|[-_])"
+
+  apodex:
+    primary_family_patterns:
+      - "^Apodex-\\d"
 
   apple:
     primary_family_patterns:
@@ -125,6 +134,11 @@ orgs:
     primary_family_patterns:
       - "^dots3-note-prev$"
 
+  facebook:
+    # MobileLLM-R2 is tracked in extra_models.csv.
+    extra_family_patterns:
+      - "^MobileLLM-R2(?:$|[-_])"
+
   google:
     primary_family_patterns:
       - "^gemma-4(?:$|[-_])"
@@ -150,10 +164,18 @@ orgs:
     reject_name_patterns:
       - "(?i)-lib$"
 
+  IFM:
+    primary_family_patterns:
+      - "^K2-Horizon(?:$|[-_])"
+
+    reject_name_patterns:
+      # Adapters on a K2-Horizon checkpoint.
+      - "(?i)(?:^|[-_])Uno(?:$|[-_])"
+
   inclusionAI:
     primary_family_patterns:
       - "^Ling-2\\.6(?:$|[-_])"
-      - "^Ling-3\\.0(?!.*-(?:Fin|Sante)(?:$|[-_]))(?:$|[-_])"
+      - "^Ling-3\\.\\d+(?!.*-(?:Fin|Sante)(?:$|[-_]))(?:$|[-_])"
       - "^Ring-2\\.6(?:$|[-_])"
       - "^LLaDA2\\.0(?:$|[-_])"
 
@@ -162,10 +184,25 @@ orgs:
       - "^LingSante(?:$|[-_])"
       - "^Ling-.*-(?:Fin|Sante)(?:$|[-_])"
 
+  InfiX-ai:
+    primary_family_patterns:
+      - "^InfiX-V\\d"
+
+  InternScience:
+    primary_family_patterns:
+      - "^(?:Sage|Agents)-A\\d"
+
   internlm:
     primary_family_patterns:
       - "^Intern-S2(?:$|[-_])"
       - "^Intern-Decision(?:$|[-_])"
+
+  KRAFTON:
+    primary_family_patterns:
+      - "^Raon-1(?:$|[-_])"
+
+    reject_name_patterns:
+      - "(?i)(Speech|TTS|VisionEncoder)"
 
   LGAI-EXAONE:
     primary_family_patterns:
@@ -238,7 +275,7 @@ orgs:
 
   Qwen:
     primary_family_patterns:
-      - "^Qwen(?:1\\.5|2(?:\\.5)?|3(?:\\.\\d+)?)(?:$|[-_])"
+      - "^Qwen(?:1\\.5|2(?:\\.5)?|[3-9](?:\\.\\d+)?)(?:$|[-_])"
       - "^Qwen3-(Coder|Next|VL|Omni)(?:$|[-_])"
       - "^QwQ(?:$|[-_])"
       - "^QVQ(?:$|[-_])"
@@ -251,6 +288,27 @@ orgs:
     reject_name_patterns:
       - "(?i)(guard|safety|shield|classifier|reward|reranker|embedding|embed)"
       - "(?i)(sae|probe|scope|simulator|world-model)"
+
+  NaiveAI:
+    primary_family_patterns:
+      - "^Naive-N\\d"
+
+    reject_name_patterns:
+      - "(?i)(?:^|[-_])Draft(?:$|[-_])"
+
+  Nanbeige:
+    primary_family_patterns:
+      - "^Nanbeige\\d"
+
+    reject_name_patterns:
+      - "(?i)(?:^|[-_])DSpark(?:$|[-_])"
+
+  nex-agi:
+    primary_family_patterns:
+      - "^Nex-N\\d"
+
+    reject_name_patterns:
+      - "(?i)(?:^|[-_])DSpark(?:$|[-_])"
 
   nvidia:
     primary_family_patterns:
@@ -289,6 +347,10 @@ orgs:
     primary_family_patterns:
       - "^MinerU2\\.5-Pro(?:$|[-_])"
 
+  ornith-ai:
+    primary_family_patterns:
+      - "^Ornith-\\d"
+
   poolside:
     primary_family_patterns:
       - "^Laguna-(?:M\\.1|XS\\.2|(?:S|XS)-2\\.1)(?:$|[-_])"
@@ -296,9 +358,24 @@ orgs:
     reject_name_patterns:
       - "(?i)(DFlash|speculator)"
 
+  RecursiveSI:
+    primary_family_patterns:
+      - "^flint(?:$|[-_])"
+
   reflection:
     primary_family_patterns:
       - "^Beam-"
+
+  ricursiveAI:
+    primary_family_patterns:
+      - "^Ripple(?:$|[-_])"
+
+  skt:
+    primary_family_patterns:
+      - "^A\\.X-K\\d"
+
+    reject_name_patterns:
+      - "(?i)(?:^|[-_])(?:EAGLE\\d*|DSpark|ALM)(?:$|[-_])"
 
   tencent:
     primary_family_patterns:
@@ -311,6 +388,23 @@ orgs:
   thinkingmachines:
     primary_family_patterns:
       - "^Inkling(?:$|[-_])"
+
+  XingChen-AGI:
+    # China Telecom's Xing series (formerly TeleChat). Task-specific fine-tunes
+    # go to extra_models.csv.
+    primary_family_patterns:
+      - "^Xing\\d(?!.*-Intent(?:$|[-_]))"
+      - "^TeleOCR(?:$|[-_])"
+
+    extra_family_patterns:
+      - "^Xing\\d.*-Intent(?:$|[-_])"
+
+    reject_name_patterns:
+      - "(?i)MindSpore"
+
+  yandex:
+    primary_family_patterns:
+      - "^AliceAI(?:$|[-_])"
 
   XiaomiMiMo:
     primary_family_patterns:
