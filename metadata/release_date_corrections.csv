@@ -20,8 +20,6 @@ deepseek-ai/DeepSeek-V4-Pro-Base,2026-04-22,2026-04-24,2 days early
 Qwen/QwQ-32B-Preview,2024-11-27,2024-11-28,1 day early
 deepseek-ai/DeepSeek-V3,2024-12-25,2024-12-26,1 day early
 google/gemma-3-27b-it,2025-03-01,2025-03-12,11 days early; official Gemma 3 launch per Google blog
-deepseek-ai/DeepSeek-V3-0324,2025-03-24,2025-03-25,1 day early
-Qwen/Qwen3-235B-A22B-Instruct-2507,2025-07-21,2025-07-25,4 days early
 zai-org/GLM-4.5,2025-07-20,2025-07-28,8 days early; official Z.ai launch announcement
 stepfun-ai/step3,2025-07-28,2025-07-31,3 days early
 Qwen/Qwen3-Omni-30B-A3B-Instruct,2025-09-20,2025-09-22,2 days early; Qwen launch post Sep 22
@@ -76,3 +74,154 @@ meta-models/Muse-Spark-Open-816B-A42B,2026-09-15,2026-10-15,official Meta releas
 Amazon-FMR/Ergo,2026-11-23,2026-12-01,official Amazon release date on the Ergo model card
 Amazon-FMR/Ergo-bf16,2026-11-27,2026-12-01,official Amazon release date on the Ergo model card
 Amazon-FMR/Ergo-mxfp8,2026-11-27,2026-12-01,official Amazon release date on the Ergo model card
+allenai/olmicro-2.7b-base,2026-11-15,2026-11-30,official Ai2 Olmicro launch post date
+allenai/olmicro-275m-base,2026-11-15,2026-11-30,official Ai2 Olmicro launch post date
+allenai/olmicro-450m-base,2026-11-15,2026-11-30,official Ai2 Olmicro launch post date
+allenai/olmicro-810m-base,2026-11-15,2026-11-30,official Ai2 Olmicro launch post date
+allenai/olmicro-1.4b-base,2026-11-15,2026-11-30,official Ai2 Olmicro launch post date
+allenai/Molmo3-4B,2026-11-24,2026-12-03,official Ai2 Molmo 3 launch post date
+allenai/Molmo3-8B,2026-12-02,2026-12-03,official Ai2 Molmo 3 launch post date
+baidu/ERNIE-5.5-Flash-Base,2026-10-21,2026-11-05,official Baidu ERNIE 5.5 Flash Base release post date
+baidu/ERNIE-5.5-Flash-Base-BF16,2026-10-21,2026-11-05,official Baidu ERNIE 5.5 Flash Base release post date
+baidu/Unlimited-OCR-2,2026-10-26,2026-10-27,official model-card release date
+baidu/ERNIE-5.5-Flash-Preview,2026-11-23,2026-11-24,weights open-sourced 13 days after the API launch
+baidu/ERNIE-5.5-Flash-Preview-BF16,2026-11-23,2026-11-24,weights open-sourced 13 days after the API launch
+baidu/ERNIE-5.5-Flash-Preview-FP8,2026-11-23,2026-11-24,weights open-sourced 13 days after the API launch
+h2oai/h2o-lightning-4b,2026-10-02,2026-10-07,official H2O launch post date
+ibm-granite/granite-4.2-3b-nvfp4,2026-08-13,2026-08-25,official IBM release date (Granite 4.2); quantized builds released at launch
+ibm-granite/granite-4.2-8b-nvfp4,2026-08-13,2026-08-25,official IBM release date (Granite 4.2); quantized builds released at launch
+ibm-granite/granite-4.2-30b-nvfp4,2026-08-13,2026-08-25,official IBM release date (Granite 4.2); quantized builds released at launch
+inclusionAI/Ling-3.0-flash,2026-08-02,2026-08-04,weights opened after the API-only free period; first public activity
+inclusionAI/Ling-3.0-flash-VL,2026-09-04,2026-09-08,weights public the day before the Ant announcement
+inclusionAI/Ling-3.1-flash,2026-10-13,2026-10-14,weights opened two weeks after the API launch
+inclusionAI/ZwZ2-4B,2026-10-15,2026-10-16,weights uploaded on this date
+LiquidAI/LFM2.5-2.6B-Base,2026-08-01,2026-08-04,official Liquid AI launch post date
+LiquidAI/LFM2.5-VL-3B,2026-08-11,2026-08-12,official Liquid AI launch post date
+LiquidAI/LFM2.5-24B-A2B,2026-10-12,2026-10-13,official Liquid AI launch post date
+LiquidAI/LFM2.5-24B-A2B-Base,2026-10-09,2026-10-13,official Liquid AI launch post date
+LiquidAI/LFM2.5-24B-A2B-FP8,2026-10-12,2026-10-13,official Liquid AI launch post date
+LiquidAI/LFM2.5-1.2B-Instruct-DSpark,2026-08-10,2026-08-20,repository release commit date
+LiquidAI/LFM2.5-2.6B-DSpark,2026-08-10,2026-08-20,repository release commit date
+LiquidAI/LFM2.5-8B-A1B-DSpark,2026-08-10,2026-08-20,repository release commit date
+LiquidAI/LFM2.5-24B-A2B-DSpark,2026-10-19,2026-10-21,repository release commit date
+LiquidAI/d1-3B,2026-10-05,2026-10-07,official Liquid AI launch post date
+LiquidAI/d1-omni-600M,2026-10-05,2026-10-07,official Liquid AI launch post date
+LiquidAI/d1-2B,2026-10-24,2026-10-27,official Liquid AI LFM3 launch post date
+LiquidAI/LFM3-1.7B,2026-10-23,2026-10-27,official Liquid AI LFM3 launch post date
+LiquidAI/LFM3-1.7B-Base,2026-10-26,2026-10-27,official Liquid AI LFM3 launch post date
+LiquidAI/LFM3-VL-2B,2026-10-19,2026-10-27,official Liquid AI LFM3 launch post date
+LiquidAI/LFM3-Omni-2B,2026-10-21,2026-10-27,official Liquid AI LFM3 launch post date
+LiquidAI/LFM3-1.7B-FP8,2026-10-24,2026-10-27,official Liquid AI LFM3 launch post date
+LiquidAI/LFM3-1.7B-NVFP4,2026-10-24,2026-10-27,official Liquid AI LFM3 launch post date
+LiquidAI/LFM3-VL-2B-FP8,2026-10-24,2026-10-27,official Liquid AI LFM3 launch post date
+LiquidAI/LFM3-VL-2B-NVFP4,2026-10-24,2026-10-27,official Liquid AI LFM3 launch post date
+meituan-longcat/LongCat-2.5,2026-11-04,2026-11-09,weights open-sourced a week after the model launch
+meta-models/Muse-Spark-Open-816B-A42B-NVFP4,2026-09-15,2026-10-15,official Meta release date on the model card
+microsoft/Sentiment-Analysis-7B,2026-10-17,2026-10-20,weights uploaded on this date
+MiniMaxAI/MiniMax-M3.1-Flash,2026-10-17,2026-10-23,official MiniMax open-weights announcement date
+mistralai/Mistral-Large-4-1T-A52B,2026-09-30,2026-10-29,official Mistral open-weights release; API preview was earlier
+mistralai/Mistral-Large-4-1T-A52B-NVFP4,2026-10-15,2026-10-29,official Mistral open-weights release; API preview was earlier
+moonshotai/Kimi-K3.1-Pro,2026-11-02,2026-11-04,official Kimi weights release; API launch was 2026-10-23
+Motif-Technologies/Motif-3,2026-08-07,2026-08-10,first public activity; technical report dated the same day
+Nanbeige/Nanbeige4.3-33B,2026-10-24,2026-10-25,first public availability and launch-day coverage
+Nanbeige/Nanbeige4.3-33B-Base,2026-10-24,2026-10-25,first public availability and launch-day coverage
+nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4,2026-08-04,2026-08-11,official NVIDIA model card release date
+nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Base-BF16,2026-08-05,2026-08-11,official NVIDIA model card release date
+nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4-DFlash,2026-08-05,2026-08-11,official NVIDIA model card release date
+nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4-DSpark,2026-08-05,2026-08-11,official NVIDIA model card release date
+nvidia/Nemotron-3-Labs-Ultra-Math-RL,2026-09-02,2026-09-03,official NVIDIA model card release date
+nvidia/Nemotron-3-Labs-Ultra-Math-SFT,2026-09-02,2026-09-03,official NVIDIA model card release date
+nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16,2026-10-05,2026-10-23,official NVIDIA model card release date
+nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB,2026-10-07,2026-10-15,official NVIDIA model card release date
+nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16,2026-10-09,2026-10-15,official NVIDIA model card release date
+nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16,2026-10-12,2026-10-15,official NVIDIA model card release date
+nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4,2026-10-12,2026-10-15,official NVIDIA model card release date
+nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Base-BF16,2026-10-12,2026-10-15,official NVIDIA model card release date
+nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-LiLiCorr,2026-10-12,2026-10-15,official NVIDIA model card release date
+nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4-LiLiCorr,2026-10-11,2026-10-15,official NVIDIA model card release date
+openbmb/MiniCPM5-2B,2026-09-06,2026-09-07,official OpenBMB release date
+openbmb/MiniCPM5-2B-DSpark,2026-09-06,2026-09-07,official OpenBMB release date
+openbmb/MiniCPM5-2B-Midtrain,2026-09-01,2026-09-07,official OpenBMB release date
+openbmb/MiniCPM-V-4.7-1B,2026-10-06,2026-10-12,official OpenBMB release date
+openbmb/MiniCPM-V-4.7-35B-A3B,2026-10-07,2026-10-12,official OpenBMB release date
+openbmb/MiniCPM-V-4.7-35B-A3B-FP8,2026-10-08,2026-10-12,official OpenBMB release date
+openbmb/MiniCPM-OCR-1.0,2026-10-21,2026-10-27,weights public the day before the OpenBMB announcement
+openbmb/MiniCPM-OCR-Jev,2026-10-23,2026-10-27,weights public the day before the OpenBMB announcement
+Qwen/Qwen3.8-Flash-Next,2026-08-24,2026-08-26,weights published on this date; launch coverage the same day
+Qwen/Qwen3.8-Flash-Next-FP8,2026-08-24,2026-08-26,weights published on this date; launch coverage the same day
+Qwen/Qwen4-35B-A3B,2026-12-03,2026-12-04,official Qwen open-weights announcement (UTC)
+Qwen/Qwen4-35B-A3B-FP8,2026-12-03,2026-12-04,official Qwen open-weights announcement (UTC)
+RecursiveSI/flint-v1.1-nvfp4,2026-12-01,2026-12-02,official Recursive Flint 1.1 release date
+reflection/Beam-1.0-501B-A23B,2026-10-07,2026-10-16,official Reflection weights release; announced 2026-10-05 with a waitlist
+reflection/Beam-1.0-501B-A23B-FP8,2026-10-10,2026-10-16,official Reflection weights release; announced 2026-10-05 with a waitlist
+reflection/Beam-1.0-501B-A23B-NVFP4,2026-10-10,2026-10-16,official Reflection weights release; announced 2026-10-05 with a waitlist
+ricursiveAI/Ripple-65B-Base-Preview,2026-10-14,2026-11-04,released with Ripple-65B Preview
+stepfun-ai/Step-5-Preview,2026-09-20,2026-10-15,official StepFun open-weights date; API launch was 2026-09-20
+tencent/Hy4-preview,2026-08-27,2026-08-28,official Tencent release date
+tencent/Hy4-preview-FP8,2026-08-27,2026-08-28,official Tencent release date
+tencent/Hy4,2026-10-29,2026-11-20,official Tencent weights release; model launch was 2026-11-04
+tencent/Hy4-FP8,2026-11-18,2026-11-20,official Tencent weights release; model launch was 2026-11-04
+tencent/Hy4-base,2026-11-18,2026-11-20,official Tencent weights release; model launch was 2026-11-04
+tencent/Hy4-flash,2026-11-17,2026-11-18,official Tencent weights release date
+tencent/Hy4-flash-FP8,2026-11-17,2026-11-18,official Tencent weights release date
+tencent/Hy4-flash-base,2026-11-17,2026-11-18,official Tencent weights release date
+tencent/Hy-Memory-30B-A3B,2026-10-15,2026-10-16,official Tencent Hy Memory 2.0 release date
+tencent/WeVisOne-VL-2B,2026-10-22,2026-10-23,official Tencent release date
+tencent/WeVisOne-VL-4B,2026-10-22,2026-10-23,official Tencent release date
+thinkingmachines/Inkling-2-Small,2026-11-04,2026-11-12,official Thinking Machines weights release; API launch was 2026-11-05
+thinkingmachines/Inkling-2-Small-MXFP8,2026-11-04,2026-11-12,official Thinking Machines weights release; API launch was 2026-11-05
+thinkingmachines/Inkling-2-Mini,2026-11-17,2026-11-20,official Thinking Machines weights release date
+XingChen-AGI/TeleOCR,2026-08-14,2026-08-17,official model-card release date
+XingChen-AGI/Xing4.0-29B-A4B,2026-09-16,2026-09-17,official China Telecom release date
+XingChen-AGI/Xing4.0-29B-A4B-FP8,2026-09-16,2026-09-17,official China Telecom release date
+XingChen-AGI/Xing4.1-Preview,2026-11-25,2026-11-22,first public on this date; the repository was re-created on 2026-11-25
+zai-org/GLM-5.3,2026-08-25,2026-08-28,weights released after a safety hold
+zai-org/GLM-5.3-BF16,2026-08-25,2026-08-28,weights released after a safety hold
+zai-org/GLM-5.3-Flash,2026-08-25,2026-08-26,official Z.ai open-weights announcement date
+zai-org/GLM-5.3-Flash-BF16,2026-08-25,2026-08-26,official Z.ai open-weights announcement date
+google/gemma-3-1b-pt,2025-02-20,2025-03-12,official Gemma 3 launch per Google blog
+google/gemma-3-1b-it,2025-03-10,2025-03-12,official Gemma 3 launch per Google blog
+google/gemma-3-4b-it,2025-02-20,2025-03-12,official Gemma 3 launch per Google blog
+google/gemma-3-4b-pt,2025-02-20,2025-03-12,official Gemma 3 launch per Google blog
+google/gemma-3-12b-it,2025-03-01,2025-03-12,official Gemma 3 launch per Google blog
+google/gemma-3-12b-pt,2025-03-01,2025-03-12,official Gemma 3 launch per Google blog
+google/gemma-3-27b-pt,2025-03-01,2025-03-12,official Gemma 3 launch per Google blog
+google/gemma-4-E2B,2026-03-02,2026-04-02,official Gemma 4 launch date from Google Keyword post
+google/gemma-4-E4B,2026-03-02,2026-04-02,official Gemma 4 launch date from Google Keyword post
+google/gemma-4-31B,2026-03-12,2026-04-02,official Gemma 4 launch date from Google Keyword post
+google/gemma-4-26B-A4B,2026-03-12,2026-04-02,official Gemma 4 launch date from Google Keyword post
+allenai/Olmo-3-7B-Think-SFT,2025-10-14,2025-11-20,same launch as Olmo-3-32B-Think
+allenai/Olmo-3-1125-32B,2025-11-04,2025-11-20,same launch as Olmo-3-32B-Think
+allenai/Olmo-3-32B-Think-DPO,2025-11-14,2025-11-20,same launch as Olmo-3-32B-Think
+allenai/Olmo-3-32B-Think-SFT,2025-11-14,2025-11-20,same launch as Olmo-3-32B-Think
+allenai/Olmo-3-7B-Instruct-SFT,2025-11-17,2025-11-20,same launch as Olmo-3-32B-Think
+allenai/Olmo-3-7B-RL-Zero-Code,2025-11-17,2025-11-20,same launch as Olmo-3-32B-Think
+allenai/Olmo-3-7B-RL-Zero-Math,2025-11-17,2025-11-20,same launch as Olmo-3-32B-Think
+allenai/Olmo-3-7B-RL-Zero-IF,2025-11-17,2025-11-20,same launch as Olmo-3-32B-Think
+allenai/Olmo-3-7B-RL-Zero-General,2025-11-17,2025-11-20,same launch as Olmo-3-32B-Think
+allenai/Olmo-3-7B-Think-DPO,2025-11-18,2025-11-20,same launch as Olmo-3-32B-Think
+allenai/Olmo-3-7B-Think,2025-11-18,2025-11-20,same launch as Olmo-3-32B-Think
+allenai/Olmo-3-7B-Instruct,2025-11-19,2025-11-20,same launch as Olmo-3-32B-Think
+allenai/Olmo-3-7B-Instruct-DPO,2025-11-19,2025-11-20,same launch as Olmo-3-32B-Think
+allenai/olmOCR-2-7B-1025,2025-10-06,2025-10-22,same launch as olmOCR-2-7B-1025-FP8
+mistralai/Mistral-Large-3-675B-Instruct-2512-BF16,2025-09-28,2025-12-02,official Mistral 3 launch date
+mistralai/Mistral-Large-3-675B-Instruct-2512-Eagle,2025-11-10,2025-12-02,official Mistral 3 launch date
+mistralai/Mistral-Large-3-675B-Instruct-2512-NVFP4,2025-11-28,2025-12-02,official Mistral 3 launch date
+mistralai/Mistral-Large-3-675B-Base-2512,2025-11-30,2025-12-02,official Mistral 3 launch date
+nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16,2025-12-03,2025-12-15,same launch as NVIDIA-Nemotron-3-Nano-30B-A3B-BF16
+nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,2025-12-06,2025-12-15,same launch as NVIDIA-Nemotron-3-Nano-30B-A3B-BF16
+zai-org/GLM-5-FP8,2026-02-11,2026-02-12,same launch as GLM-5
+zai-org/GLM-4.5-Air,2025-07-20,2025-07-28,official Z.ai launch announcement
+zai-org/GLM-4.5-Air-Base,2025-07-20,2025-07-28,official Z.ai launch announcement
+zai-org/GLM-4.5-Air-FP8,2025-07-20,2025-07-28,official Z.ai launch announcement
+zai-org/GLM-4.5-Base,2025-07-20,2025-07-28,official Z.ai launch announcement
+zai-org/GLM-4.5-FP8,2025-07-20,2025-07-28,official Z.ai launch announcement
+Qwen/Qwen3-Omni-30B-A3B-Captioner,2025-09-15,2025-09-22,Qwen launch post Sep 22
+Qwen/Qwen3-Omni-30B-A3B-Thinking,2025-09-15,2025-09-22,Qwen launch post Sep 22
+Qwen/Qwen3-VL-235B-A22B-Thinking,2025-09-22,2025-09-23,same launch as Qwen3-VL-235B-A22B-Instruct
+poolside/Laguna-XS-2.1-FP8,2026-06-20,2026-07-02,official Poolside launch date
+poolside/Laguna-XS-2.1-NVFP4,2026-06-20,2026-07-02,official Poolside launch date
+poolside/Laguna-S-2.1-FP8,2026-07-02,2026-07-21,official Poolside launch date
+poolside/Laguna-S-2.1-NVFP4,2026-07-02,2026-07-21,official Poolside launch date
+tencent/Hy3-FP8,2026-07-04,2026-07-06,official Tencent launch date
+thinkingmachines/Inkling-NVFP4,2026-07-14,2026-07-15,official Thinking Machines model card release date
