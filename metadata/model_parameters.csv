@@ -1768,3 +1768,6 @@ thinkingmachines/Inkling-2-Mini,26.4,3.4,true,Publisher-reported total and activ
 baidu/ERNIE-5.5-Flash-Preview,280,14,true,Publisher-reported total and per-token active count for the FP8 checkpoint with MXFP4 experts; shipped weights also include the DSpark draft head.
 baidu/ERNIE-5.5-Flash-Preview-BF16,280,14,true,Publisher-reported total and per-token active count for the BF16 checkpoint; shipped weights also include the DSpark draft head.
 baidu/ERNIE-5.5-Flash-Preview-FP8,280,14,true,Publisher-reported total and per-token active count for the FP8 checkpoint; shipped weights also include the DSpark draft head.
+Amazon-FMR/Ergo,1100,55,true,"Official model card reports 1.1T total and 55B active parameters (256 routed experts, 8 active per token, plus 1 shared); this repository is the MXFP4 release."
+Amazon-FMR/Ergo-bf16,1100,55,true,"Official model card reports 1.1T total and 55B active parameters (256 routed experts, 8 active per token, plus 1 shared)."
+Amazon-FMR/Ergo-mxfp8,1100,55,true,"Official MXFP8 release; its model card reports 1.1T total and 55B active parameters."

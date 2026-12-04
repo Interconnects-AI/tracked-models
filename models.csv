@@ -144,6 +144,9 @@ allenai,tulu-65b,allenai/tulu-65b
 allenai,tulu-7b,allenai/tulu-7b
 allenai,tulu-v1-llama2-13b,allenai/tulu-v1-llama2-13b
 allenai,tulu-v1-llama2-7b,allenai/tulu-v1-llama2-7b
+Amazon-FMR,Ergo,Amazon-FMR/Ergo
+Amazon-FMR,Ergo-bf16,Amazon-FMR/Ergo-bf16
+Amazon-FMR,Ergo-mxfp8,Amazon-FMR/Ergo-mxfp8
 arcee-ai,AFM-4.5B,arcee-ai/AFM-4.5B
 arcee-ai,AFM-4.5B-Base,arcee-ai/AFM-4.5B-Base
 arcee-ai,AFM-4.5B-ov,arcee-ai/AFM-4.5B-ov

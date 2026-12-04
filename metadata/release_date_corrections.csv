@@ -73,3 +73,6 @@ ibm-granite/granite-4.2-8b-fp8,2026-08-13,2026-08-25,official IBM model-card rel
 ibm-granite/granite-4.2-30b,2026-08-07,2026-08-25,official IBM model-card release date (Granite 4.2)
 ibm-granite/granite-4.2-30b-fp8,2026-08-13,2026-08-25,official IBM model-card release date (Granite 4.2)
 meta-models/Muse-Spark-Open-816B-A42B,2026-09-15,2026-10-15,official Meta release date in the Muse Model License
+Amazon-FMR/Ergo,2026-11-23,2026-12-01,official Amazon release date on the Ergo model card
+Amazon-FMR/Ergo-bf16,2026-11-27,2026-12-01,official Amazon release date on the Ergo model card
+Amazon-FMR/Ergo-mxfp8,2026-11-27,2026-12-01,official Amazon release date on the Ergo model card

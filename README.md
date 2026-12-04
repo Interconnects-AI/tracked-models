@@ -202,6 +202,11 @@ Models intentionally excluded from tracking despite high download counts:
 
 ## Changelog
 
+### 2026-12-04
+- Added Amazon Ergo to `models.csv`: the three first-party checkpoints in the new `Amazon-FMR` namespace (`Ergo`, which is the MXFP4 release, `Ergo-bf16` and `Ergo-mxfp8`)
+- Added the `Amazon-FMR` region (US), reviewed parameter metadata (1.1T total, 55B active) and release-date corrections (public release 2026-12-01) for those checkpoints
+- Added an `Amazon-FMR` rule to `policy/model_policy.yml` so later Ergo checkpoints are added by the weekly sync; the `Ergo-dspark` draft model is excluded
+
 ### 2026-11-30
 - Weekly Hugging Face sync
 - Added 3 models to `models.csv`: baidu

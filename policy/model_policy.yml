@@ -77,6 +77,16 @@ orgs:
       - "^EMO$"
       - "^(?:Dense|EMO|Emo|StdMoE)_"
 
+  Amazon-FMR:
+    # Amazon's first-party namespace ("FMR at Amazon"). Ergo's default repository
+    # is the MXFP4 release; BF16 and MXFP8 are published beside it.
+    primary_family_patterns:
+      - "^Ergo(?:$|[-_])"
+
+    reject_name_patterns:
+      # Speculative-decoding draft models are not checkpoints of the family.
+      - "(?i)(?:^|[-_])DSpark(?:$|[-_])"
+
   ATH-MaaS:
     # Current namespace of the former AIDC-AI organization.
     primary_family_patterns:
