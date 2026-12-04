@@ -78,10 +78,6 @@ orgs:
       - "^EMO$"
       - "^(?:Dense|EMO|Emo|StdMoE)_"
 
-  Aleph-Alpha:
-    primary_family_patterns:
-      - "^Bienenelfe(?:$|[-_])"
-
   Amazon-FMR:
     # Amazon's first-party namespace ("FMR at Amazon"). Ergo's default repository
     # is the MXFP4 release; BF16 and MXFP8 are published beside it.
@@ -99,10 +95,6 @@ orgs:
       - "^Ovis\\d"
       - "^OvisOCR\\d"
       - "^Marco-(?:Mini|Nano|DeepResearch)(?:$|[-_])"
-
-  apodex:
-    primary_family_patterns:
-      - "^Apodex-\\d"
 
   apple:
     primary_family_patterns:
@@ -188,21 +180,10 @@ orgs:
     primary_family_patterns:
       - "^InfiX-V\\d"
 
-  InternScience:
-    primary_family_patterns:
-      - "^(?:Sage|Agents)-A\\d"
-
   internlm:
     primary_family_patterns:
       - "^Intern-S2(?:$|[-_])"
       - "^Intern-Decision(?:$|[-_])"
-
-  KRAFTON:
-    primary_family_patterns:
-      - "^Raon-1(?:$|[-_])"
-
-    reject_name_patterns:
-      - "(?i)(Speech|TTS|VisionEncoder)"
 
   LGAI-EXAONE:
     primary_family_patterns:
@@ -289,13 +270,6 @@ orgs:
       - "(?i)(guard|safety|shield|classifier|reward|reranker|embedding|embed)"
       - "(?i)(sae|probe|scope|simulator|world-model)"
 
-  NaiveAI:
-    primary_family_patterns:
-      - "^Naive-N\\d"
-
-    reject_name_patterns:
-      - "(?i)(?:^|[-_])Draft(?:$|[-_])"
-
   Nanbeige:
     primary_family_patterns:
       - "^Nanbeige\\d"
@@ -347,10 +321,6 @@ orgs:
     primary_family_patterns:
       - "^MinerU2\\.5-Pro(?:$|[-_])"
 
-  ornith-ai:
-    primary_family_patterns:
-      - "^Ornith-\\d"
-
   poolside:
     primary_family_patterns:
       - "^Laguna-(?:M\\.1|XS\\.2|(?:S|XS)-2\\.1)(?:$|[-_])"
@@ -369,13 +339,6 @@ orgs:
   ricursiveAI:
     primary_family_patterns:
       - "^Ripple(?:$|[-_])"
-
-  skt:
-    primary_family_patterns:
-      - "^A\\.X-K\\d"
-
-    reject_name_patterns:
-      - "(?i)(?:^|[-_])(?:EAGLE\\d*|DSpark|ALM)(?:$|[-_])"
 
   tencent:
     primary_family_patterns:
