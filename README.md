@@ -202,6 +202,12 @@ Models intentionally excluded from tracking despite high download counts:
 
 ## Changelog
 
+### 2026-12-07
+- Weekly Hugging Face sync
+- Added 8 models to `models.csv`: h2oai, nvidia, openbmb
+- Added 5 models to `extra_models.csv`: llm-jp
+- 236 candidates rejected, 55 left for manual review
+
 ### 2026-12-04
 - Added Amazon Ergo to `models.csv`: the three first-party checkpoints in the new `Amazon-FMR` namespace (`Ergo`, which is the MXFP4 release, `Ergo-bf16` and `Ergo-mxfp8`)
 - Added the `Amazon-FMR` region (US), reviewed parameter metadata (1.1T total, 55B active) and release-date corrections (public release 2026-12-01) for those checkpoints

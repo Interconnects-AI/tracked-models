@@ -162,8 +162,13 @@ llm-jp,llm-jp-3.1-8x13b-32K-instruct4,llm-jp/llm-jp-3.1-8x13b-32K-instruct4
 llm-jp,llm-jp-4-8b-instruct,llm-jp/llm-jp-4-8b-instruct
 llm-jp,llm-jp-4-8b-thinking,llm-jp/llm-jp-4-8b-thinking
 llm-jp,llm-jp-4.1-32b-a3b-thinking,llm-jp/llm-jp-4.1-32b-a3b-thinking
+llm-jp,llm-jp-4.1-32b-a3b-thinking-eagle3,llm-jp/llm-jp-4.1-32b-a3b-thinking-eagle3
 llm-jp,llm-jp-4.1-33b-thinking,llm-jp/llm-jp-4.1-33b-thinking
+llm-jp,llm-jp-4.1-33b-thinking-eagle3,llm-jp/llm-jp-4.1-33b-thinking-eagle3
 llm-jp,llm-jp-4.1-8b-thinking,llm-jp/llm-jp-4.1-8b-thinking
+llm-jp,llm-jp-4.1-8b-thinking-eagle3,llm-jp/llm-jp-4.1-8b-thinking-eagle3
+llm-jp,llm-jp-4.1-8b-thinking-interleaved-sft,llm-jp/llm-jp-4.1-8b-thinking-interleaved-sft
+llm-jp,llm-jp-4.1-8b-thinking-sft,llm-jp/llm-jp-4.1-8b-thinking-sft
 marin-community,marin-32b-base,marin-community/marin-32b-base
 marin-community,marin-8b-base,marin-community/marin-8b-base
 marin-community,marin-8b-instruct,marin-community/marin-8b-instruct
