@@ -202,6 +202,14 @@ Models intentionally excluded from tracking despite high download counts:
 
 ## Changelog
 
+### 2026-12-07
+- Weekly Hugging Face sync
+- Added 7 models to `models.csv`: h2oai, nvidia, openbmb
+- Added 19 models to `extra_models.csv`: allenai, google, ibm-granite, ibm-research, llm-jp
+- Rejected `DSpark` speculative-decoding draft models globally in `policy/model_policy.yml` (dropping `openbmb/MiniCPM5-15B-A2.5B-DSpark`) and added `extra_models.csv` family rules for `DR-Tulu`, `molmoweb2`, `medgemma`, `granite-docling`, and `granite-chem`
+- Added reviewed parameter metadata for the 7 new `models.csv` rows
+- 238 candidates rejected, 40 left for manual review
+
 ### 2026-12-04
 - Added Amazon Ergo to `models.csv`: the three first-party checkpoints in the new `Amazon-FMR` namespace (`Ergo`, which is the MXFP4 release, `Ergo-bf16` and `Ergo-mxfp8`)
 - Added the `Amazon-FMR` region (US), reviewed parameter metadata (1.1T total, 55B active) and release-date corrections (public release 2026-12-01) for those checkpoints

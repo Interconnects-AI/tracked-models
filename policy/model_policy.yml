@@ -39,7 +39,9 @@ global:
     - "(?i)(guard|guardian|shield|safeguard|safety)"
     - "(?i)(classifier|detector|reranker|reward|embedding|embed)"
     - "(?i)(tokenizer|adapter|lora|checkpoint|intermediate|proxy)"
+    # Speculative-decoding draft models (DFlash, DSpark) are not standalone checkpoints.
     - "(?i)(?:^|[-_])dflash\\d*(?:$|[-_])"
+    - "(?i)(?:^|[-_])dspark(?:$|[-_])"
     - "(?i)(gguf|mlx|onnx|openvino|gptq|awq|bnb|bitsandbytes|prequantized)"
     # On-device LiteRT bundles and integer or n-bit quantizations, including
     # W4A16-style weight quantization, belong in local-models.csv.
@@ -73,6 +75,10 @@ orgs:
       - "^Molmo[23](?:$|[-_])"
       - "^olmicro(?:$|[-_])"
 
+    extra_family_patterns:
+      - "^DR-Tulu\\d*(?:$|[-_])"
+      - "(?i)^molmoweb[2-9](?:$|[-_])"
+
     reject_name_patterns:
       - "(?i)^intent-aware-lfqa-"
       - "^EMO$"
@@ -83,10 +89,6 @@ orgs:
     # is the MXFP4 release; BF16 and MXFP8 are published beside it.
     primary_family_patterns:
       - "^Ergo(?:$|[-_])"
-
-    reject_name_patterns:
-      # Speculative-decoding draft models are not checkpoints of the family.
-      - "(?i)(?:^|[-_])DSpark(?:$|[-_])"
 
   ATH-MaaS:
     # Current namespace of the former AIDC-AI organization.
@@ -135,6 +137,9 @@ orgs:
     primary_family_patterns:
       - "^gemma-4(?:$|[-_])"
 
+    extra_family_patterns:
+      - "^medgemma(?:$|[-_])"
+
   h2oai:
     primary_family_patterns:
       - "^h2o-lightning-"
@@ -153,8 +158,15 @@ orgs:
       - "^granite-vision-4\\.1(?:$|[-_])"
       - "^granite-4\\.2(?:$|[-_])"
 
+    extra_family_patterns:
+      - "^granite-docling(?:$|[-_])"
+
     reject_name_patterns:
       - "(?i)-lib$"
+
+  ibm-research:
+    extra_family_patterns:
+      - "^granite-chem(?:$|[-_])"
 
   IFM:
     primary_family_patterns:
@@ -190,9 +202,6 @@ orgs:
       - "^EXAONE-4\\.5(?:$|[-_])"
       - "^K-EXAONE-2\\.0-750B-A37B(?:$|[-_])"
 
-    reject_name_patterns:
-      - "(?i)DSpark"
-
   LiquidAI:
     # Core text, VL, and Omni checkpoints across LFM2, LFM2.5, LFM3+, and d1+
     # belong in models.csv; task-specific, regional, and experimental variants
@@ -205,7 +214,7 @@ orgs:
       - "^LFM(?:2(?:\\.5)?|[3-9](?:\\.\\d+)?).*-(?:Exp|Extract|JP|Math|RAG|Tool|Transcript|Longevity)(?:$|[-_])"
 
     reject_name_patterns:
-      - "(?i)(?:^|[-_])(?:Audio|ColBERT|DSpark|Encoder)(?:$|[-_])"
+      - "(?i)(?:^|[-_])(?:Audio|ColBERT|Encoder)(?:$|[-_])"
 
   llm-jp:
     primary_family_patterns:
@@ -274,15 +283,9 @@ orgs:
     primary_family_patterns:
       - "^Nanbeige\\d"
 
-    reject_name_patterns:
-      - "(?i)(?:^|[-_])DSpark(?:$|[-_])"
-
   nex-agi:
     primary_family_patterns:
       - "^Nex-N\\d"
-
-    reject_name_patterns:
-      - "(?i)(?:^|[-_])DSpark(?:$|[-_])"
 
   nvidia:
     primary_family_patterns:

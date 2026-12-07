@@ -454,11 +454,13 @@ google,t5gemma-xl-xl-ul2-it,google/t5gemma-xl-xl-ul2-it
 google,translategemma-12b-it,google/translategemma-12b-it
 google,vaultgemma-1b,google/vaultgemma-1b
 h2oai,h2o-lightning-12b,h2oai/h2o-lightning-12b
+h2oai,h2o-lightning-27b,h2oai/h2o-lightning-27b
 h2oai,h2o-lightning-31b,h2oai/h2o-lightning-31b
 h2oai,h2o-lightning-4b,h2oai/h2o-lightning-4b
 h2oai,h2o-lightning-4b-nemotron-nano,h2oai/h2o-lightning-4b-nemotron-nano
 h2oai,h2o-lightning-bolt-74b,h2oai/h2o-lightning-bolt-74b
 h2oai,h2o-lightning-e4b,h2oai/h2o-lightning-e4b
+h2oai,h2o-lightning-super-vl-120b,h2oai/h2o-lightning-super-vl-120b
 HuggingFaceTB,FineMath-Llama-3B,HuggingFaceTB/FineMath-Llama-3B
 HuggingFaceTB,nanowhale-100m,HuggingFaceTB/nanowhale-100m
 HuggingFaceTB,nanowhale-100m-base,HuggingFaceTB/nanowhale-100m-base
@@ -1139,6 +1141,7 @@ nvidia,NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4,nvidia/NVIDIA-Nemotron-3-Ultra-55
 nvidia,NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB,nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB
 nvidia,NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-LiLiCorr,nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-LiLiCorr
 nvidia,NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16,nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16
+nvidia,NVIDIA-Nemotron-3.5-Bolt-E2B-BF16,nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16
 nvidia,NVIDIA-Nemotron-3.5-Bolt-E4B-BF16,nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16
 nvidia,NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Base-BF16,nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Base-BF16
 nvidia,NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16,nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
@@ -1252,6 +1255,10 @@ openbmb,MiniCPM4-Survey,openbmb/MiniCPM4-Survey
 openbmb,MiniCPM4.1-8B,openbmb/MiniCPM4.1-8B
 openbmb,MiniCPM4.1-8B-Eagle3,openbmb/MiniCPM4.1-8B-Eagle3
 openbmb,MiniCPM4.1-8B-Marlin,openbmb/MiniCPM4.1-8B-Marlin
+openbmb,MiniCPM5-15B-A2.5B,openbmb/MiniCPM5-15B-A2.5B
+openbmb,MiniCPM5-15B-A2.5B-Base,openbmb/MiniCPM5-15B-A2.5B-Base
+openbmb,MiniCPM5-15B-A2.5B-Midtrain,openbmb/MiniCPM5-15B-A2.5B-Midtrain
+openbmb,MiniCPM5-15B-A2.5B-SFT,openbmb/MiniCPM5-15B-A2.5B-SFT
 openbmb,MiniCPM5-1B,openbmb/MiniCPM5-1B
 openbmb,MiniCPM5-1B-SFT,openbmb/MiniCPM5-1B-SFT
 openbmb,MiniCPM5-2B,openbmb/MiniCPM5-2B
