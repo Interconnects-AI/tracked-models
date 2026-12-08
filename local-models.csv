@@ -3,6 +3,7 @@ abhishekchohan,gemma-3-12b-it-quantized-W4A16,abhishekchohan/gemma-3-12b-it-quan
 abhishekchohan,gemma-4-E4B-it-W4A16,abhishekchohan/gemma-4-E4B-it-W4A16,google/gemma-4-E4B-it,google,us,compressed-tensors,2026-04-04
 agentionai,Qwen3.8-27B-AP-GGUF,agentionai/Qwen3.8-27B-AP-GGUF,Qwen/Qwen3.8-27B,Qwen,china,gguf,2026-09-22
 agentionai,Qwen3.8-Flash-Next-AP-GGUF,agentionai/Qwen3.8-Flash-Next-AP-GGUF,Qwen/Qwen3.8-Flash-Next,Qwen,china,gguf,2026-08-29
+agentionai,Qwen3.8-Flash-Next-Gyro-Coder-GGUF,agentionai/Qwen3.8-Flash-Next-Gyro-Coder-GGUF,Qwen/Qwen3.8-Flash-Next,Qwen,china,gguf,2026-10-21
 agentionai,Qwen3.8-Flash-Next-Gyro-GGUF,agentionai/Qwen3.8-Flash-Next-Gyro-GGUF,Qwen/Qwen3.8-Flash-Next,Qwen,china,gguf,2026-09-30
 agentionai,Qwen3.8-Flash-Next-ROCmFP4-FAST-imatrix-GGUF,agentionai/Qwen3.8-Flash-Next-ROCmFP4-FAST-imatrix-GGUF,Qwen/Qwen3.8-Flash-Next,Qwen,china,gguf,2026-08-28
 ai21labs,AI21-Jamba-Reasoning-3B-GGUF,ai21labs/AI21-Jamba-Reasoning-3B-GGUF,ai21labs/AI21-Jamba-Reasoning-3B,ai21labs,us,gguf,2025-10-05
@@ -23,6 +24,7 @@ AngelSlim,Hy3-GGUF,AngelSlim/Hy3-GGUF,tencent/Hy3,tencent,china,gguf,2026-07-13
 AngelSlim,Hy4-flash-GGUF,AngelSlim/Hy4-flash-GGUF,tencent/Hy4-flash,tencent,china,gguf,2026-11-16
 antirez,deepseek-v4-gguf,antirez/deepseek-v4-gguf,deepseek-ai/DeepSeek-V4-Flash,deepseek-ai,china,gguf,2026-04-26
 antirez,deepseek-v4.1-flash-gguf,antirez/deepseek-v4.1-flash-gguf,deepseek-ai/DeepSeek-V4.1-Flash,deepseek-ai,china,gguf,2026-09-11
+antirez,ergo-gguf,antirez/ergo-gguf,Amazon-FMR/Ergo,Amazon-FMR,us,gguf,2026-12-02
 antirez,qwen3.8-flash-next-gguf,antirez/qwen3.8-flash-next-gguf,Qwen/Qwen3.8-Flash-Next,Qwen,china,gguf,2026-09-14
 apolo13x,Qwen3.5-27B-NVFP4,apolo13x/Qwen3.5-27B-NVFP4,Qwen/Qwen3.5-27B,Qwen,china,compressed-tensors,2026-02-26
 apolo13x,Qwen3.5-35B-A3B-NVFP4,apolo13x/Qwen3.5-35B-A3B-NVFP4,Qwen/Qwen3.5-35B-A3B,Qwen,china,compressed-tensors,2026-02-25
@@ -44,6 +46,8 @@ AtomicChat,Inkling-2-Mini-GGUF,AtomicChat/Inkling-2-Mini-GGUF,thinkingmachines/I
 AtomicChat,Ling-3.0-flash-GGUF,AtomicChat/Ling-3.0-flash-GGUF,inclusionAI/Ling-3.0-flash,inclusionAI,china,gguf,2026-08-04
 AtomicChat,Qwen3.8-27B-GGUF,AtomicChat/Qwen3.8-27B-GGUF,Qwen/Qwen3.8-27B,Qwen,china,gguf,2026-08-12
 AtomicChat,Qwen3.8-Flash-Next-GGUF,AtomicChat/Qwen3.8-Flash-Next-GGUF,Qwen/Qwen3.8-Flash-Next,Qwen,china,gguf,2026-08-26
+AtomicChat,Qwen4-35B-A3B-GGUF,AtomicChat/Qwen4-35B-A3B-GGUF,Qwen/Qwen4-35B-A3B,Qwen,china,gguf,2026-12-04
+AtomicChat,Ripple-65B-Preview-GGUF,AtomicChat/Ripple-65B-Preview-GGUF,ricursiveAI/Ripple-65B-Preview,ricursiveAI,us,gguf,2026-11-04
 avyukth,Qwen3.8-27B-AWQ-INT4,avyukth/Qwen3.8-27B-AWQ-INT4,Qwen/Qwen3.8-27B,Qwen,china,awq;compressed-tensors,2026-08-15
 AxionML,Qwen3.5-35B-A3B-NVFP4,AxionML/Qwen3.5-35B-A3B-NVFP4,Qwen/Qwen3.5-35B-A3B,Qwen,china,modelopt,2026-03-03
 AxionML,Qwen3.5-4B-NVFP4,AxionML/Qwen3.5-4B-NVFP4,Qwen/Qwen3.5-4B,Qwen,china,modelopt,2026-03-03
@@ -52,6 +56,7 @@ barrydeen,Qwen3.8-27B-AWQ-4bit,barrydeen/Qwen3.8-27B-AWQ-4bit,Qwen/Qwen3.8-27B,Q
 bartowski,allenai_Olmo-3.1-32B-Think-GGUF,bartowski/allenai_Olmo-3.1-32B-Think-GGUF,allenai/Olmo-3.1-32B-Think,allenai,us,gguf,2025-12-12
 bartowski,Codestral-22B-v0.1-GGUF,bartowski/Codestral-22B-v0.1-GGUF,mistralai/Codestral-22B-v0.1,mistralai,eu,gguf,2024-05-29
 bartowski,deepseek-ai_DeepSeek-R1-0528-Qwen3-8B-GGUF,bartowski/deepseek-ai_DeepSeek-R1-0528-Qwen3-8B-GGUF,deepseek-ai/DeepSeek-R1-0528-Qwen3-8B,deepseek-ai,china,gguf,2025-05-29
+bartowski,deepseek-ai_DeepSeek-V3-0324-GGUF,bartowski/deepseek-ai_DeepSeek-V3-0324-GGUF,deepseek-ai/DeepSeek-V3-0324,deepseek-ai,china,gguf,2025-03-24
 bartowski,DeepSeek-Coder-V2-Instruct-0724-GGUF,bartowski/DeepSeek-Coder-V2-Instruct-0724-GGUF,deepseek-ai/DeepSeek-Coder-V2-Instruct-0724,deepseek-ai,china,gguf,2024-09-10
 bartowski,DeepSeek-Coder-V2-Instruct-GGUF,bartowski/DeepSeek-Coder-V2-Instruct-GGUF,deepseek-ai/DeepSeek-Coder-V2-Instruct,deepseek-ai,china,gguf,2024-06-20
 bartowski,DeepSeek-Coder-V2-Lite-Instruct-GGUF,bartowski/DeepSeek-Coder-V2-Lite-Instruct-GGUF,deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct,deepseek-ai,china,gguf,2024-06-17
@@ -78,7 +83,9 @@ bartowski,google_gemma-4-E2B-it-GGUF,bartowski/google_gemma-4-E2B-it-GGUF,google
 bartowski,google_gemma-4-E4B-it-GGUF,bartowski/google_gemma-4-E4B-it-GGUF,google/gemma-4-E4B-it,google,us,gguf,2026-04-02
 bartowski,HuggingFaceTB_SmolLM3-3B-GGUF,bartowski/HuggingFaceTB_SmolLM3-3B-GGUF,HuggingFaceTB/SmolLM3-3B,HuggingFaceTB,us,gguf,2025-07-08
 bartowski,Hy3-GGUF,bartowski/Hy3-GGUF,tencent/Hy3,tencent,china,gguf,2026-07-11
+bartowski,Inkling-2-Mini-GGUF,bartowski/Inkling-2-Mini-GGUF,thinkingmachines/Inkling-2-Mini,thinkingmachines,us,gguf,2026-11-21
 bartowski,Ling-3.0-tiny-GGUF,bartowski/Ling-3.0-tiny-GGUF,inclusionAI/Ling-3.0-tiny,inclusionAI,china,gguf,2026-08-18
+bartowski,Ling-3.2-air-GGUF,bartowski/Ling-3.2-air-GGUF,inclusionAI/Ling-3.2-air,inclusionAI,china,gguf,2026-11-23
 bartowski,LiquidAI_LFM2.5-1.2B-Instruct-GGUF,bartowski/LiquidAI_LFM2.5-1.2B-Instruct-GGUF,LiquidAI/LFM2.5-1.2B-Instruct,LiquidAI,us,gguf,2026-01-06
 bartowski,Llama-3.1-Nemotron-70B-Instruct-HF-GGUF,bartowski/Llama-3.1-Nemotron-70B-Instruct-HF-GGUF,nvidia/Llama-3.1-Nemotron-70B-Instruct-HF,nvidia,us,gguf,2024-10-15
 bartowski,Llama-3.2-1B-Instruct-GGUF,bartowski/Llama-3.2-1B-Instruct-GGUF,meta-llama/Llama-3.2-1B-Instruct,meta-llama,us,gguf,2024-09-25
@@ -87,6 +94,7 @@ bartowski,Llama-3.3-70B-Instruct-GGUF,bartowski/Llama-3.3-70B-Instruct-GGUF,meta
 bartowski,Meta-Llama-3.1-70B-Instruct-GGUF,bartowski/Meta-Llama-3.1-70B-Instruct-GGUF,meta-llama/Llama-3.1-70B-Instruct,meta-llama,us,gguf,2024-07-23
 bartowski,Meta-Llama-3.1-8B-Instruct-GGUF,bartowski/Meta-Llama-3.1-8B-Instruct-GGUF,meta-llama/Llama-3.1-8B-Instruct,meta-llama,us,gguf,2024-07-23
 bartowski,meta-llama_Llama-4-Scout-17B-16E-Instruct-old-GGUF,bartowski/meta-llama_Llama-4-Scout-17B-16E-Instruct-old-GGUF,meta-llama/Llama-4-Scout-17B-16E-Instruct,meta-llama,us,gguf,2025-04-07
+bartowski,microsoft_Fara-7B-GGUF,bartowski/microsoft_Fara-7B-GGUF,microsoft/Fara-7B,microsoft,us,gguf,2025-11-24
 bartowski,microsoft_Phi-4-mini-instruct-GGUF,bartowski/microsoft_Phi-4-mini-instruct-GGUF,microsoft/Phi-4-mini-instruct,microsoft,us,gguf,2025-02-26
 bartowski,MiMo-V2.6-Distill-Qwen-9B-GGUF,bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF,XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B,XiaomiMiMo,china,gguf,2026-09-21
 bartowski,Ministral-8B-Instruct-2410-GGUF,bartowski/Ministral-8B-Instruct-2410-GGUF,mistralai/Ministral-8B-Instruct-2410,mistralai,eu,gguf,2024-10-21
@@ -99,9 +107,11 @@ bartowski,mistralai_Mistral-Small-3.1-24B-Instruct-2503-GGUF,bartowski/mistralai
 bartowski,mistralai_Mistral-Small-3.2-24B-Instruct-2506-GGUF,bartowski/mistralai_Mistral-Small-3.2-24B-Instruct-2506-GGUF,mistralai/Mistral-Small-3.2-24B-Instruct-2506,mistralai,eu,gguf,2025-06-20
 bartowski,moonshotai_Kimi-Linear-48B-A3B-Instruct-GGUF,bartowski/moonshotai_Kimi-Linear-48B-A3B-Instruct-GGUF,moonshotai/Kimi-Linear-48B-A3B-Instruct,moonshotai,china,gguf,2026-02-06
 bartowski,Muse-Glimmer-30B-GGUF,bartowski/Muse-Glimmer-30B-GGUF,meta-models/Muse-Glimmer-30B,meta-models,us,gguf,2026-08-10
+bartowski,Nanbeige_Nanbeige4.3-33B-GGUF,bartowski/Nanbeige_Nanbeige4.3-33B-GGUF,Nanbeige/Nanbeige4.3-33B,Nanbeige,china,gguf,2026-10-25
 bartowski,Nemotron-Mini-4B-Instruct-GGUF,bartowski/Nemotron-Mini-4B-Instruct-GGUF,nvidia/Nemotron-Mini-4B-Instruct,nvidia,us,gguf,2024-09-13
 bartowski,NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF,bartowski/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF,nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16,nvidia,us,gguf,2026-08-11
 bartowski,nvidia_Llama-3_3-Nemotron-Super-49B-v1-GGUF,bartowski/nvidia_Llama-3_3-Nemotron-Super-49B-v1-GGUF,nvidia/Llama-3_3-Nemotron-Super-49B-v1,nvidia,us,gguf,2025-03-18
+bartowski,nvidia_Nemotron-Cascade-2-30B-A3B-GGUF,bartowski/nvidia_Nemotron-Cascade-2-30B-A3B-GGUF,nvidia/Nemotron-Cascade-2-30B-A3B,nvidia,us,gguf,2026-03-21
 bartowski,nvidia_NVIDIA-Nemotron-Nano-9B-v2-GGUF,bartowski/nvidia_NVIDIA-Nemotron-Nano-9B-v2-GGUF,nvidia/NVIDIA-Nemotron-Nano-9B-v2,nvidia,us,gguf,2025-08-29
 bartowski,openai_gpt-oss-120b-GGUF,bartowski/openai_gpt-oss-120b-GGUF,openai/gpt-oss-120b,openai,us,gguf,2025-08-08
 bartowski,openai_gpt-oss-20b-GGUF,bartowski/openai_gpt-oss-20b-GGUF,openai/gpt-oss-20b,openai,us,gguf,2025-08-05
@@ -132,6 +142,7 @@ bartowski,Qwen2.5-Math-1.5B-Instruct-GGUF,bartowski/Qwen2.5-Math-1.5B-Instruct-G
 bartowski,Qwen2.5-Math-7B-Instruct-GGUF,bartowski/Qwen2.5-Math-7B-Instruct-GGUF,Qwen/Qwen2.5-Math-7B-Instruct,Qwen,china,gguf,2024-09-17
 bartowski,Qwen3.8-27B-GGUF,bartowski/Qwen3.8-27B-GGUF,Qwen/Qwen3.8-27B,Qwen,china,gguf,2026-08-14
 bartowski,Qwen3.8-Flash-Next-GGUF,bartowski/Qwen3.8-Flash-Next-GGUF,Qwen/Qwen3.8-Flash-Next,Qwen,china,gguf,2026-08-28
+bartowski,Qwen4-35B-A3B-GGUF,bartowski/Qwen4-35B-A3B-GGUF,Qwen/Qwen4-35B-A3B,Qwen,china,gguf,2026-12-04
 bartowski,Qwen_Qwen2.5-VL-32B-Instruct-GGUF,bartowski/Qwen_Qwen2.5-VL-32B-Instruct-GGUF,Qwen/Qwen2.5-VL-32B-Instruct,Qwen,china,gguf,2025-03-27
 bartowski,Qwen_Qwen2.5-VL-7B-Instruct-GGUF,bartowski/Qwen_Qwen2.5-VL-7B-Instruct-GGUF,Qwen/Qwen2.5-VL-7B-Instruct,Qwen,china,gguf,2025-05-08
 bartowski,Qwen_Qwen3-0.6B-GGUF,bartowski/Qwen_Qwen3-0.6B-GGUF,Qwen/Qwen3-0.6B,Qwen,china,gguf,2025-04-28
@@ -162,6 +173,8 @@ bartowski,QwQ-32B-Preview-GGUF,bartowski/QwQ-32B-Preview-GGUF,Qwen/QwQ-32B-Previ
 bartowski,SmolLM2-1.7B-Instruct-GGUF,bartowski/SmolLM2-1.7B-Instruct-GGUF,HuggingFaceTB/SmolLM2-1.7B-Instruct,HuggingFaceTB,us,gguf,2024-10-31
 bartowski,SmolLM2-135M-Instruct-GGUF,bartowski/SmolLM2-135M-Instruct-GGUF,HuggingFaceTB/SmolLM2-135M-Instruct,HuggingFaceTB,us,gguf,2024-10-31
 bartowski,SmolLM2-360M-Instruct-GGUF,bartowski/SmolLM2-360M-Instruct-GGUF,HuggingFaceTB/SmolLM2-360M-Instruct,HuggingFaceTB,us,gguf,2024-10-31
+bartowski,stepfun-ai_Step-3.5-Flash-GGUF,bartowski/stepfun-ai_Step-3.5-Flash-GGUF,stepfun-ai/Step-3.5-Flash,stepfun-ai,china,gguf,2026-02-07
+bartowski,tencent_Hunyuan-1.8B-Instruct-GGUF,bartowski/tencent_Hunyuan-1.8B-Instruct-GGUF,tencent/Hunyuan-1.8B-Instruct,tencent,china,gguf,2025-08-04
 bartowski,tencent_Hunyuan-7B-Instruct-GGUF,bartowski/tencent_Hunyuan-7B-Instruct-GGUF,tencent/Hunyuan-7B-Instruct,tencent,china,gguf,2025-08-04
 bartowski,THUDM_GLM-4-32B-0414-GGUF,bartowski/THUDM_GLM-4-32B-0414-GGUF,THUDM/GLM-4-32B-0414,THUDM,china,gguf,2025-04-14
 bartowski,zai-org_GLM-4.7-Flash-GGUF,bartowski/zai-org_GLM-4.7-Flash-GGUF,zai-org/GLM-4.7-Flash,zai-org,china,gguf,2026-01-20
@@ -256,10 +269,14 @@ DevQuasar-7,internlm.OREAL-7B-GGUF,DevQuasar-7/internlm.OREAL-7B-GGUF,internlm/O
 DevQuasar,deepseek-ai.DeepSeek-V3.2-GGUF,DevQuasar/deepseek-ai.DeepSeek-V3.2-GGUF,deepseek-ai/DeepSeek-V3.2,deepseek-ai,china,gguf,2026-01-31
 DevQuasar,Qwen.Qwen3-30B-A3B-Instruct-2507-W4A16-GPTQ,DevQuasar/Qwen.Qwen3-30B-A3B-Instruct-2507-W4A16-GPTQ,Qwen/Qwen3-30B-A3B-Instruct-2507,Qwen,china,compressed-tensors,2025-09-04
 DevQuasar,Qwen.Qwen3-Next-80B-A3B-Instruct-FP8-Dynamic,DevQuasar/Qwen.Qwen3-Next-80B-A3B-Instruct-FP8-Dynamic,Qwen/Qwen3-Next-80B-A3B-Instruct,Qwen,china,compressed-tensors,2025-09-12
+dhruvil237,gemma-4-26B-A4B-it-W4A16,dhruvil237/gemma-4-26B-A4B-it-W4A16,google/gemma-4-26B-A4B-it,google,us,gptq;compressed-tensors,2026-04-09
 drawais,Qwen3.6-27B-AWQ-INT4,drawais/Qwen3.6-27B-AWQ-INT4,Qwen/Qwen3.6-27B,Qwen,china,awq;compressed-tensors,2026-05-02
 ebircak,gemma-4-31B-it-4bit-W4A16-AWQ,ebircak/gemma-4-31B-it-4bit-W4A16-AWQ,google/gemma-4-31B-it,google,us,awq;compressed-tensors,2026-04-07
+Edge-Quant,Nanbeige4.1-3B-Q4_K_M-GGUF,Edge-Quant/Nanbeige4.1-3B-Q4_K_M-GGUF,Nanbeige/Nanbeige4.1-3B,Nanbeige,china,gguf,2026-02-11
+Edge-Quant,Nanbeige4.1-3B-Q8_0-GGUF,Edge-Quant/Nanbeige4.1-3B-Q8_0-GGUF,Nanbeige/Nanbeige4.1-3B,Nanbeige,china,gguf,2026-02-11
 ELVISIO,Qwen3-30B-A3B-AWQ,ELVISIO/Qwen3-30B-A3B-AWQ,Qwen/Qwen3-30B-A3B,Qwen,china,awq,2025-05-19
 empero-ai,Qwen3.8-27B-Ridge-GGUF,empero-ai/Qwen3.8-27B-Ridge-GGUF,Qwen/Qwen3.8-27B,Qwen,china,gguf,2026-08-15
+ente-ai,gemma-4-E2B-it-GGUF,ente-ai/gemma-4-E2B-it-GGUF,google/gemma-4-E2B-it,google,us,gguf,2026-08-05
 farbodtavakkoli,OTel-2.0-Decision-26B-A4B-4bit,farbodtavakkoli/OTel-2.0-Decision-26B-A4B-4bit,google/gemma-4-26B-A4B-it,google,us,gguf;awq;compressed-tensors,2026-10-06
 Felladrin,gguf-smollm-360M-instruct-add-basics,Felladrin/gguf-smollm-360M-instruct-add-basics,HuggingFaceTB/smollm-360M-instruct-add-basics,HuggingFaceTB,us,gguf,2024-08-16
 FenomAI,Qwen3.6-27B-AWQ-INT4,FenomAI/Qwen3.6-27B-AWQ-INT4,Qwen/Qwen3.6-27B,Qwen,china,compressed-tensors,2026-04-24
@@ -270,6 +287,7 @@ gaunernst,gemma-3-12b-it-int4-awq,gaunernst/gemma-3-12b-it-int4-awq,google/gemma
 gaunernst,gemma-3-27b-it-int4-awq,gaunernst/gemma-3-27b-it-int4-awq,google/gemma-3-27b-it,google,us,awq,2025-03-21
 gaunernst,gemma-3-4b-it-int4-awq,gaunernst/gemma-3-4b-it-int4-awq,google/gemma-3-4b-it,google,us,awq,2025-03-18
 Gensyn,Qwen2.5-32B-Instruct-bnb-4bit,Gensyn/Qwen2.5-32B-Instruct-bnb-4bit,Qwen/Qwen2.5-32B-Instruct,Qwen,china,bitsandbytes,2025-04-30
+ggml-org,Flint-v1.1-GGUF,ggml-org/Flint-v1.1-GGUF,RecursiveSI/flint-v1.1,RecursiveSI,us,gguf,2026-12-02
 ggml-org,gemma-3-12b-it-GGUF,ggml-org/gemma-3-12b-it-GGUF,google/gemma-3-12b-it,google,us,gguf,2025-03-12
 ggml-org,gemma-3-1b-it-GGUF,ggml-org/gemma-3-1b-it-GGUF,google/gemma-3-1b-it,google,us,gguf,2025-03-12
 ggml-org,gemma-3-27b-it-GGUF,ggml-org/gemma-3-27b-it-GGUF,google/gemma-3-27b-it,google,us,gguf,2025-03-12
@@ -285,6 +303,7 @@ ggml-org,gpt-oss-120b-GGUF,ggml-org/gpt-oss-120b-GGUF,openai/gpt-oss-120b,openai
 ggml-org,gpt-oss-20b-GGUF,ggml-org/gpt-oss-20b-GGUF,openai/gpt-oss-20b,openai,us,gguf,2025-08-02
 ggml-org,Inkling-2-Mini-GGUF,ggml-org/Inkling-2-Mini-GGUF,thinkingmachines/Inkling-2-Mini,thinkingmachines,us,gguf,2026-11-20
 ggml-org,moondream2-20250414-GGUF,ggml-org/moondream2-20250414-GGUF,vikhyatk/moondream2,vikhyatk,us,gguf,2025-05-25
+ggml-org,Qwen2-VL-2B-Instruct-GGUF,ggml-org/Qwen2-VL-2B-Instruct-GGUF,Qwen/Qwen2-VL-2B-Instruct,Qwen,china,gguf,2025-04-30
 ggml-org,Qwen2.5-Coder-0.5B-Q8_0-GGUF,ggml-org/Qwen2.5-Coder-0.5B-Q8_0-GGUF,Qwen/Qwen2.5-Coder-0.5B,Qwen,china,gguf,2025-01-31
 ggml-org,Qwen2.5-Coder-1.5B-Q8_0-GGUF,ggml-org/Qwen2.5-Coder-1.5B-Q8_0-GGUF,Qwen/Qwen2.5-Coder-1.5B,Qwen,china,gguf,2024-10-11
 ggml-org,Qwen2.5-Coder-14B-Q8_0-GGUF,ggml-org/Qwen2.5-Coder-14B-Q8_0-GGUF,Qwen/Qwen2.5-Coder-14B,Qwen,china,gguf,2024-11-18
@@ -294,16 +313,19 @@ ggml-org,Qwen2.5-VL-3B-Instruct-GGUF,ggml-org/Qwen2.5-VL-3B-Instruct-GGUF,Qwen/Q
 ggml-org,Qwen2.5-VL-7B-Instruct-GGUF,ggml-org/Qwen2.5-VL-7B-Instruct-GGUF,Qwen/Qwen2.5-VL-7B-Instruct,Qwen,china,gguf,2025-04-30
 ggml-org,Qwen3-0.6B-GGUF,ggml-org/Qwen3-0.6B-GGUF,Qwen/Qwen3-0.6B,Qwen,china,gguf,2025-04-28
 ggml-org,Qwen3-1.7B-GGUF,ggml-org/Qwen3-1.7B-GGUF,Qwen/Qwen3-1.7B,Qwen,china,gguf,2025-04-28
+ggml-org,Qwen3-14B-GGUF,ggml-org/Qwen3-14B-GGUF,Qwen/Qwen3-14B,Qwen,china,gguf,2025-04-28
 ggml-org,Qwen3-Coder-30B-A3B-Instruct-GGUF,ggml-org/Qwen3-Coder-30B-A3B-Instruct-GGUF,Qwen/Qwen3-Coder-30B-A3B-Instruct,Qwen,china,gguf,2026-10-22
 ggml-org,Qwen3-Coder-30B-A3B-Instruct-Q8_0-GGUF,ggml-org/Qwen3-Coder-30B-A3B-Instruct-Q8_0-GGUF,Qwen/Qwen3-Coder-30B-A3B-Instruct,Qwen,china,gguf,2025-08-20
 ggml-org,Qwen3-Omni-30B-A3B-Instruct-GGUF,ggml-org/Qwen3-Omni-30B-A3B-Instruct-GGUF,Qwen/Qwen3-Omni-30B-A3B-Instruct,Qwen,china,gguf,2026-04-13
 ggml-org,Qwen3-Omni-30B-A3B-Thinking-GGUF,ggml-org/Qwen3-Omni-30B-A3B-Thinking-GGUF,Qwen/Qwen3-Omni-30B-A3B-Thinking,Qwen,china,gguf,2026-04-13
+ggml-org,Qwen3-VL-2B-Instruct-GGUF,ggml-org/Qwen3-VL-2B-Instruct-GGUF,Qwen/Qwen3-VL-2B-Instruct,Qwen,china,gguf,2025-10-29
 ggml-org,Qwen3.5-0.8B-GGUF,ggml-org/Qwen3.5-0.8B-GGUF,Qwen/Qwen3.5-0.8B,Qwen,china,gguf,2026-04-28
 ggml-org,Qwen3.5-4B-GGUF,ggml-org/Qwen3.5-4B-GGUF,Qwen/Qwen3.5-4B,Qwen,china,gguf,2026-11-12
 ggml-org,Qwen3.6-27B-GGUF,ggml-org/Qwen3.6-27B-GGUF,Qwen/Qwen3.6-27B,Qwen,china,gguf,2026-04-22
 ggml-org,Qwen3.6-35B-A3B-GGUF,ggml-org/Qwen3.6-35B-A3B-GGUF,Qwen/Qwen3.6-35B-A3B,Qwen,china,gguf,2026-04-18
 ggml-org,Qwen3.8-27B-GGUF,ggml-org/Qwen3.8-27B-GGUF,Qwen/Qwen3.8-27B,Qwen,china,gguf,2026-08-14
 ggml-org,Qwen3.8-Flash-Next-GGUF,ggml-org/Qwen3.8-Flash-Next-GGUF,Qwen/Qwen3.8-Flash-Next,Qwen,china,gguf,2026-08-27
+ggml-org,Qwen4-35B-A3B-GGUF,ggml-org/Qwen4-35B-A3B-GGUF,Qwen/Qwen4-35B-A3B,Qwen,china,gguf,2026-12-04
 ggml-org,SmolLM3-3B-GGUF,ggml-org/SmolLM3-3B-GGUF,HuggingFaceTB/SmolLM3-3B,HuggingFaceTB,us,gguf,2025-07-08
 ggml-org,SmolVLM-256M-Instruct-GGUF,ggml-org/SmolVLM-256M-Instruct-GGUF,HuggingFaceTB/SmolVLM-256M-Instruct,HuggingFaceTB,us,gguf,2025-04-21
 ggml-org,SmolVLM-500M-Instruct-GGUF,ggml-org/SmolVLM-500M-Instruct-GGUF,HuggingFaceTB/SmolVLM-500M-Instruct,HuggingFaceTB,us,gguf,2025-04-21
@@ -454,16 +476,20 @@ ISTA-DASLab,DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF,ISTA-DASLab/DeepSeek-V4.1-Flas
 ISTA-DASLab,Inkling-2-Mini-GSQ-RCO-GGUF,ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF,thinkingmachines/Inkling-2-Mini,thinkingmachines,us,gguf,2026-11-26
 ISTA-DASLab,Qwen3.8-27B-GSQ-RCO-GGUF,ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF,Qwen/Qwen3.8-27B,Qwen,china,gguf,2026-08-28
 ISTA-DASLab,Qwen3.8-Flash-Next-GSQ-RCO-GGUF,ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF,Qwen/Qwen3.8-Flash-Next,Qwen,china,gguf,2026-09-07
+ISTA-DASLab,Qwen4-35B-A3B-GSQ-RCO-GGUF,ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF,Qwen/Qwen4-35B-A3B,Qwen,china,gguf,2026-12-05
 JamAndTeaStudios,DeepSeek-R1-Distill-Qwen-32B-FP8-Dynamic,JamAndTeaStudios/DeepSeek-R1-Distill-Qwen-32B-FP8-Dynamic,deepseek-ai/DeepSeek-R1-Distill-Qwen-32B,deepseek-ai,china,compressed-tensors,2025-01-27
 jart25,Qwen3-Next-80B-A3B-Thinking-Int4-GPTQ,jart25/Qwen3-Next-80B-A3B-Thinking-Int4-GPTQ,Qwen/Qwen3-Next-80B-A3B-Thinking,Qwen,china,gptq,2025-09-20
 JEILDLWLRMA,Qwen3-VL-8B-Instruct-NVFP4,JEILDLWLRMA/Qwen3-VL-8B-Instruct-NVFP4,Qwen/Qwen3-VL-8B-Instruct,Qwen,china,compressed-tensors,2026-02-02
 JohnConnor123,Kimi-VL-A3B-Thinking-BNB-4bit,JohnConnor123/Kimi-VL-A3B-Thinking-BNB-4bit,moonshotai/Kimi-VL-A3B-Thinking,moonshotai,china,bitsandbytes,2025-04-30
+Jundot,Qwen3.8-27B-oQ4e-mtp,Jundot/Qwen3.8-27B-oQ4e-mtp,Qwen/Qwen3.8-27B,Qwen,china,mlx,2026-08-17
 Jundot,Qwen3.8-Flash-Next-oQ4e-mtp,Jundot/Qwen3.8-Flash-Next-oQ4e-mtp,Qwen/Qwen3.8-Flash-Next,Qwen,china,mlx,2026-08-27
 JunHowie,Qwen3-14B-GPTQ-Int4,JunHowie/Qwen3-14B-GPTQ-Int4,Qwen/Qwen3-14B,Qwen,china,gptq,2025-04-30
 JunHowie,Qwen3-32B-GPTQ-Int4,JunHowie/Qwen3-32B-GPTQ-Int4,Qwen/Qwen3-32B,Qwen,china,gptq,2025-04-29
 JunHowie,Qwen3-4B-Instruct-2507-GPTQ-Int4,JunHowie/Qwen3-4B-Instruct-2507-GPTQ-Int4,Qwen/Qwen3-4B-Instruct-2507,Qwen,china,gptq,2025-09-01
 kaitchup,Phi-3-mini-4k-instruct-gptq-4bit,kaitchup/Phi-3-mini-4k-instruct-gptq-4bit,microsoft/Phi-3-mini-4k-instruct,microsoft,us,gptq,2024-04-25
 kaitchup,Qwen3.5-27B-NVFP4,kaitchup/Qwen3.5-27B-NVFP4,Qwen/Qwen3.5-27B,Qwen,china,compressed-tensors,2026-02-27
+kindlingai,glm-5.3-exlr8-k2-k3-k4,kindlingai/glm-5.3-exlr8-k2-k3-k4,zai-org/GLM-5.3-BF16,zai-org,china,exl3,2026-10-08
+kindlingai,glm-5.3-flash-exlr8-k2-k3-k4,kindlingai/glm-5.3-flash-exlr8-k2-k3-k4,zai-org/GLM-5.3-Flash-BF16,zai-org,china,exl3,2026-10-14
 KirillR,QwQ-32B-Preview-AWQ,KirillR/QwQ-32B-Preview-AWQ,Qwen/QwQ-32B-Preview,Qwen,china,awq,2024-11-27
 kishizaki-sci,Llama-4-Scout-17B-16E-Instruct-AWQ,kishizaki-sci/Llama-4-Scout-17B-16E-Instruct-AWQ,meta-llama/Llama-4-Scout-17B-16E-Instruct,meta-llama,us,awq,2025-04-12
 kosbu,Llama-3.3-70B-Instruct-AWQ,kosbu/Llama-3.3-70B-Instruct-AWQ,meta-llama/Llama-3.3-70B-Instruct,meta-llama,us,awq,2024-12-06
@@ -604,6 +630,7 @@ lmstudio-community,DeepSeek-R1-Distill-Qwen-7B-GGUF,lmstudio-community/DeepSeek-
 lmstudio-community,DeepSeek-V4-Flash-0731-GGUF,lmstudio-community/DeepSeek-V4-Flash-0731-GGUF,deepseek-ai/DeepSeek-V4-Flash-0731,deepseek-ai,china,gguf,2026-07-31
 lmstudio-community,Devstral-Small-2-24B-Instruct-2512-GGUF,lmstudio-community/Devstral-Small-2-24B-Instruct-2512-GGUF,mistralai/Devstral-Small-2-24B-Instruct-2512,mistralai,eu,gguf,2025-12-08
 lmstudio-community,Devstral-Small-2505-MLX-4bit,lmstudio-community/Devstral-Small-2505-MLX-4bit,mistralai/Devstral-Small-2505,mistralai,eu,mlx,2025-05-19
+lmstudio-community,flint-GGUF,lmstudio-community/flint-GGUF,RecursiveSI/flint,RecursiveSI,us,gguf,2026-10-20
 lmstudio-community,gemma-2-27b-it-GGUF,lmstudio-community/gemma-2-27b-it-GGUF,google/gemma-2-27b-it,google,us,gguf,2024-06-28
 lmstudio-community,gemma-2-2b-it-GGUF,lmstudio-community/gemma-2-2b-it-GGUF,google/gemma-2-2b-it,google,us,gguf,2024-07-31
 lmstudio-community,gemma-2-9b-it-GGUF,lmstudio-community/gemma-2-9b-it-GGUF,google/gemma-2-9b-it,google,us,gguf,2024-06-28
@@ -611,6 +638,7 @@ lmstudio-community,gemma-3-12b-it-GGUF,lmstudio-community/gemma-3-12b-it-GGUF,go
 lmstudio-community,gemma-3-12B-it-qat-GGUF,lmstudio-community/gemma-3-12B-it-qat-GGUF,google/gemma-3-12b-it,google,us,gguf,2025-04-18
 lmstudio-community,gemma-3-1b-it-GGUF,lmstudio-community/gemma-3-1b-it-GGUF,google/gemma-3-1b-it,google,us,gguf,2025-03-12
 lmstudio-community,gemma-3-1B-it-qat-GGUF,lmstudio-community/gemma-3-1B-it-qat-GGUF,google/gemma-3-1b-it,google,us,gguf,2025-04-18
+lmstudio-community,gemma-3-270m-it-MLX-8bit,lmstudio-community/gemma-3-270m-it-MLX-8bit,google/gemma-3-270m-it,google,us,mlx,2025-08-14
 lmstudio-community,gemma-3-27b-it-GGUF,lmstudio-community/gemma-3-27b-it-GGUF,google/gemma-3-27b-it,google,us,gguf,2025-03-12
 lmstudio-community,gemma-3-27B-it-qat-GGUF,lmstudio-community/gemma-3-27B-it-qat-GGUF,google/gemma-3-27b-it,google,us,gguf,2025-04-18
 lmstudio-community,gemma-3-4b-it-GGUF,lmstudio-community/gemma-3-4b-it-GGUF,google/gemma-3-4b-it,google,us,gguf,2025-03-12
@@ -766,6 +794,7 @@ lmstudio-community,Qwen3-Coder-Next-GGUF,lmstudio-community/Qwen3-Coder-Next-GGU
 lmstudio-community,Qwen3-Coder-Next-MLX-4bit,lmstudio-community/Qwen3-Coder-Next-MLX-4bit,Qwen/Qwen3-Coder-Next,Qwen,china,mlx,2026-02-02
 lmstudio-community,Qwen3-Coder-Next-MLX-6bit,lmstudio-community/Qwen3-Coder-Next-MLX-6bit,Qwen/Qwen3-Coder-Next,Qwen,china,mlx,2026-02-02
 lmstudio-community,Qwen3-Coder-Next-MLX-8bit,lmstudio-community/Qwen3-Coder-Next-MLX-8bit,Qwen/Qwen3-Coder-Next,Qwen,china,mlx,2026-02-02
+lmstudio-community,Qwen3-Next-80B-A3B-Instruct-GGUF,lmstudio-community/Qwen3-Next-80B-A3B-Instruct-GGUF,Qwen/Qwen3-Next-80B-A3B-Instruct,Qwen,china,gguf,2025-12-01
 lmstudio-community,Qwen3-Next-80B-A3B-Instruct-MLX-4bit,lmstudio-community/Qwen3-Next-80B-A3B-Instruct-MLX-4bit,Qwen/Qwen3-Next-80B-A3B-Instruct,Qwen,china,mlx,2025-09-15
 lmstudio-community,Qwen3-Next-80B-A3B-Instruct-MLX-5bit,lmstudio-community/Qwen3-Next-80B-A3B-Instruct-MLX-5bit,Qwen/Qwen3-Next-80B-A3B-Instruct,Qwen,china,mlx,2025-09-15
 lmstudio-community,Qwen3-Next-80B-A3B-Instruct-MLX-6bit,lmstudio-community/Qwen3-Next-80B-A3B-Instruct-MLX-6bit,Qwen/Qwen3-Next-80B-A3B-Instruct,Qwen,china,mlx,2025-09-15
@@ -809,6 +838,7 @@ lmstudio-community,Qwen3.8-27B-MLX-4bit,lmstudio-community/Qwen3.8-27B-MLX-4bit,
 lmstudio-community,Qwen3.8-27B-MLX-5bit,lmstudio-community/Qwen3.8-27B-MLX-5bit,Qwen/Qwen3.8-27B,Qwen,china,mlx,2026-08-14
 lmstudio-community,Qwen3.8-27B-MLX-6bit,lmstudio-community/Qwen3.8-27B-MLX-6bit,Qwen/Qwen3.8-27B,Qwen,china,mlx,2026-08-14
 lmstudio-community,Qwen3.8-27B-MLX-8bit,lmstudio-community/Qwen3.8-27B-MLX-8bit,Qwen/Qwen3.8-27B,Qwen,china,mlx,2026-08-14
+lmstudio-community,Qwen4-35B-A3B-GGUF,lmstudio-community/Qwen4-35B-A3B-GGUF,Qwen/Qwen4-35B-A3B,Qwen,china,gguf,2026-12-04
 lmstudio-community,QwQ-32B-GGUF,lmstudio-community/QwQ-32B-GGUF,Qwen/QwQ-32B,Qwen,china,gguf,2025-03-05
 lmstudio-community,Seed-OSS-36B-Instruct-GGUF,lmstudio-community/Seed-OSS-36B-Instruct-GGUF,ByteDance-Seed/Seed-OSS-36B-Instruct,ByteDance-Seed,china,gguf,2025-08-23
 lmstudio-community,Seed-OSS-36B-Instruct-MLX-4bit,lmstudio-community/Seed-OSS-36B-Instruct-MLX-4bit,ByteDance-Seed/Seed-OSS-36B-Instruct,ByteDance-Seed,china,mlx,2025-08-26
@@ -1008,6 +1038,7 @@ mlx-community,Qwen3.6-35B-A3B-8bit,mlx-community/Qwen3.6-35B-A3B-8bit,Qwen/Qwen3
 mlx-community,Qwen3.8-27B-4bit,mlx-community/Qwen3.8-27B-4bit,Qwen/Qwen3.8-27B,Qwen,china,mlx,2026-08-14
 mlx-community,Qwen3.8-27B-8bit,mlx-community/Qwen3.8-27B-8bit,Qwen/Qwen3.8-27B,Qwen,china,mlx,2026-08-14
 mmangkad,Qwen3.6-27B-NVFP4,mmangkad/Qwen3.6-27B-NVFP4,Qwen/Qwen3.6-27B,Qwen,china,modelopt,2026-04-22
+mmnga,Moonlight-16B-A3B-Instruct-gguf,mmnga/Moonlight-16B-A3B-Instruct-gguf,moonshotai/Moonlight-16B-A3B-Instruct,moonshotai,china,gguf,2025-02-23
 modularai,Llama-3.1-8B-Instruct-GGUF,modularai/Llama-3.1-8B-Instruct-GGUF,meta-llama/Llama-3.1-8B-Instruct,meta-llama,us,gguf,2024-09-04
 moondream,moondream-2b-2025-04-14-4bit,moondream/moondream-2b-2025-04-14-4bit,moondream/moondream-2b-2025-04-14,moondream,us,gguf,2025-05-20
 mradermacher,gemma-2-27b-i1-GGUF,mradermacher/gemma-2-27b-i1-GGUF,google/gemma-2-27b,google,us,gguf,2024-07-02
@@ -1018,6 +1049,8 @@ mradermacher,OREAL-7B-i1-GGUF,mradermacher/OREAL-7B-i1-GGUF,internlm/OREAL-7B,in
 mradermacher,Qwen2-57B-A14B-GGUF,mradermacher/Qwen2-57B-A14B-GGUF,Qwen/Qwen2-57B-A14B,Qwen,china,gguf,2024-06-23
 mradermacher,Qwen2-57B-A14B-Instruct-i1-GGUF,mradermacher/Qwen2-57B-A14B-Instruct-i1-GGUF,Qwen/Qwen2-57B-A14B-Instruct,Qwen,china,gguf,2024-06-23
 mradermacher,Qwen2.5-VL-7B-Instruct-GGUF,mradermacher/Qwen2.5-VL-7B-Instruct-GGUF,Qwen/Qwen2.5-VL-7B-Instruct,Qwen,china,gguf,2025-04-11
+mradermacher,Qwen3.5-122B-A10B-GGUF,mradermacher/Qwen3.5-122B-A10B-GGUF,Qwen/Qwen3.5-122B-A10B,Qwen,china,gguf,2026-02-25
+mradermacher,Qwen3.5-122B-A10B-i1-GGUF,mradermacher/Qwen3.5-122B-A10B-i1-GGUF,Qwen/Qwen3.5-122B-A10B,Qwen,china,gguf,2026-02-27
 mradermacher,SmolLM2-135M-Instruct-GGUF,mradermacher/SmolLM2-135M-Instruct-GGUF,HuggingFaceTB/SmolLM2-135M-Instruct,HuggingFaceTB,us,gguf;onnx,2024-11-13
 mradermacher,translategemma-12b-it-GGUF,mradermacher/translategemma-12b-it-GGUF,google/translategemma-12b-it,google,us,gguf,2026-01-16
 mradermacher,Trinity-Nano-Base-GGUF,mradermacher/Trinity-Nano-Base-GGUF,arcee-ai/Trinity-Nano-Base,arcee-ai,us,gguf,2025-12-02
@@ -1025,6 +1058,9 @@ mradermacher,UI-TARS-1.5-7B-GGUF,mradermacher/UI-TARS-1.5-7B-GGUF,ByteDance-Seed
 mratsim,GLM-4-32B-0414.w4a16-gptq,mratsim/GLM-4-32B-0414.w4a16-gptq,zai-org/GLM-4-32B-0414,zai-org,china,gptq;compressed-tensors,2025-05-04
 mratsim,MiniMax-M2.5-BF16-INT4-AWQ,mratsim/MiniMax-M2.5-BF16-INT4-AWQ,MiniMaxAI/MiniMax-M2.5,MiniMaxAI,china,awq;compressed-tensors,2026-02-14
 Myric,Laguna-S-2.1-APEX-GGUF,Myric/Laguna-S-2.1-APEX-GGUF,poolside/Laguna-S-2.1,poolside,us,gguf,2026-07-22
+Nanbeige,Nanbeige4.2-3B-GPTQ-Int8,Nanbeige/Nanbeige4.2-3B-GPTQ-Int8,Nanbeige/Nanbeige4.2-3B,Nanbeige,china,compressed-tensors,2026-08-06
+Nanbeige,Nanbeige4.3-33B-INT4,Nanbeige/Nanbeige4.3-33B-INT4,Nanbeige/Nanbeige4.3-33B,Nanbeige,china,compressed-tensors,2026-10-31
+Nanbeige,Nanbeige4.3-33B-INT8,Nanbeige/Nanbeige4.3-33B-INT8,Nanbeige/Nanbeige4.3-33B,Nanbeige,china,compressed-tensors,2026-10-31
 NangWeiLun,MiMo-VL-7B-RL-2508-bnb-4bit-fp4,NangWeiLun/MiMo-VL-7B-RL-2508-bnb-4bit-fp4,XiaomiMiMo/MiMo-VL-7B-RL-2508,XiaomiMiMo,china,bitsandbytes,2025-09-09
 NeuralNotwerk,Mistral-Medium-3.5-128B-NVFP4,NeuralNotwerk/Mistral-Medium-3.5-128B-NVFP4,mistralai/Mistral-Medium-3.5-128B,mistralai,eu,compressed-tensors,2026-04-30
 NexaAI,DeepSeek-OCR-GGUF,NexaAI/DeepSeek-OCR-GGUF,deepseek-ai/DeepSeek-OCR,deepseek-ai,china,gguf,2025-11-04
@@ -1057,6 +1093,7 @@ nvidia,Mistral-Medium-3.5-128B-NVFP4,nvidia/Mistral-Medium-3.5-128B-NVFP4,mistra
 nvidia,Nemotron-Mini-4B-Instruct-ONNX-INT4,nvidia/Nemotron-Mini-4B-Instruct-ONNX-INT4,nvidia/Nemotron-Mini-4B-Instruct,nvidia,us,onnx,2024-11-15
 nvidia,NVIDIA-Nemotron-3-Nano-4B-GGUF,nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF,nvidia/NVIDIA-Nemotron-3-Nano-4B-FP8,nvidia,us,gguf,2026-03-07
 nvidia,NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF,nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF,nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16,nvidia,us,gguf,2026-10-07
+nvidia,NVIDIA-Nemotron-3.5-Bolt-E2B-2GB,nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB,nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16,nvidia,us,gguf,2026-11-18
 nvidia,NVIDIA-Nemotron-3.5-Bolt-E4B-4GB,nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB,nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16,nvidia,us,gguf,2026-10-05
 nvidia,Phi-4-multimodal-instruct-NVFP4,nvidia/Phi-4-multimodal-instruct-NVFP4,microsoft/Phi-4-multimodal-instruct,microsoft,us,modelopt,2025-09-05
 nvidia,Phi-4-reasoning-plus-FP8,nvidia/Phi-4-reasoning-plus-FP8,microsoft/Phi-4-reasoning-plus,microsoft,us,modelopt,2025-09-05
@@ -1146,15 +1183,21 @@ openbmb,MiniCPM4-8B-mlx,openbmb/MiniCPM4-8B-mlx,openbmb/MiniCPM4-8B,openbmb,chin
 openbmb,MiniCPM4.1-8B-AutoAWQ,openbmb/MiniCPM4.1-8B-AutoAWQ,openbmb/MiniCPM4.1-8B,openbmb,china,awq,2025-09-04
 openbmb,MiniCPM4.1-8B-GGUF,openbmb/MiniCPM4.1-8B-GGUF,openbmb/MiniCPM4.1-8B,openbmb,china,gguf,2025-09-04
 openbmb,MiniCPM4.1-8B-GPTQ,openbmb/MiniCPM4.1-8B-GPTQ,openbmb/MiniCPM4.1-8B,openbmb,china,gptq,2025-09-04
+openbmb,MiniCPM5-15B-A2.5B-GGUF,openbmb/MiniCPM5-15B-A2.5B-GGUF,openbmb/MiniCPM5-15B-A2.5B,openbmb,china,gguf,2026-11-18
+openbmb,MiniCPM5-15B-A2.5B-GPTQ,openbmb/MiniCPM5-15B-A2.5B-GPTQ,openbmb/MiniCPM5-15B-A2.5B,openbmb,china,awq,2026-11-24
+openbmb,MiniCPM5-15B-A2.5B-LiteRT,openbmb/MiniCPM5-15B-A2.5B-LiteRT,openbmb/MiniCPM5-15B-A2.5B,openbmb,china,litert,2026-11-25
 openbmb,MiniCPM5-1B-GGUF,openbmb/MiniCPM5-1B-GGUF,openbmb/MiniCPM5-1B,openbmb,china,gguf,2026-05-24
 openbmb,MiniCPM5-1B-MLX,openbmb/MiniCPM5-1B-MLX,openbmb/MiniCPM5-1B,openbmb,china,mlx,2026-05-24
 openbmb,MiniCPM5-2B-DSpark-GGUF,openbmb/MiniCPM5-2B-DSpark-GGUF,openbmb/MiniCPM5-2B-DSpark,openbmb,china,gguf,2026-09-09
 openbmb,MiniCPM5-2B-GGUF,openbmb/MiniCPM5-2B-GGUF,openbmb/MiniCPM5-2B,openbmb,china,gguf,2026-09-05
 openbmb,MiniCPM5-2B-GPTQ,openbmb/MiniCPM5-2B-GPTQ,openbmb/MiniCPM5-2B,openbmb,china,awq,2026-09-07
 openbmb,MiniCPM5-2B-MLX,openbmb/MiniCPM5-2B-MLX,openbmb/MiniCPM5-2B,openbmb,china,mlx,2026-09-05
+OpenTensorLab,gemma-4-E4B-it-W4A16-AutoRound-GPTQ,OpenTensorLab/gemma-4-E4B-it-W4A16-AutoRound-GPTQ,google/gemma-4-E4B-it,google,us,gptq;auto-round,2026-04-12
+OpenTensorLab,Qwen3.8-27B-W4A16-AutoRound-GPTQ,OpenTensorLab/Qwen3.8-27B-W4A16-AutoRound-GPTQ,Qwen/Qwen3.8-27B,Qwen,china,gptq;auto-round,2026-08-14
 OpenVINO,Phi-3.5-vision-instruct-int8-ov,OpenVINO/Phi-3.5-vision-instruct-int8-ov,microsoft/Phi-3.5-vision-instruct,microsoft,us,openvino,2025-01-21
 Orion-zhen,Qwen2.5-Coder-7B-Instruct-AWQ,Orion-zhen/Qwen2.5-Coder-7B-Instruct-AWQ,Qwen/Qwen2.5-Coder-7B-Instruct,Qwen,china,awq,2024-09-20
 osllmai-community,DeepSeek-R1-Distill-Qwen-14B-GGUF,osllmai-community/DeepSeek-R1-Distill-Qwen-14B-GGUF,deepseek-ai/DeepSeek-R1-Distill-Qwen-14B,deepseek-ai,china,gguf,2025-01-24
+owao,Nanbeige4.2-3B-GGUF,owao/Nanbeige4.2-3B-GGUF,Nanbeige/Nanbeige4.2-3B,Nanbeige,china,gguf,2026-07-21
 palmfuture,Qwen3.6-35B-A3B-GPTQ-Int4,palmfuture/Qwen3.6-35B-A3B-GPTQ-Int4,Qwen/Qwen3.6-35B-A3B,Qwen,china,gptq,2026-04-17
 PassingByPixels,Qwen3.8-27B-NVFP4,PassingByPixels/Qwen3.8-27B-NVFP4,Qwen/Qwen3.8-27B,Qwen,china,modelopt,2026-08-14
 paultimothymooney,Qwen2.5-7B-Instruct-Q4_K_M-GGUF,paultimothymooney/Qwen2.5-7B-Instruct-Q4_K_M-GGUF,Qwen/Qwen2.5-7B-Instruct,Qwen,china,gguf,2024-09-18
@@ -1162,7 +1205,9 @@ pearsonkyle,Qwen3.8-27B-GPTQ-W4A16,pearsonkyle/Qwen3.8-27B-GPTQ-W4A16,Qwen/Qwen3
 peasantsmith,DeepSeek-V4.1-Flash-1017-Maya-GGUF,peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF,deepseek-ai/DeepSeek-V4.1-Flash-1017,deepseek-ai,china,gguf,2026-10-19
 peasantsmith,GLM-5.3-Flash-Maya-GGUF,peasantsmith/GLM-5.3-Flash-Maya-GGUF,zai-org/GLM-5.3-Flash,zai-org,china,gguf,2026-10-07
 peasantsmith,Hy4-Flash-Maya-GGUF,peasantsmith/Hy4-Flash-Maya-GGUF,tencent/Hy4-flash,tencent,china,gguf,2026-11-18
+peasantsmith,MiniMax-M3.1-Flash-Maya-GGUF,peasantsmith/MiniMax-M3.1-Flash-Maya-GGUF,MiniMaxAI/MiniMax-M3.1-Flash,MiniMaxAI,china,gguf,2026-10-26
 peculiar-ragdoll,Dirk-Qwen3.8-27B-GGUF,peculiar-ragdoll/Dirk-Qwen3.8-27B-GGUF,Qwen/Qwen3.8-27B,Qwen,china,gguf,2026-08-14
+peculiar-ragdoll,Sharp-MiniCPM5-2B-GGUF,peculiar-ragdoll/Sharp-MiniCPM5-2B-GGUF,openbmb/MiniCPM5-2B,openbmb,china,gguf,2026-09-13
 pentacoxian-dev,Qwen3.8-Flash-Next-IQ3E-Q8D-MTP-GGUF,pentacoxian-dev/Qwen3.8-Flash-Next-IQ3E-Q8D-MTP-GGUF,Qwen/Qwen3.8-Flash-Next,Qwen,china,gguf,2026-09-24
 pfeifferj,DeepSeek-V4.1-Flash-GSQ-RCO-GGUF,pfeifferj/DeepSeek-V4.1-Flash-GSQ-RCO-GGUF,deepseek-ai/DeepSeek-V4.1-Flash,deepseek-ai,china,gguf,2026-09-13
 philbert440,Qwen3.8-27B-W4A16-AWQ,philbert440/Qwen3.8-27B-W4A16-AWQ,Qwen/Qwen3.8-27B,Qwen,china,awq;compressed-tensors,2026-08-14
@@ -1400,6 +1445,10 @@ rapatsky,Hy-Memory-30B-A3B-GGUF,rapatsky/Hy-Memory-30B-A3B-GGUF,tencent/Hy-Memor
 rapid-mlx,Ling-3.0-tiny-MLX-4bit,rapid-mlx/Ling-3.0-tiny-MLX-4bit,inclusionAI/Ling-3.0-tiny,inclusionAI,china,mlx,2026-08-11
 rdtand,Qwen3.6-27B-PrismaQuant-5.5bit-vllm,rdtand/Qwen3.6-27B-PrismaQuant-5.5bit-vllm,Qwen/Qwen3.6-27B,Qwen,china,compressed-tensors,2026-04-22
 rdtand,Qwen3.6-35B-A3B-PrismaQuant-4.75bit-vllm,rdtand/Qwen3.6-35B-A3B-PrismaQuant-4.75bit-vllm,Qwen/Qwen3.6-35B-A3B,Qwen,china,compressed-tensors,2026-04-20
+RecursiveSI,flint-int4,RecursiveSI/flint-int4,RecursiveSI/flint,RecursiveSI,us,mlx,2026-10-21
+RecursiveSI,flint-int4-gguf,RecursiveSI/flint-int4-gguf,RecursiveSI/flint,RecursiveSI,us,gguf,2026-10-21
+RecursiveSI,flint-nvfp4-gguf,RecursiveSI/flint-nvfp4-gguf,RecursiveSI/flint,RecursiveSI,us,gguf,2026-10-21
+RecursiveSI,flint-v1.1-int4,RecursiveSI/flint-v1.1-int4,RecursiveSI/flint-v1.1,RecursiveSI,us,mlx,2026-12-01
 RedHatAI,DeepSeek-R1-Distill-Llama-70B-FP8-dynamic,RedHatAI/DeepSeek-R1-Distill-Llama-70B-FP8-dynamic,deepseek-ai/DeepSeek-R1-Distill-Llama-70B,deepseek-ai,china,compressed-tensors,2025-02-01
 RedHatAI,DeepSeek-R1-Distill-Llama-8B-quantized.w8a8,RedHatAI/DeepSeek-R1-Distill-Llama-8B-quantized.w8a8,deepseek-ai/DeepSeek-R1-Distill-Llama-8B,deepseek-ai,china,compressed-tensors,2025-02-01
 RedHatAI,DeepSeek-R1-Distill-Qwen-32B-FP8-dynamic,RedHatAI/DeepSeek-R1-Distill-Qwen-32B-FP8-dynamic,deepseek-ai/DeepSeek-R1-Distill-Qwen-32B,deepseek-ai,china,compressed-tensors,2025-02-01
@@ -1444,6 +1493,7 @@ RedHatAI,Meta-Llama-3.1-8B-FP8,RedHatAI/Meta-Llama-3.1-8B-FP8,meta-llama/Llama-3
 RedHatAI,Meta-Llama-3.1-8B-Instruct-FP8,RedHatAI/Meta-Llama-3.1-8B-Instruct-FP8,meta-llama/Llama-3.1-8B-Instruct,meta-llama,us,compressed-tensors,2024-07-23
 RedHatAI,Meta-Llama-3.1-8B-Instruct-FP8-dynamic,RedHatAI/Meta-Llama-3.1-8B-Instruct-FP8-dynamic,meta-llama/Llama-3.1-8B-Instruct,meta-llama,us,compressed-tensors,2024-07-23
 RedHatAI,Meta-Llama-3.1-8B-Instruct-quantized.w4a16,RedHatAI/Meta-Llama-3.1-8B-Instruct-quantized.w4a16,meta-llama/Llama-3.1-8B-Instruct,meta-llama,us,gptq;compressed-tensors,2024-07-26
+RedHatAI,Meta-Llama-3.1-8B-Instruct-quantized.w8a16,RedHatAI/Meta-Llama-3.1-8B-Instruct-quantized.w8a16,meta-llama/Llama-3.1-8B-Instruct,meta-llama,us,compressed-tensors,2024-07-24
 RedHatAI,Meta-Llama-3.1-8B-Instruct-quantized.w8a8,RedHatAI/Meta-Llama-3.1-8B-Instruct-quantized.w8a8,meta-llama/Llama-3.1-8B-Instruct,meta-llama,us,compressed-tensors,2024-07-24
 RedHatAI,Mistral-7B-Instruct-v0.3-GPTQ-4bit,RedHatAI/Mistral-7B-Instruct-v0.3-GPTQ-4bit,mistralai/Mistral-7B-Instruct-v0.3,mistralai,eu,gptq,2024-05-23
 RedHatAI,Mistral-Small-24B-Instruct-2501-FP8-dynamic,RedHatAI/Mistral-Small-24B-Instruct-2501-FP8-dynamic,mistralai/Mistral-Small-24B-Instruct-2501,mistralai,eu,compressed-tensors,2025-01-30
@@ -1521,6 +1571,7 @@ stepfun-ai,Step-3.5-Flash-GGUF-Q4_K_S,stepfun-ai/Step-3.5-Flash-GGUF-Q4_K_S,step
 stepfun-ai,Step-3.5-Flash-GGUF-Q8_0,stepfun-ai/Step-3.5-Flash-GGUF-Q8_0,stepfun-ai/Step-3.5-Flash,stepfun-ai,china,gguf,2026-02-07
 stepfun-ai,Step-3.7-Flash-GGUF,stepfun-ai/Step-3.7-Flash-GGUF,stepfun-ai/Step-3.7-Flash,stepfun-ai,china,gguf,2026-05-28
 stepfun-ai,Step-5-Preview-NVFP4,stepfun-ai/Step-5-Preview-NVFP4,stepfun-ai/Step-5-Preview,stepfun-ai,china,modelopt,2026-10-14
+strata-engine,Qwen4-35B-A3B-Strata,strata-engine/Qwen4-35B-A3B-Strata,Qwen/Qwen4-35B-A3B,Qwen,china,gguf,2026-12-04
 superjob,Qwen3-4B-Instruct-2507-GPTQ-Int4,superjob/Qwen3-4B-Instruct-2507-GPTQ-Int4,Qwen/Qwen3-4B-Instruct-2507,Qwen,china,gptq;compressed-tensors,2025-12-12
 taobao-mnn,deepseek-llm-7b-chat-MNN,taobao-mnn/deepseek-llm-7b-chat-MNN,deepseek-ai/deepseek-llm-7b-chat,deepseek-ai,china,hqq,2024-09-27
 taobao-mnn,Qwen2.5-0.5B-Instruct-MNN,taobao-mnn/Qwen2.5-0.5B-Instruct-MNN,Qwen/Qwen2.5-0.5B-Instruct,Qwen,china,hqq,2024-09-20
@@ -1558,6 +1609,7 @@ TheBloke,Falcon-180B-Chat-GPTQ,TheBloke/Falcon-180B-Chat-GPTQ,tiiuae/falcon-180B
 TheBloke,Llama-2-13B-chat-AWQ,TheBloke/Llama-2-13B-chat-AWQ,meta-llama/Llama-2-13b-chat-hf,meta-llama,us,awq,2023-09-18
 TheBloke,Llama-2-13B-chat-GGUF,TheBloke/Llama-2-13B-chat-GGUF,meta-llama/Llama-2-13b-chat-hf,meta-llama,us,gguf,2023-09-04
 TheBloke,Llama-2-13B-chat-GPTQ,TheBloke/Llama-2-13B-chat-GPTQ,meta-llama/Llama-2-13b-chat-hf,meta-llama,us,gptq,2023-07-18
+TheBloke,Llama-2-13B-GGUF,TheBloke/Llama-2-13B-GGUF,meta-llama/Llama-2-13b-hf,meta-llama,us,gguf,2023-09-04
 TheBloke,Llama-2-13B-GPTQ,TheBloke/Llama-2-13B-GPTQ,meta-llama/Llama-2-13b-hf,meta-llama,us,gptq,2023-07-18
 TheBloke,Llama-2-70B-Chat-AWQ,TheBloke/Llama-2-70B-Chat-AWQ,meta-llama/Llama-2-70b-chat-hf,meta-llama,us,awq,2023-09-19
 TheBloke,Llama-2-70B-Chat-GGUF,TheBloke/Llama-2-70B-Chat-GGUF,meta-llama/Llama-2-70b-chat-hf,meta-llama,us,gguf,2023-09-04
@@ -1620,6 +1672,7 @@ tiiuae,Falcon3-7B-Instruct-GPTQ-Int8,tiiuae/Falcon3-7B-Instruct-GPTQ-Int8,tiiuae
 tiiuae,Falcon3-Mamba-7B-Instruct-GGUF,tiiuae/Falcon3-Mamba-7B-Instruct-GGUF,tiiuae/Falcon3-Mamba-7B-Instruct,tiiuae,other,gguf,2024-12-16
 turintech,gemma-4-E2B-it-Artemis-GGUF,turintech/gemma-4-E2B-it-Artemis-GGUF,google/gemma-4-E2B-it-qat-q4_0-unquantized,google,us,gguf,2026-10-12
 turintech,gemma-4-E4B-it-Artemis-GGUF,turintech/gemma-4-E4B-it-Artemis-GGUF,google/gemma-4-E4B-it-qat-q4_0-unquantized,google,us,gguf,2026-10-12
+turintech,Nemotron-3.5-Bolt-E4B-Artemis-GGUF,turintech/Nemotron-3.5-Bolt-E4B-Artemis-GGUF,nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16,nvidia,us,gguf,2026-10-28
 turintech,Qwen3.5-0.8B-Artemis-GGUF,turintech/Qwen3.5-0.8B-Artemis-GGUF,Qwen/Qwen3.5-0.8B,Qwen,china,gguf,2026-10-15
 turintech,Qwen3.5-2B-Artemis-GGUF,turintech/Qwen3.5-2B-Artemis-GGUF,Qwen/Qwen3.5-2B,Qwen,china,gguf,2026-10-15
 turintech,Qwen3.5-4B-Artemis-GGUF,turintech/Qwen3.5-4B-Artemis-GGUF,Qwen/Qwen3.5-4B,Qwen,china,gguf,2026-10-14
@@ -1649,9 +1702,12 @@ unsloth,DeepSeek-R1-Distill-Qwen-32B-GGUF,unsloth/DeepSeek-R1-Distill-Qwen-32B-G
 unsloth,DeepSeek-R1-Distill-Qwen-7B-GGUF,unsloth/DeepSeek-R1-Distill-Qwen-7B-GGUF,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,deepseek-ai,china,gguf,2025-01-20
 unsloth,DeepSeek-R1-Distill-Qwen-7B-unsloth-bnb-4bit,unsloth/DeepSeek-R1-Distill-Qwen-7B-unsloth-bnb-4bit,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,deepseek-ai,china,bitsandbytes,2025-01-20
 unsloth,DeepSeek-R1-GGUF,unsloth/DeepSeek-R1-GGUF,deepseek-ai/DeepSeek-R1,deepseek-ai,china,gguf,2025-01-20
+unsloth,DeepSeek-R1-GGUF-UD,unsloth/DeepSeek-R1-GGUF-UD,deepseek-ai/DeepSeek-R1,deepseek-ai,china,gguf,2025-04-20
 unsloth,DeepSeek-V3-0324-GGUF,unsloth/DeepSeek-V3-0324-GGUF,deepseek-ai/DeepSeek-V3-0324,deepseek-ai,china,gguf,2025-03-25
+unsloth,DeepSeek-V3-0324-GGUF-UD,unsloth/DeepSeek-V3-0324-GGUF-UD,deepseek-ai/DeepSeek-V3-0324,deepseek-ai,china,gguf,2025-04-21
 unsloth,DeepSeek-V3-GGUF,unsloth/DeepSeek-V3-GGUF,deepseek-ai/DeepSeek-V3,deepseek-ai,china,gguf,2025-01-06
 unsloth,DeepSeek-V3.1-GGUF,unsloth/DeepSeek-V3.1-GGUF,deepseek-ai/DeepSeek-V3.1,deepseek-ai,china,gguf,2025-08-21
+unsloth,DeepSeek-V3.1-Terminus-GGUF,unsloth/DeepSeek-V3.1-Terminus-GGUF,deepseek-ai/DeepSeek-V3.1-Terminus,deepseek-ai,china,gguf,2025-09-22
 unsloth,DeepSeek-V3.2-GGUF,unsloth/DeepSeek-V3.2-GGUF,deepseek-ai/DeepSeek-V3.2,deepseek-ai,china,gguf,2026-01-29
 unsloth,DeepSeek-V4-Flash-0731-GGUF,unsloth/DeepSeek-V4-Flash-0731-GGUF,deepseek-ai/DeepSeek-V4-Flash-0731,deepseek-ai,china,gguf,2026-07-31
 unsloth,DeepSeek-V4-Flash-GGUF,unsloth/DeepSeek-V4-Flash-GGUF,deepseek-ai/DeepSeek-V4-Flash,deepseek-ai,china,gguf,2026-07-06
@@ -1662,6 +1718,7 @@ unsloth,Devstral-Small-2-24B-Instruct-2512-GGUF,unsloth/Devstral-Small-2-24B-Ins
 unsloth,Devstral-Small-2505-GGUF,unsloth/Devstral-Small-2505-GGUF,mistralai/Devstral-Small-2505,mistralai,eu,gguf,2025-05-21
 unsloth,diffusiongemma-26B-A4B-it-GGUF,unsloth/diffusiongemma-26B-A4B-it-GGUF,google/diffusiongemma-26B-A4B-it,google,us,gguf,2026-06-10
 unsloth,ERNIE-4.5-21B-A3B-Thinking-GGUF,unsloth/ERNIE-4.5-21B-A3B-Thinking-GGUF,baidu/ERNIE-4.5-21B-A3B-Thinking,baidu,china,gguf,2025-09-10
+unsloth,flint-GGUF,unsloth/flint-GGUF,RecursiveSI/flint,RecursiveSI,us,gguf,2026-10-20
 unsloth,gemma-2-2b-bnb-4bit,unsloth/gemma-2-2b-bnb-4bit,google/gemma-2-2b,google,us,bitsandbytes,2024-07-31
 unsloth,gemma-2-9b-bnb-4bit,unsloth/gemma-2-9b-bnb-4bit,google/gemma-2-9b,google,us,bitsandbytes,2024-06-27
 unsloth,gemma-2-9b-it-bnb-4bit,unsloth/gemma-2-9b-it-bnb-4bit,google/gemma-2-9b-it,google,us,bitsandbytes,2024-07-03
@@ -1722,6 +1779,7 @@ unsloth,Inkling-2-Mini-GGUF,unsloth/Inkling-2-Mini-GGUF,thinkingmachines/Inkling
 unsloth,inkling-GGUF,unsloth/inkling-GGUF,thinkingmachines/Inkling,thinkingmachines,us,gguf,2026-07-14
 unsloth,Inkling-Small-GGUF,unsloth/Inkling-Small-GGUF,thinkingmachines/Inkling-Small,thinkingmachines,us,gguf,2026-07-30
 unsloth,Kimi-K2-Instruct-GGUF,unsloth/Kimi-K2-Instruct-GGUF,moonshotai/Kimi-K2-Instruct,moonshotai,china,gguf,2025-07-12
+unsloth,Kimi-K2-Thinking-GGUF,unsloth/Kimi-K2-Thinking-GGUF,moonshotai/Kimi-K2-Thinking,moonshotai,china,gguf,2025-11-07
 unsloth,Kimi-K2.5-GGUF,unsloth/Kimi-K2.5-GGUF,moonshotai/Kimi-K2.5,moonshotai,china,gguf,2026-01-27
 unsloth,Kimi-K2.6-GGUF,unsloth/Kimi-K2.6-GGUF,moonshotai/Kimi-K2.6,moonshotai,china,gguf;compressed-tensors,2026-04-20
 unsloth,Kimi-K2.7-Code-GGUF,unsloth/Kimi-K2.7-Code-GGUF,moonshotai/Kimi-K2.7-Code,moonshotai,china,gguf;compressed-tensors,2026-06-12
@@ -1777,6 +1835,7 @@ unsloth,Ministral-3-8B-Reasoning-2512-GGUF,unsloth/Ministral-3-8B-Reasoning-2512
 unsloth,mistral-7b-instruct-v0.2-bnb-4bit,unsloth/mistral-7b-instruct-v0.2-bnb-4bit,mistralai/Mistral-7B-Instruct-v0.2,mistralai,eu,bitsandbytes,2024-01-21
 unsloth,mistral-7b-instruct-v0.3-bnb-4bit,unsloth/mistral-7b-instruct-v0.3-bnb-4bit,mistralai/Mistral-7B-Instruct-v0.3,mistralai,eu,bitsandbytes,2024-05-22
 unsloth,mistral-7b-v0.3-bnb-4bit,unsloth/mistral-7b-v0.3-bnb-4bit,mistralai/Mistral-7B-v0.3,mistralai,eu,bitsandbytes,2024-05-22
+unsloth,Mistral-Large-3-675B-Instruct-2512-GGUF,unsloth/Mistral-Large-3-675B-Instruct-2512-GGUF,mistralai/Mistral-Large-3-675B-Instruct-2512,mistralai,eu,gguf,2025-12-07
 unsloth,Mistral-Medium-3.5-128B-GGUF,unsloth/Mistral-Medium-3.5-128B-GGUF,mistralai/Mistral-Medium-3.5-128B,mistralai,eu,gguf,2026-04-27
 unsloth,Mistral-Small-24B-Instruct-2501-GGUF,unsloth/Mistral-Small-24B-Instruct-2501-GGUF,mistralai/Mistral-Small-24B-Instruct-2501,mistralai,eu,gguf,2025-01-30
 unsloth,Mistral-Small-24B-Instruct-2501-unsloth-bnb-4bit,unsloth/Mistral-Small-24B-Instruct-2501-unsloth-bnb-4bit,mistralai/Mistral-Small-24B-Instruct-2501,mistralai,eu,bitsandbytes,2025-01-30
@@ -1876,6 +1935,7 @@ unsloth,Qwen3-8B-GGUF,unsloth/Qwen3-8B-GGUF,Qwen/Qwen3-8B,Qwen,china,gguf,2025-0
 unsloth,Qwen3-8B-unsloth-bnb-4bit,unsloth/Qwen3-8B-unsloth-bnb-4bit,Qwen/Qwen3-8B,Qwen,china,bitsandbytes,2025-04-28
 unsloth,Qwen3-Coder-30B-A3B-Instruct-1M-GGUF,unsloth/Qwen3-Coder-30B-A3B-Instruct-1M-GGUF,Qwen/Qwen3-Coder-30B-A3B-Instruct,Qwen,china,gguf,2025-07-31
 unsloth,Qwen3-Coder-30B-A3B-Instruct-GGUF,unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF,Qwen/Qwen3-Coder-30B-A3B-Instruct,Qwen,china,gguf,2025-07-31
+unsloth,Qwen3-Coder-480B-A35B-Instruct-1M-GGUF,unsloth/Qwen3-Coder-480B-A35B-Instruct-1M-GGUF,Qwen/Qwen3-Coder-480B-A35B-Instruct,Qwen,china,gguf,2025-07-22
 unsloth,Qwen3-Coder-480B-A35B-Instruct-GGUF,unsloth/Qwen3-Coder-480B-A35B-Instruct-GGUF,Qwen/Qwen3-Coder-480B-A35B-Instruct,Qwen,china,gguf,2025-07-22
 unsloth,Qwen3-Coder-Next-FP8-Dynamic,unsloth/Qwen3-Coder-Next-FP8-Dynamic,Qwen/Qwen3-Coder-Next,Qwen,china,compressed-tensors,2026-02-03
 unsloth,Qwen3-Coder-Next-GGUF,unsloth/Qwen3-Coder-Next-GGUF,Qwen/Qwen3-Coder-Next,Qwen,china,gguf,2026-02-03
@@ -1916,14 +1976,14 @@ unsloth,Qwen3.8-27B-GGUF,unsloth/Qwen3.8-27B-GGUF,Qwen/Qwen3.8-27B,Qwen,china,gg
 unsloth,Qwen3.8-27B-NVFP4,unsloth/Qwen3.8-27B-NVFP4,Qwen/Qwen3.8-27B,Qwen,china,compressed-tensors,2026-08-13
 unsloth,Qwen3.8-27B-unsloth-bnb-4bit,unsloth/Qwen3.8-27B-unsloth-bnb-4bit,Qwen/Qwen3.8-27B,Qwen,china,bitsandbytes,2026-08-13
 unsloth,Qwen3.8-Flash-Next-GGUF,unsloth/Qwen3.8-Flash-Next-GGUF,Qwen/Qwen3.8-Flash-Next,Qwen,china,gguf,2026-08-26
+unsloth,Qwen4-35B-A3B-GGUF,unsloth/Qwen4-35B-A3B-GGUF,Qwen/Qwen4-35B-A3B,Qwen,china,gguf,2026-12-03
 unsloth,QwQ-32B-GGUF,unsloth/QwQ-32B-GGUF,Qwen/QwQ-32B,Qwen,china,gguf,2025-03-05
 unsloth,Seed-OSS-36B-Instruct-GGUF,unsloth/Seed-OSS-36B-Instruct-GGUF,ByteDance-Seed/Seed-OSS-36B-Instruct,ByteDance-Seed,china,gguf,2025-08-24
 unsloth,SmolLM2-135M-Instruct-GGUF,unsloth/SmolLM2-135M-Instruct-GGUF,HuggingFaceTB/SmolLM2-135M-Instruct,HuggingFaceTB,us,gguf,2024-10-31
+unsloth,SmolLM3-3B-GGUF,unsloth/SmolLM3-3B-GGUF,HuggingFaceTB/SmolLM3-3B,HuggingFaceTB,us,gguf,2025-07-08
 unsloth,Step-3.7-Flash-GGUF,unsloth/Step-3.7-Flash-GGUF,stepfun-ai/Step-3.7-Flash,stepfun-ai,china,gguf,2026-05-29
 Valdemardi,DeepSeek-R1-Distill-Llama-70B-AWQ,Valdemardi/DeepSeek-R1-Distill-Llama-70B-AWQ,deepseek-ai/DeepSeek-R1-Distill-Llama-70B,deepseek-ai,china,awq,2025-01-20
 Valdemardi,DeepSeek-R1-Distill-Qwen-32B-AWQ,Valdemardi/DeepSeek-R1-Distill-Qwen-32B-AWQ,deepseek-ai/DeepSeek-R1-Distill-Qwen-32B,deepseek-ai,china,awq,2025-01-20
-Vishva007,gemma-4-E4B-it-W4A16-AutoRound-GPTQ,Vishva007/gemma-4-E4B-it-W4A16-AutoRound-GPTQ,google/gemma-4-E4B-it,google,us,gptq;auto-round,2026-04-12
-Vishva007,Qwen3.8-27B-W4A16-AutoRound-GPTQ,Vishva007/Qwen3.8-27B-W4A16-AutoRound-GPTQ,Qwen/Qwen3.8-27B,Qwen,china,gptq;auto-round,2026-08-14
 vrfai,Qwen3.6-27B-FP8,vrfai/Qwen3.6-27B-FP8,Qwen/Qwen3.6-27B,Qwen,china,compressed-tensors,2026-04-24
 warshanks,Qwen3-4B-Instruct-2507-AWQ,warshanks/Qwen3-4B-Instruct-2507-AWQ,Qwen/Qwen3-4B-Instruct-2507,Qwen,china,compressed-tensors,2025-08-06
 webhie,Qwen3.6-27B-int4-AutoRound-Code,webhie/Qwen3.6-27B-int4-AutoRound-Code,Qwen/Qwen3.6-27B,Qwen,china,auto-round,2026-05-12
@@ -1931,6 +1991,8 @@ winninghealth,olmOCR-2-7B-1025-INT4,winninghealth/olmOCR-2-7B-1025-INT4,allenai/
 xCloudinfo,xGemable-12B-coder-v1.5-GGUF,xCloudinfo/xGemable-12B-coder-v1.5-GGUF,google/gemma-4-12B-it,google,us,gguf,2026-07-10
 XiaomiMiMo,MiMo-VL-7B-RL-GGUF,XiaomiMiMo/MiMo-VL-7B-RL-GGUF,XiaomiMiMo/MiMo-VL-7B-RL,XiaomiMiMo,china,gguf,2025-06-08
 XiaomiMiMo,MiMo-VL-7B-SFT-GGUF,XiaomiMiMo/MiMo-VL-7B-SFT-GGUF,XiaomiMiMo/MiMo-VL-7B-SFT,XiaomiMiMo,china,gguf,2025-06-08
+XingChen-AGI,Xing4.0-29B-A4B-GGUF,XingChen-AGI/Xing4.0-29B-A4B-GGUF,XingChen-AGI/Xing4.0-29B-A4B,XingChen-AGI,china,gguf,2026-09-16
+Xylolabs,Hy4-flash-GGUF,Xylolabs/Hy4-flash-GGUF,tencent/Hy4-flash,tencent,china,gguf,2026-11-18
 ykarout,Qwen3.6-35B-A3B-NVFP4,ykarout/Qwen3.6-35B-A3B-NVFP4,Qwen/Qwen3.6-35B-A3B,Qwen,china,modelopt,2026-04-18
 Youssofal,Qwen3.8-27B-MTPLX-Optimized-Speed,Youssofal/Qwen3.8-27B-MTPLX-Optimized-Speed,Qwen/Qwen3.8-27B,Qwen,china,mlx,2026-08-14
 Youssofal,Qwen3.8-Flash-Next-MTPLX-Optimized-Speed,Youssofal/Qwen3.8-Flash-Next-MTPLX-Optimized-Speed,Qwen/Qwen3.8-Flash-Next,Qwen,china,mlx,2026-08-28
