@@ -625,6 +625,7 @@ inclusionAI,Ling-3.1-flash,inclusionAI/Ling-3.1-flash
 inclusionAI,Ling-3.1-flash-1019,inclusionAI/Ling-3.1-flash-1019
 inclusionAI,Ling-3.1-flash-base,inclusionAI/Ling-3.1-flash-base
 inclusionAI,Ling-3.2-air,inclusionAI/Ling-3.2-air
+inclusionAI,Ling-3.2-flash,inclusionAI/Ling-3.2-flash
 inclusionAI,Ling-Coder-lite,inclusionAI/Ling-Coder-lite
 inclusionAI,Ling-Coder-lite-base,inclusionAI/Ling-Coder-lite-base
 inclusionAI,Ling-flash-2.0,inclusionAI/Ling-flash-2.0
@@ -1034,6 +1035,8 @@ Nanbeige,Nanbeige4.2-3B-FP8,Nanbeige/Nanbeige4.2-3B-FP8
 Nanbeige,Nanbeige4.3-33B,Nanbeige/Nanbeige4.3-33B
 Nanbeige,Nanbeige4.3-33B-Base,Nanbeige/Nanbeige4.3-33B-Base
 Nanbeige,Nanbeige4.3-33B-FP8,Nanbeige/Nanbeige4.3-33B-FP8
+Nanbeige,Nanbeige4.3-3B,Nanbeige/Nanbeige4.3-3B
+Nanbeige,Nanbeige4.3-3B-FP8,Nanbeige/Nanbeige4.3-3B-FP8
 nvidia,AceInstruct-1.5B,nvidia/AceInstruct-1.5B
 nvidia,AceInstruct-72B,nvidia/AceInstruct-72B
 nvidia,AceInstruct-7B,nvidia/AceInstruct-7B
@@ -1148,6 +1151,7 @@ nvidia,NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16,nvidia/NVIDIA-Nemotron-3.5-Lig
 nvidia,NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4,nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4
 nvidia,NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4-DFlash,nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4-DFlash
 nvidia,NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4-DSpark,nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4-DSpark
+nvidia,NVIDIA-Nemotron-3.5-Lightning-30B-A3B-SoloSpec,nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-SoloSpec
 nvidia,NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Base-BF16,nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Base-BF16
 nvidia,NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16,nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16
 nvidia,NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4,nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4
@@ -1644,6 +1648,7 @@ tencent,Youtu-LLM-2B,tencent/Youtu-LLM-2B
 tencent,Youtu-LLM-2B-Base,tencent/Youtu-LLM-2B-Base
 thinkingmachines,Inkling,thinkingmachines/Inkling
 thinkingmachines,Inkling-2-Mini,thinkingmachines/Inkling-2-Mini
+thinkingmachines,Inkling-2-Mini-Base,thinkingmachines/Inkling-2-Mini-Base
 thinkingmachines,Inkling-2-Small,thinkingmachines/Inkling-2-Small
 thinkingmachines,Inkling-2-Small-MXFP8,thinkingmachines/Inkling-2-Small-MXFP8
 thinkingmachines,Inkling-NVFP4,thinkingmachines/Inkling-NVFP4

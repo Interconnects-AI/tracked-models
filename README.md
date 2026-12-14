@@ -202,6 +202,12 @@ Models intentionally excluded from tracking despite high download counts:
 
 ## Changelog
 
+### 2026-12-14
+- Weekly Hugging Face sync
+- Added 5 models to `models.csv`: inclusionAI, Nanbeige, nvidia, thinkingmachines
+- Added 2 models to `extra_models.csv`: nex-agi
+- 249 candidates rejected, 43 left for manual review
+
 ### 2026-12-07
 - Weekly Hugging Face sync
 - Added 7 models to `models.csv`: h2oai, nvidia, openbmb
