@@ -128,6 +128,23 @@ python metadata/validate_release_date_corrections.py
 python -m unittest metadata/test_validate_release_date_corrections.py
 ```
 
+### `provider_x_handles.csv`
+
+Canonical mapping from Hugging Face `provider` namespaces to public company
+display names and X handles, used for Artifacts Log social posts and cross-repo
+reporting (migrated from `open-model-analysis/data/provider_x_handles.csv`).
+
+| Column | Description |
+|--------|-------------|
+| `provider` | Exact Hugging Face org/user/family key. |
+| `company_name` | Public display name used in social posts. |
+| `x_handle` | Official X handle (`@handle`), or blank when none exists / suspended. |
+| `status` | Verification status (`manual-override`, `hf-org-linked`, `company-handle-via-web`, `accepted-parent-org-handle`, `org-handle`, `no-dedicated-x`, etc.). |
+| `source` | Supporting Hugging Face org page, model card, company site, or X profile URL. |
+
+Keep rows sorted case-insensitively by `provider`, preserve `#` header notes
+and `manual-override` rows, and use Unix (`\n`) line endings.
+
 ## Conventions
 
 - Dates use `YYYY-MM-DD`.

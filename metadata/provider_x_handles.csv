@@ -1,0 +1,85 @@
+# Manual overrides (DO NOT auto-revert to scraped values):
+#   google -> @GoogleAI (not @Google), nvidia -> @NVIDIAAI (not @NVIDIA)
+#   OpenGVLab: suspended on X as of Feb 2026
+# Status "manual-override" means human-verified, preferred handle.
+# Status "hf-org-linked"      -> X handle is linked from the HF org page.
+# Status "company-handle-via-web" -> handle found via web search (NOT linked on HF org page).
+# Status "no-dedicated-x"    -> org has no dedicated X account (parent institution only).
+# Source collection for coverage: https://huggingface.co/collections/interconnects/artifacts-26
+# Updated: Dec 14 2026 (migrated from open-model-analysis and added issues 24-26 providers).
+# provider is the Hugging Face org/user/family key; company_name is the public display name for posts.
+provider,company_name,x_handle,status,source
+AikidoSec,Aikido Security,@AikidoSecurity,company-handle-via-web,https://www.aikido.dev
+allenai,Allen Institute for AI,@allen_ai,hf-org-linked,https://huggingface.co/allenai
+Amazon-FMR,Amazon,@AmazonFMR,company-handle-via-web,https://x.com/AmazonFMR
+amd,AMD,@AMD,hf-org-linked,https://huggingface.co/amd
+baidu,Baidu,@Baidu_Inc,hf-org-linked,https://huggingface.co/baidu
+baseten,Baseten,@baseten,hf-org-linked,https://huggingface.co/baseten
+black-forest-labs,Black Forest Labs,@bfl_ai,hf-org-linked,https://huggingface.co/black-forest-labs
+Cloudflare,Cloudflare,@Cloudflare,hf-org-linked,https://huggingface.co/Cloudflare
+CohereLabs,Cohere,@Cohere_Labs,hf-org-linked,https://huggingface.co/CohereLabs
+datalab-to,Datalab,@datalabto,hf-org-linked,https://huggingface.co/datalab-to
+deepseek-ai,DeepSeek,@deepseek_ai,hf-org-linked,https://huggingface.co/deepseek-ai
+dots-studio,Dots Studio,@dotsstudioai,hf-model-card-linked,https://huggingface.co/dots-studio/dots3-note-prev/blob/main/README.md
+dphn,Dolphin,@dphnAI,hf-org-linked,https://huggingface.co/dphn
+fal,fal,@fal,hf-org-linked,https://huggingface.co/fal
+fishaudio,Fish Audio,@FishAudio,hf-org-linked,https://huggingface.co/fishaudio
+FluidVoice-Labs,FluidVoice,@FluidVoiceApp,hf-org-linked,https://huggingface.co/FluidVoice-Labs
+google,Google,@GoogleAI,manual-override,https://x.com/GoogleAI
+Hcompany,H Company,@hcompany_ai,hf-org-linked,https://huggingface.co/Hcompany
+HuggingFaceCode,Hugging Face,@huggingface,accepted-parent-org-handle,https://x.com/huggingface/with_replies
+HuggingFaceTB,Hugging Face,@huggingface,accepted-parent-org-handle,https://x.com/huggingface/with_replies
+ibm-granite,IBM,@IBM,org-handle,https://x.com/IBM/with_replies
+ideogram-ai,Ideogram,@ideogram_ai,hf-org-linked,https://huggingface.co/ideogram-ai
+IFM,Institute of Foundation Models,@IFM_AI,hf-org-linked,https://huggingface.co/IFM
+inception42,Institute of Foundation Models,@IFM_AI,accepted-parent-org-handle,https://huggingface.co/inception42
+inclusionAI,InclusionAI,@TheInclusionAI,hf-org-linked,https://huggingface.co/inclusionAI
+internlm,InternLM,@intern_lm,hf-org-linked,https://huggingface.co/internlm
+JetBrains,JetBrains,@jetbrains,hf-org-linked,https://huggingface.co/JetBrains
+kandinskylab,Kandinsky Lab,@kandinskylab_ai,hf-org-linked,https://huggingface.co/kandinskylab
+krea,KREA,@krea_ai,hf-org-linked,https://huggingface.co/krea
+Kwaipilot,Kwaipilot,@KwaiAICoder,hf-org-linked,https://huggingface.co/Kwaipilot
+LiquidAI,Liquid AI,@liquidai,hf-org-linked,https://huggingface.co/LiquidAI
+llava-hf,LLaVA,,no-public-x-on-hf-page,https://huggingface.co/llava-hf
+marin-community,Marin Community,,no-dedicated-x,https://huggingface.co/marin-community
+meituan-longcat,Meituan LongCat,@Meituan_LongCat,company-handle-via-web,https://x.com/Meituan_LongCat
+meta-llama,Meta,@AIatMeta,meta-ai-handle,https://x.com/metaai/with_replies
+meta-models,Meta,@AIatMeta,meta-ai-handle,https://x.com/metaai/with_replies
+microsoft,Microsoft,@Microsoft,org-handle,https://x.com/Microsoft/affiliates
+MiniMaxAI,MiniMax,@MiniMax_AI,hf-org-linked,https://huggingface.co/MiniMaxAI
+mistralai,Mistral AI,@mistralai,hf-org-linked,https://huggingface.co/mistralai
+moondream,Moondream,@moondreamai,hf-org-linked,https://huggingface.co/moondream
+moonshotai,Moonshot AI,@Kimi_Moonshot,hf-org-linked,https://huggingface.co/moonshotai
+Motif-Technologies,Motif Technologies,@motif_tech,manual-override,https://x.com/motif_tech
+Nanbeige,Nanbeige,@nanbeige,hf-org-linked,https://huggingface.co/Nanbeige
+nex-agi,Nex AGI,@NexEcosystem,company-handle-via-web,https://x.com/NexEcosystem
+nvidia,NVIDIA,@NVIDIAAI,manual-override,https://x.com/NVIDIAAI
+openai,OpenAI,@OpenAI,official-handle,https://help.openai.com/hi-in/articles/11725090-verifying-communications-from-openai
+openbmb,OpenBMB,@OpenBMB,hf-org-linked,https://huggingface.co/openbmb
+OpenGVLab,OpenGVLab,,suspended-on-x,https://huggingface.co/OpenGVLab
+ornith-ai,Ornith,@ornith_,hf-org-linked,https://huggingface.co/ornith-ai
+OVHaiLLM,OVHcloud,@OVHaiLLM,hf-org-linked,https://huggingface.co/OVHaiLLM
+PaddlePaddle,PaddlePaddle,@PaddlePaddle,hf-org-linked,https://huggingface.co/PaddlePaddle
+perplexity-ai,Perplexity,@perplexity_ai,hf-org-linked,https://huggingface.co/perplexity-ai
+Photoroom,Photoroom,@photoroom_ML,company-handle-via-web,https://x.com/photoroom_ML
+poolside,Poolside,@poolsideai,hf-org-linked,https://huggingface.co/poolside
+prism-ml,Prism ML,@PrismML,hf-org-linked,https://huggingface.co/prism-ml
+Qwen,Qwen,@alibaba_qwen,hf-org-linked,https://huggingface.co/Qwen
+RecursiveSI,Recursive Superintelligence,@Recursive_SI,company-handle-via-web,https://x.com/Recursive_SI
+rednote-hilab,RedNote HiLab,,no-public-x-on-hf-page,https://huggingface.co/rednote-hilab
+reflection,Reflection,@reflection_ai,hf-org-linked,https://huggingface.co/reflection
+ricursiveAI,Ricursive Intelligence,@RicursiveAI,hf-org-linked,https://huggingface.co/ricursiveAI
+sensenova,SenseNova,@SenseTime_AI,accepted-parent-org-handle,https://x.com/SenseTime_AI
+SmolLM,Hugging Face,@huggingface,model-family-alias-to-org-handle,https://x.com/huggingface/with_replies
+Snowflake,Snowflake,@Snowflake,hf-org-linked,https://huggingface.co/Snowflake
+stepfun-ai,StepFun,@StepFun_ai,hf-org-linked,https://huggingface.co/stepfun-ai
+superwhisper,Superwhisper,@superwhisper,hf-org-linked,https://huggingface.co/superwhisper
+swiss-ai,Swiss AI Initiative,@apertusllm,hf-org-linked,https://huggingface.co/swiss-ai
+tencent,Tencent,@TencentGlobal,org-handle,https://x.com/TencentGlobal/with_replies
+thinkingmachines,Thinking Machines,@thinkymachines,company-handle-via-web,https://x.com/thinkymachines
+trillionlabs,Trillion Labs,@TrillionLabs,company-handle-via-web,https://x.com/TrillionLabs
+upstage,Upstage,@upstageai,hf-org-linked,https://huggingface.co/upstage
+vikhyatk,Vikhyat K,@vikhyatk,hf-user-linked,https://huggingface.co/vikhyatk
+XiaomiMiMo,Xiaomi,@Xiaomi,parent-company-handle,https://x.com/Xiaomi/affiliates
+zai-org,Z.ai,@Zai_org,hf-org-linked,https://huggingface.co/zai-org
+Zyphra,Zyphra,@ZyphraAI,hf-org-linked,https://huggingface.co/Zyphra
