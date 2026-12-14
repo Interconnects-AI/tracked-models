@@ -56,6 +56,13 @@ class Decision:
     reason: str
 
 
+@dataclass(frozen=True)
+class ReviewItem:
+    model_id: str
+    reason: str
+    created_at: datetime | None = None
+
+
 def resolve_missing(api: HfApi, model_id: str):
     """What the Hub now serves for a tracked repository absent from its
     organization's listing: the repository under its new id after a rename, or
@@ -383,11 +390,35 @@ def sorted_additions(
     return sorted(additions, key=lambda row: (row[0].lower(), row[1].lower(), row[2]))
 
 
+def sorted_review_rows(review_rows: list[ReviewItem]) -> list[ReviewItem]:
+    return sorted(
+        review_rows,
+        key=lambda row: (
+            row.created_at is None,
+            -row.created_at.date().toordinal() if row.created_at else 0,
+            row.model_id.lower(),
+        ),
+    )
+
+
+def review_markdown_table(review_rows: list[ReviewItem]) -> str:
+    if not review_rows:
+        return "_None._"
+
+    lines = ["| created | modelId | reason |", "|---|---|---|"]
+    for row in sorted_review_rows(review_rows):
+        created = row.created_at.date().isoformat() if row.created_at else "unknown"
+        model_id = row.model_id.replace("|", "\\|").replace("\n", " ")
+        reason = row.reason.replace("|", "\\|").replace("\n", " ")
+        lines.append(f"| {created} | `{model_id}` | {reason} |")
+    return "\n".join(lines)
+
+
 def write_report(
     report_path: Path,
     sync_after: datetime | None,
     additions_by_path: dict[str, list[tuple[str, str, str, str]]],
-    review_rows: list[tuple[str, str]],
+    review_rows: list[ReviewItem],
     rejected_by_reason: dict[str, list[str]],
     mention: str,
     renamed_rows: list[tuple[str, str, str]] | None = None,
@@ -448,7 +479,7 @@ def write_report(
             "",
             "## Needs manual review",
             "",
-            markdown_table(sorted(review_rows, key=lambda row: row[0].lower())),
+            review_markdown_table(review_rows),
             "",
             "## Rejected",
             "",
@@ -501,7 +532,7 @@ def write_report(
 
 def update_readme_changelog(
     additions_by_path: dict[str, list[tuple[str, str, str, str]]],
-    review_rows: list[tuple[str, str]],
+    review_rows: list[ReviewItem],
     rejected_by_reason: dict[str, list[str]],
 ) -> None:
     model_additions = additions_by_path["models.csv"]
@@ -612,7 +643,7 @@ def main() -> None:
     new_orgs: set[str] = set()
     additions_by_path: dict[str, list[tuple[str, str, str, str]]] = defaultdict(list)
     rejected_by_reason: dict[str, list[str]] = defaultdict(list)
-    review_rows: list[tuple[str, str]] = []
+    review_rows: list[ReviewItem] = []
     default_path_by_org: dict[str, str] = {}
     tracked_models_by_org: dict[str, list[tuple[str, str]]] = defaultdict(list)
 
@@ -658,11 +689,8 @@ def main() -> None:
                 continue
             if decision.bucket == "review":
                 # The window has no memory, so an unhandled candidate is listed
-                # again each week; its date shows which ones are new.
-                reason = decision.reason
-                if created_at:
-                    reason += f"; created {created_at.date()}"
-                review_rows.append((model.id, reason))
+                # again each week; sorting newest first keeps recent releases at the top.
+                review_rows.append(ReviewItem(model.id, decision.reason, created_at))
                 continue
 
             target_path = (
@@ -763,8 +791,9 @@ def main() -> None:
         print()
 
     print("Needs manual review:")
-    for model_id, reason in sorted(review_rows, key=lambda row: row[0].lower()):
-        print(f"{model_id} -- {reason}")
+    for row in sorted_review_rows(review_rows):
+        created = row.created_at.date().isoformat() if row.created_at else "unknown"
+        print(f"{created}  {row.model_id} -- {row.reason}")
     print()
 
     print("Rejected candidates:")

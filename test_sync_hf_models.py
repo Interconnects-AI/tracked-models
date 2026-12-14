@@ -1,0 +1,160 @@
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+from types import SimpleNamespace
+
+import yaml
+
+import sync_hf_models
+
+
+class ManualReviewOrderingTests(unittest.TestCase):
+    def test_sorted_review_rows_puts_newest_dates_first_and_unknown_last(self):
+        rows = [
+            sync_hf_models.ReviewItem(
+                "EleutherAI/older-model",
+                "valid LLM/VLM tag but no known family match",
+                datetime(2026, 11, 1, 15, 31, tzinfo=timezone.utc),
+            ),
+            sync_hf_models.ReviewItem(
+                "microsoft/Sico-GUI-9B",
+                "valid LLM/VLM tag but no known family match",
+                datetime(2026, 12, 4, 7, 6, 55, tzinfo=timezone.utc),
+            ),
+            sync_hf_models.ReviewItem(
+                "org/no-date",
+                "untagged related model with HF metadata",
+                None,
+            ),
+            sync_hf_models.ReviewItem(
+                "Zyphra/ZAYA1.5-8B-Diffusion",
+                "valid LLM/VLM tag but no known family match",
+                datetime(2026, 12, 9, 13, 1, tzinfo=timezone.utc),
+            ),
+            sync_hf_models.ReviewItem(
+                "microsoft/Sico-GUI-2B",
+                "valid LLM/VLM tag but no known family match",
+                datetime(2026, 12, 4, 7, 6, 50, tzinfo=timezone.utc),
+            ),
+        ]
+
+        ordered = sync_hf_models.sorted_review_rows(rows)
+        self.assertEqual(
+            [row.model_id for row in ordered],
+            [
+                "Zyphra/ZAYA1.5-8B-Diffusion",
+                "microsoft/Sico-GUI-2B",
+                "microsoft/Sico-GUI-9B",
+                "EleutherAI/older-model",
+                "org/no-date",
+            ],
+        )
+
+    def test_write_report_renders_manual_review_newest_first_with_created_column(self):
+        review_rows = [
+            sync_hf_models.ReviewItem(
+                "baidu/Unlimited-SVG",
+                "valid LLM/VLM tag but no known family match",
+                datetime(2026, 11, 25, 3, 40, tzinfo=timezone.utc),
+            ),
+            sync_hf_models.ReviewItem(
+                "Zyphra/ZAYA1.5-8B-Diffusion",
+                "valid LLM/VLM tag but no known family match",
+                datetime(2026, 12, 9, 13, 1, tzinfo=timezone.utc),
+            ),
+            sync_hf_models.ReviewItem(
+                "org/unknown-date",
+                "untagged related model with HF metadata",
+                None,
+            ),
+        ]
+
+        with tempfile.TemporaryDirectory() as directory:
+            report_path = Path(directory) / "report.md"
+            sync_hf_models.write_report(
+                report_path=report_path,
+                sync_after=datetime(2026, 10, 30, tzinfo=timezone.utc),
+                additions_by_path={"models.csv": [], "extra_models.csv": []},
+                review_rows=review_rows,
+                rejected_by_reason={},
+                mention="@xeophon",
+            )
+            content = report_path.read_text()
+
+        expected_section = "\n".join(
+            [
+                "## Needs manual review",
+                "",
+                "| created | modelId | reason |",
+                "|---|---|---|",
+                "| 2026-12-09 | `Zyphra/ZAYA1.5-8B-Diffusion` | valid LLM/VLM tag but no known family match |",
+                "| 2026-11-25 | `baidu/Unlimited-SVG` | valid LLM/VLM tag but no known family match |",
+                "| unknown | `org/unknown-date` | untagged related model with HF metadata |",
+            ]
+        )
+        self.assertIn(expected_section, content)
+
+    def test_policy_matches_deepseek_v4_1_and_rejects_solospec(self):
+        policy = yaml.safe_load(
+            (sync_hf_models.REPO_ROOT / "policy" / "model_policy.yml").read_text()
+        )
+        siblings = [
+            SimpleNamespace(rfilename="model.safetensors"),
+            SimpleNamespace(rfilename="config.json"),
+        ]
+        deepseek = SimpleNamespace(
+            id="deepseek-ai/DeepSeek-V4.1-Flash-1214",
+            pipeline_tag="image-text-to-text",
+            tags=["transformers", "safetensors"],
+            siblings=siblings,
+            downloads=0,
+        )
+        solospec = SimpleNamespace(
+            id="nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-SoloSpec",
+            pipeline_tag="text-generation",
+            tags=["peft", "safetensors", "lora"],
+            siblings=siblings,
+            downloads=74,
+        )
+        zaya = SimpleNamespace(
+            id="Zyphra/ZAYA1.5-8B-Diffusion",
+            pipeline_tag="text-generation",
+            tags=["transformers", "safetensors"],
+            siblings=siblings,
+            downloads=1413,
+        )
+        zwz2 = SimpleNamespace(
+            id="inclusionAI/ZwZ2-27B-Qwen3.8",
+            pipeline_tag="image-text-to-text",
+            tags=["transformers", "safetensors"],
+            siblings=siblings,
+            downloads=1279,
+        )
+        nvidia_mimo = SimpleNamespace(
+            id="nvidia/MiMo-V2.6-Flash-RL-NVFP4",
+            pipeline_tag="image-text-to-text",
+            tags=["safetensors"],
+            siblings=siblings,
+            downloads=1227,
+        )
+
+        self.assertEqual(
+            sync_hf_models.classify_model(deepseek, policy, set()).bucket, "primary"
+        )
+        self.assertEqual(
+            sync_hf_models.classify_model(zaya, policy, set()).bucket, "primary"
+        )
+        self.assertEqual(
+            sync_hf_models.classify_model(zwz2, policy, set()).bucket, "extra"
+        )
+        self.assertEqual(
+            sync_hf_models.classify_model(solospec, policy, set()).bucket, "reject"
+        )
+        self.assertEqual(
+            sync_hf_models.classify_model(nvidia_mimo, policy, set()).bucket, "reject"
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -204,9 +204,11 @@ Models intentionally excluded from tracking despite high download counts:
 
 ### 2026-12-14
 - Weekly Hugging Face sync
-- Added 5 models to `models.csv`: inclusionAI, Nanbeige, nvidia, thinkingmachines
-- Added 2 models to `extra_models.csv`: nex-agi
-- 249 candidates rejected, 43 left for manual review
+- Added 6 models to `models.csv`: deepseek-ai, inclusionAI, Nanbeige, thinkingmachines, Zyphra
+- Added 23 models to `extra_models.csv`: baidu, inclusionAI, internlm, microsoft, nex-agi, tencent, thinkingmachines
+- Added `deepseek-ai/DeepSeek-V4.1-Flash-1214` and `Zyphra/ZAYA1.5-8B-Diffusion` to `models.csv`, rejected `SoloSpec` speculative-decoding draft adapters globally (dropping `nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-SoloSpec`) and NVIDIA third-party `MiMo` NVFP4 conversions, added `extra_models.csv` family rules for `Unlimited-SVG`, `SingVL`, `ZwZ2`, `Sage-{Evolve,Interaction,Med}`, `Sico-GUI`, `WeMM-Ecom`, and `TML-*-research`, and added reviewed parameter and release-date metadata for the 6 new `models.csv` rows
+- Sorted the manual review section in `sync_hf_models.py` newest-first with a `created` column
+- 252 candidates rejected, 19 left for manual review
 
 ### 2026-12-07
 - Weekly Hugging Face sync

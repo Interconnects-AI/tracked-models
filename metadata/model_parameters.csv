@@ -1809,3 +1809,9 @@ openbmb/MiniCPM5-15B-A2.5B,15,2.5,true,Official reported total and active parame
 openbmb/MiniCPM5-15B-A2.5B-Base,15,2.5,true,Official reported total and active parameter counts.
 openbmb/MiniCPM5-15B-A2.5B-Midtrain,15,2.5,true,Official reported total and active parameter counts.
 openbmb/MiniCPM5-15B-A2.5B-SFT,15,2.5,true,Official reported total and active parameter counts.
+deepseek-ai/DeepSeek-V4.1-Flash-1214,552,,true,Reported backbone total; excludes 196B conditional memory and auxiliary vision/draft components. Active 8B prefill/16B decode; architecture config matches DeepSeek-V4.1-Flash and DeepSeek-V4.1-Flash-1017.
+inclusionAI/Ling-3.2-flash,560,25,true,Official model card reports 560B total and 25B active parameters.
+Nanbeige/Nanbeige4.3-3B,4,,false,Official model card reports 3B non-embedding parameters; architecture matches Nanbeige4.2-3B (4B total looped dense transformer).
+Nanbeige/Nanbeige4.3-3B-FP8,4,,false,Official FP8 release of Nanbeige4.3-3B (3B non-embedding; 4B total looped dense transformer).
+thinkingmachines/Inkling-2-Mini-Base,26.4,3.4,true,Publisher-reported total and active parameters (5.4B effective active across three looped passes). Base checkpoint.
+Zyphra/ZAYA1.5-8B-Diffusion,8.8,1.3,true,Official model card reports 8.8B total and 1.3B active including embeddings (0.75B non-embedding active); separate 0.67B diffusion draft heads excluded (9.5B checkpoint total).
