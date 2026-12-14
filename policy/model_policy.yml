@@ -39,9 +39,10 @@ global:
     - "(?i)(guard|guardian|shield|safeguard|safety)"
     - "(?i)(classifier|detector|reranker|reward|embedding|embed)"
     - "(?i)(tokenizer|adapter|lora|checkpoint|intermediate|proxy)"
-    # Speculative-decoding draft models (DFlash, DSpark) are not standalone checkpoints.
+    # Speculative-decoding draft models and adapters (DFlash, DSpark, SoloSpec) are not standalone checkpoints.
     - "(?i)(?:^|[-_])dflash\\d*(?:$|[-_])"
     - "(?i)(?:^|[-_])dspark(?:$|[-_])"
+    - "(?i)(?:^|[-_])solospec(?:$|[-_])"
     - "(?i)(gguf|mlx|onnx|openvino|gptq|awq|bnb|bitsandbytes|prequantized)"
     # On-device LiteRT bundles and integer or n-bit quantizations, including
     # W4A16-style weight quantization, belong in local-models.csv.
@@ -111,6 +112,9 @@ orgs:
     primary_family_patterns:
       - "^ERNIE-5\\.5(?:$|[-_])"
 
+    extra_family_patterns:
+      - "^Unlimited-SVG(?:$|[-_])"
+
   ByteDance-Seed:
     primary_family_patterns:
       - "^Cola-DLM(?:$|[-_])"
@@ -122,7 +126,7 @@ orgs:
 
   deepseek-ai:
     primary_family_patterns:
-      - "^DeepSeek-V4(?:$|[-_])"
+      - "^DeepSeek-V4(?:\\.\\d+)?(?:$|[-_])"
 
   dots-studio:
     primary_family_patterns:
@@ -187,6 +191,8 @@ orgs:
     extra_family_patterns:
       - "^LingSante(?:$|[-_])"
       - "^Ling-.*-(?:Fin|Sante)(?:$|[-_])"
+      - "^SingVL(?:$|[-_])"
+      - "^ZwZ2(?:$|[-_])"
 
   InfiX-ai:
     primary_family_patterns:
@@ -196,6 +202,9 @@ orgs:
     primary_family_patterns:
       - "^Intern-S2(?:$|[-_])"
       - "^Intern-Decision(?:$|[-_])"
+
+    extra_family_patterns:
+      - "^Sage-(?:Evolve|Interaction|Med)(?:$|[-_])"
 
   LGAI-EXAONE:
     primary_family_patterns:
@@ -236,6 +245,9 @@ orgs:
   microsoft:
     primary_family_patterns:
       - "^Aion(?:$|[-_])"
+
+    extra_family_patterns:
+      - "^Sico-GUI(?:$|[-_])"
 
     reject_name_patterns:
       - "^Dayhoff-"
@@ -305,7 +317,7 @@ orgs:
       - "(?i)(ASR|Parakeet|Canary|Audio|Speech)"
       - "(?i)(Embed|Rerank|Proxy|Classifier|Calibration)"
       # FP8 and FP4 builds of other labs' models are local conversions.
-      - "(?i)^(?!.*nemotron)(?:gemma|diffusiongemma|kimi|minimax|deepseek|qwen|glm|mistral|muse|llama|phi)[-_.\\d].*(?:nvfp4|fp8|fp4)"
+      - "(?i)^(?!.*nemotron)(?:gemma|diffusiongemma|kimi|minimax|mimo|deepseek|qwen|glm|mistral|muse|llama|phi)[-_.\\d].*(?:nvfp4|fp8|fp4)"
       - "^EGM-"
       - "(?i)^gpt-oss-"
       - "(?i)(MambaVision|AnyFlow|Wan|PixelDiT|PointWorld)"
@@ -348,12 +360,18 @@ orgs:
       - "^Hy\\d(?:$|[-_])"
       - "^Sequential-Hidden-Decoding(?:$|[-_])"
 
+    extra_family_patterns:
+      - "^WeMM-Ecom(?:$|[-_])"
+
     reject_name_patterns:
       - "^HY-Embodied-"
 
   thinkingmachines:
     primary_family_patterns:
       - "^Inkling(?:$|[-_])"
+
+    extra_family_patterns:
+      - "^TML-.*-research(?:$|[-_])"
 
   XingChen-AGI:
     # China Telecom's Xing series (formerly TeleChat). Task-specific fine-tunes
@@ -382,4 +400,4 @@ orgs:
 
   Zyphra:
     primary_family_patterns:
-      - "^ZAYA1(?:$|[-_])"
+      - "^ZAYA1(?:\\.\\d+)?(?:$|[-_])"
