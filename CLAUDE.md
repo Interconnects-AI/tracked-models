@@ -174,3 +174,7 @@ field.
 For release-date corrections, use the official public launch date when it
 differs from Hugging Face creation time and record both in
 `metadata/release_date_corrections.csv`.
+
+For provider display names and X handles (used in Artifacts Log social posts),
+record and maintain mappings in `metadata/provider_x_handles.csv` sorted
+case-insensitively by `provider`, preserving `manual-override` rows.
