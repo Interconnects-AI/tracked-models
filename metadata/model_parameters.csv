@@ -1646,6 +1646,7 @@ openbmb/MiniCPM-OCR-Jev,2,,false,Rounded official reported total; Qwen3.5-2B vis
 reflection/Beam-1.0-501B-A23B,501.3,23.4,true,Official model card reports 501.3B total and 23.4B active parameters; checkpoint name rounds to 501B/A23B.
 meta-models/Muse-Spark-Open-816B-A42B,816,42,true,"Official model card reports 816B total and 42B active parameters (256 experts, 8 active per token); the Hugging Face file size widget shows 822B."
 stepfun-ai/Step-5-Preview,600,27,true,
+stepfun-ai/Step-5-Preview-BF16,600,27,true,Official BF16 release; architecture count from its official model card.
 ibm-granite/granite-4.2-30b,30,,false,
 ibm-granite/granite-4.2-30b-fp8,30,,false,Official FP8 release; architecture count from its explicitly referenced source card.
 ibm-granite/granite-4.2-3b,3,,false,

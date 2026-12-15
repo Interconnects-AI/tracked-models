@@ -131,12 +131,38 @@ CONVERSION_WORDS = frozenset(FORMAT_ALIASES) | frozenset(
 )
 
 
+# Suffixes on tracked models.csv checkpoints that indicate a first-party
+# low-precision build rather than the full-precision (BF16/FP16) upstream weights.
+QUANT_PARENT_SUFFIX = re.compile(
+    r"[-_.](?:fp8|fp4|nvfp4|mxfp4|mxfp8)(?:[-_.](?:dynamic|static|block))?$",
+    re.IGNORECASE,
+)
+NON_QUANT_SUFFIX = re.compile(r"[-_.](?:bf16|fp16)$", re.IGNORECASE)
+
+
 class CatalogError(ValueError):
     pass
 
 
 def _compact(value: str) -> str:
     return re.sub(r"[^a-z0-9]", "", value.casefold())
+
+
+def canonical_parent(parent_id: str, canonical: dict[str, str]) -> str:
+    """Resolve a quantized parent checkpoint to its non-quantized sibling in
+    models.csv when one exists (e.g., an FP8/MXFP4 default repo with a -BF16
+    sibling, or a -FP8 repo with a -BF16 or unsuffixed non-quant sibling)."""
+    key = parent_id.casefold()
+    resolved = canonical.get(key, parent_id)
+    stem = QUANT_PARENT_SUFFIX.sub("", resolved)
+    if not NON_QUANT_SUFFIX.search(stem) and "bitnet" not in stem.casefold():
+        for suffix in ("-bf16", "_bf16", "-fp16", "_fp16"):
+            candidate = canonical.get((stem + suffix).casefold())
+            if candidate and candidate.casefold() != key:
+                return candidate
+    if stem != resolved and stem.casefold() in canonical:
+        return canonical[stem.casefold()]
+    return resolved
 
 
 def read_model_ids(path: Path) -> list[str]:
@@ -205,8 +231,12 @@ def name_preserves_parent(model_id: str, parent_id: str) -> bool:
     org, name = model_id.split("/", 1)
     parent_org, parent_name = parent_id.split("/", 1)
     compact = _compact(name)
-    # Converters often drop the Transformers "-hf" suffix and the Meta- prefix.
-    candidates = [parent_name, re.sub(r"[._-]hf$", "", parent_name, flags=re.IGNORECASE)]
+    # Converters often drop the Transformers "-hf" suffix, "-BF16"/"-FP16", and the Meta- prefix.
+    candidates = [
+        parent_name,
+        re.sub(r"[._-]hf$", "", parent_name, flags=re.IGNORECASE),
+        re.sub(r"[._-](?:bf16|fp16)$", "", parent_name, flags=re.IGNORECASE),
+    ]
     if parent_org.casefold() == "meta-llama":
         candidates.append(re.sub(r"^meta[._-]", "", candidates[1], flags=re.IGNORECASE))
     parent = next((_compact(c) for c in candidates if _compact(c) and _compact(c) in compact), None)
@@ -277,11 +307,12 @@ def build_rows(
         if key in excludes or key in rows:
             continue
         if key in includes:
-            parent_id = canonical[includes[key]["parent"].casefold()]
+            parent_id = canonical_parent(canonical[includes[key]["parent"].casefold()], canonical)
             formats = includes[key].get("formats") or detect_formats(model)
         elif rejection(model, parent_id, overrides["aliases"]):
             continue
         else:
+            parent_id = canonical_parent(parent_id, canonical)
             formats = detect_formats(model)
         if not formats or not admitted(model, parent_id):
             continue
@@ -315,17 +346,21 @@ def validate_catalog(
         if tuple(reader.fieldnames or ()) != COLUMNS:
             raise CatalogError(f"{path}: expected columns {','.join(COLUMNS)}")
         rows = list(reader)
-    canonical = {pid.casefold() for pid in parents}
+    canonical = {pid.casefold(): pid for pid in parents}
     tracked_keys = {mid.casefold() for mid in tracked}
     keys = [(row["modelId"].casefold(), row["modelId"]) for row in rows]
     if keys != sorted(keys) or len({k for k, _ in keys}) != len(keys):
         raise CatalogError(f"{path}: rows must be unique and sorted by modelId")
     for line, row in enumerate(rows, start=2):
         model_id, parent_id = row["modelId"], row["parent_model_id"]
+        preferred_parent = canonical_parent(parent_id, canonical) if parent_id.casefold() in canonical else parent_id
         problems = [
             f"{row['org']}/{row['model']} != modelId" if f"{row['org']}/{row['model']}" != model_id else "",
             "already tracked" if model_id.casefold() in tracked_keys else "",
             "parent not in models.csv" if parent_id.casefold() not in canonical else "",
+            f"parent should be non-quantized sibling {preferred_parent}"
+            if preferred_parent.casefold() != parent_id.casefold()
+            else "",
             "parent_org mismatch" if parent_id.split("/")[0] != row["parent_org"] else "",
             "parent_region mismatch"
             if regions.get(row["parent_org"].casefold()) != row["parent_region"]

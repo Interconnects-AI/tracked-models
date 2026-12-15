@@ -202,6 +202,12 @@ Models intentionally excluded from tracking despite high download counts:
 
 ## Changelog
 
+### 2026-12-15
+- Added 1 model to `models.csv`: stepfun-ai (`stepfun-ai/Step-5-Preview-BF16`), with reviewed parameter and release-date metadata
+- Improved `sync_hf_models.py` to auto-add first-party BF16/FP16 and official precision siblings of tracked checkpoints (bypassing `--since-days` for BF16/FP16 siblings)
+- Improved `metadata/local_models.py` to canonicalize local conversion parents to their non-quantized (`-BF16` / unsuffixed) sibling in `models.csv` and enforce this in `--validate`
+- Updated `local-models.csv` and `metadata/local_models_overrides.json`: remapped 20 conversions to non-quantized / exact upstream parents and excluded 7 distilled, pruned, sidecar, or multi-checkpoint mirror repos
+
 ### 2026-12-14
 - Weekly Hugging Face sync
 - Added 6 models to `models.csv`: deepseek-ai, inclusionAI, Nanbeige, thinkingmachines, Zyphra
