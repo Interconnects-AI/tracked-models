@@ -1590,6 +1590,7 @@ stepfun-ai,Step-3.5-Flash-FP8,stepfun-ai/Step-3.5-Flash-FP8
 stepfun-ai,Step-3.7-Flash,stepfun-ai/Step-3.7-Flash
 stepfun-ai,Step-3.7-Flash-NVFP4,stepfun-ai/Step-3.7-Flash-NVFP4
 stepfun-ai,Step-5-Preview,stepfun-ai/Step-5-Preview
+stepfun-ai,Step-5-Preview-BF16,stepfun-ai/Step-5-Preview-BF16
 stepfun-ai,step3,stepfun-ai/step3
 stepfun-ai,Step3-VL-10B,stepfun-ai/Step3-VL-10B
 tencent,ContextPilot-14B,tencent/ContextPilot-14B

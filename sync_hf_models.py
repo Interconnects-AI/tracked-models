@@ -44,6 +44,14 @@ WEIGHT_SUFFIXES = (
 )
 SKIP_FORMAT_TOKENS = {"gguf", "onnx", "mlx", "openvino", "ov"}
 VARIANT_MODIFIER_TOKENS = {"block", "dynamic", "static"}
+FULL_PRECISION_TOKENS = {"bf16", "fp16", "fp32"}
+OFFICIAL_PRECISION_TOKENS = FULL_PRECISION_TOKENS | {
+    "fp8",
+    "fp4",
+    "nvfp4",
+    "mxfp4",
+    "mxfp8",
+}
 VARIANT_TOKEN_PATTERN = re.compile(
     r"^(?:fp\d+(?:\.\d+)?|bf\d+(?:\.\d+)?|int\d+|uint\d+|nf\d+|mxfp\d+|nvfp\d+|w\d+a\d+|q\d+(?:_[a-z0-9]+)*|\d+bit)$",
     re.IGNORECASE,
@@ -155,6 +163,30 @@ def strip_numeric_variant_suffix(model_name: str) -> str:
     return ""
 
 
+def is_official_precision_suffix(suffix: str) -> bool:
+    tokens = [token.lower() for token in suffix.split("-") if token]
+    if not tokens:
+        return False
+    has_precision = False
+    for token in tokens:
+        if token in VARIANT_MODIFIER_TOKENS:
+            continue
+        if token in OFFICIAL_PRECISION_TOKENS:
+            has_precision = True
+            continue
+        return False
+    return has_precision
+
+
+def is_full_precision_variant(model_name: str) -> bool:
+    stem = strip_numeric_variant_suffix(model_name)
+    if not stem:
+        return False
+    suffix = model_name[len(stem) + 1 :]
+    tokens = [token.lower() for token in suffix.split("-") if token]
+    return bool(tokens) and all(token in FULL_PRECISION_TOKENS for token in tokens)
+
+
 def find_variant_path(
     org: str,
     model_name: str,
@@ -175,10 +207,16 @@ def find_variant_path(
             if stem:
                 base_tags.add(stem.lower())
 
+    lowered_model = model_name.lower()
     for base_name, csv_name in tracked_models_by_org[org]:
-        if not model_name.startswith(base_name + "-"):
+        lowered_base = base_name.lower()
+        if lowered_model == lowered_base:
+            if not base_tags or lowered_base in base_tags:
+                return csv_name
             continue
-        if base_tags and base_name.lower() not in base_tags:
+        if not lowered_model.startswith(lowered_base + "-"):
+            continue
+        if base_tags and lowered_base not in base_tags:
             continue
         if is_numeric_variant_suffix(model_name[len(base_name) + 1 :]):
             return csv_name
@@ -253,6 +291,7 @@ def classify_model(
     model,
     policy: dict,
     org_tokens: set[str],
+    variant_path: str = "",
 ) -> Decision:
     org, model_name = model.id.split("/", 1)
     global_policy = policy["global"]
@@ -308,6 +347,16 @@ def classify_model(
     pattern = matches_any(org_policy.get("extra_family_patterns"), model_name)
     if pattern:
         return Decision("extra", f"extra family match `{pattern}`")
+
+    if variant_path:
+        stem = strip_numeric_variant_suffix(model_name)
+        suffix = model_name[len(stem) + 1 :] if stem else ""
+        if not suffix or is_official_precision_suffix(suffix):
+            bucket = "primary" if variant_path == "models.csv" else "extra"
+            return Decision(
+                bucket,
+                f"official precision sibling of tracked `{variant_path}` checkpoint",
+            )
 
     allowed_pipeline_tags = set(global_policy.get("primary_allowed_pipeline_tags", []))
     allowed_pipeline_tags.update(
@@ -670,8 +719,6 @@ def main() -> None:
             created_at = model.created_at
             if created_at and created_at.tzinfo is None:
                 created_at = created_at.replace(tzinfo=timezone.utc)
-            if sync_after and (created_at is None or created_at <= sync_after):
-                continue
 
             model_name = model.id.split("/", 1)[1]
             tags = {tag.lower() for tag in (model.tags or [])}
@@ -679,11 +726,25 @@ def main() -> None:
                 org, model_name, tags, tracked_models_by_org
             )
 
+            # Full-precision (-BF16/-FP16) siblings of tracked FP8/FP4 models bypass
+            # --since-days so they are not missed when created privately or added later.
+            bypass_since_days = bool(
+                variant_path and is_full_precision_variant(model_name)
+            )
+            if (
+                sync_after
+                and not bypass_since_days
+                and (created_at is None or created_at <= sync_after)
+            ):
+                continue
+
             if not sync_after and not variant_path:
                 if created_at is None or created_at <= cutoffs[default_path]:
                     continue
 
-            decision = classify_model(model, policy, tokens_by_org[org])
+            decision = classify_model(
+                model, policy, tokens_by_org[org], variant_path=variant_path
+            )
             if decision.bucket == "reject":
                 rejected_by_reason[decision.reason].append(model.id)
                 continue

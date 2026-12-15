@@ -155,6 +155,50 @@ class ManualReviewOrderingTests(unittest.TestCase):
             sync_hf_models.classify_model(nvidia_mimo, policy, set()).bucket, "reject"
         )
 
+    def test_bf16_precision_sibling_of_tracked_model_auto_adds_even_when_untagged(self):
+        policy = yaml.safe_load(
+            (sync_hf_models.REPO_ROOT / "policy" / "model_policy.yml").read_text()
+        )
+        siblings = [
+            SimpleNamespace(rfilename="model.safetensors"),
+            SimpleNamespace(rfilename="config.json"),
+        ]
+        tracked = {"stepfun-ai": [("Step-5-Preview", "models.csv")]}
+        bf16 = SimpleNamespace(
+            id="stepfun-ai/Step-5-Preview-BF16",
+            pipeline_tag=None,
+            tags=["safetensors", "step5_vl"],
+            siblings=siblings,
+            downloads=12_965,
+        )
+        variant_path = sync_hf_models.find_variant_path(
+            "stepfun-ai", "Step-5-Preview-BF16", set(bf16.tags), tracked
+        )
+        self.assertEqual(variant_path, "models.csv")
+        self.assertTrue(sync_hf_models.is_full_precision_variant("Step-5-Preview-BF16"))
+        self.assertFalse(sync_hf_models.is_full_precision_variant("Step-5-Preview-FP8"))
+        self.assertEqual(
+            sync_hf_models.classify_model(
+                bf16, policy, set(), variant_path=variant_path
+            ).bucket,
+            "primary",
+        )
+
+        # Integer/GGUF conversions of the same tracked checkpoint must still be rejected.
+        int4 = SimpleNamespace(
+            id="stepfun-ai/Step-5-Preview-INT4",
+            pipeline_tag="text-generation",
+            tags=["safetensors"],
+            siblings=siblings,
+            downloads=10_000,
+        )
+        self.assertEqual(
+            sync_hf_models.classify_model(
+                int4, policy, set(), variant_path="models.csv"
+            ).bucket,
+            "reject",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

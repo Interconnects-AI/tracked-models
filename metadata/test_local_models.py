@@ -9,7 +9,9 @@ from pathlib import Path
 from metadata.local_models import (
     CatalogError,
     build_rows,
+    canonical_parent,
     detect_formats,
+    name_preserves_parent,
     rejection,
     validate_catalog,
     write_catalog,
@@ -149,6 +151,75 @@ class LocalModelTests(unittest.TestCase):
             path.write_text(path.read_text().replace("china", "us", 1))
             with self.assertRaisesRegex(CatalogError, "parent_region"):
                 validate_catalog(path, PARENTS, PARENTS, REGIONS)
+
+    def test_quantized_parents_canonicalize_to_non_quantized_siblings(self) -> None:
+        parents = [
+            "zai-org/GLM-5.3",
+            "zai-org/GLM-5.3-BF16",
+            "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+            "nvidia/NVIDIA-Nemotron-3-Nano-4B-FP8",
+            "Qwen/Qwen3-8B",
+            "Qwen/Qwen3-8B-FP8",
+            "microsoft/bitnet-b1.58-2B-4T",
+            "microsoft/bitnet-b1.58-2B-4T-bf16",
+        ]
+        regions = {"zai-org": "china", "nvidia": "us", "qwen": "china", "microsoft": "us"}
+        canonical = {p.casefold(): p for p in parents}
+        self.assertEqual(canonical_parent("zai-org/GLM-5.3", canonical), "zai-org/GLM-5.3-BF16")
+        self.assertEqual(
+            canonical_parent("nvidia/NVIDIA-Nemotron-3-Nano-4B-FP8", canonical),
+            "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+        )
+        self.assertEqual(canonical_parent("Qwen/Qwen3-8B-FP8", canonical), "Qwen/Qwen3-8B")
+        self.assertEqual(
+            canonical_parent("microsoft/bitnet-b1.58-2B-4T", canonical),
+            "microsoft/bitnet-b1.58-2B-4T",
+        )
+        self.assertTrue(
+            name_preserves_parent("unsloth/GLM-5.3-GGUF", "zai-org/GLM-5.3-BF16")
+        )
+
+        # Conversions referencing an FP8 default or -FP8 repo normalize to -BF16 regardless of order.
+        glm_child = child("unsloth/GLM-5.3-GGUF", "zai-org/GLM-5.3", tags=["gguf"])
+        nemo_child = child(
+            "nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF",
+            "nvidia/NVIDIA-Nemotron-3-Nano-4B-FP8",
+            tags=["gguf"],
+            card_data={"base_model_relation": "quantized"},
+        )
+        candidates = [
+            ("zai-org/GLM-5.3-BF16", glm_child),
+            ("zai-org/GLM-5.3", glm_child),
+            ("nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16", nemo_child),
+            ("nvidia/NVIDIA-Nemotron-3-Nano-4B-FP8", nemo_child),
+        ]
+        rows = build_rows(candidates, parents, set(), regions, {"aliases": {}, "include": {}, "exclude": {}})
+        self.assertEqual(
+            [(r["modelId"], r["parent_model_id"]) for r in rows],
+            [
+                ("nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF", "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16"),
+                ("unsloth/GLM-5.3-GGUF", "zai-org/GLM-5.3-BF16"),
+            ],
+        )
+        self.assertEqual(
+            rows,
+            build_rows(
+                reversed(candidates),
+                parents,
+                set(),
+                regions,
+                {"aliases": {}, "include": {}, "exclude": {}},
+            ),
+        )
+
+        # validate_catalog rejects rows that still point to a quantized sibling.
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "local-models.csv"
+            write_catalog(rows, path)
+            self.assertEqual(len(validate_catalog(path, parents, parents, regions)), 2)
+            path.write_text(path.read_text().replace("zai-org/GLM-5.3-BF16", "zai-org/GLM-5.3", 1))
+            with self.assertRaisesRegex(CatalogError, "non-quantized sibling"):
+                validate_catalog(path, parents, parents, regions)
 
 
 if __name__ == "__main__":

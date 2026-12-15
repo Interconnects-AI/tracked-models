@@ -188,6 +188,12 @@
     "openbmb/MiniCPM-2B-sft-int4": {
       "parent": "openbmb/MiniCPM-2B-sft-bf16"
     },
+    "openbmb/MiniCPM-OCR-1.0-gguf": {
+      "parent": "openbmb/MiniCPM-OCR-1.0",
+      "formats": [
+        "gguf"
+      ]
+    },
     "openbmb/MiniCPM4-0.5B-mlx": {
       "parent": "openbmb/MiniCPM4-0.5B",
       "formats": [
@@ -276,19 +282,26 @@
     "0xSero/GLM-5.3-569B-EXL3-TR3-3.42bpw": "pruned: Publisher describes removing 25% of routed experts from an existing EXL3 checkpoint; the quantized card relation does not indicate a pure conversion.",
     "0xSero/GLM-5.3-621B-EXL3-TR3-3.42bpw": "pruned: Publisher describes removing 18% of routed experts from an existing EXL3 checkpoint; the quantized card relation does not indicate a pure conversion.",
     "0xSero/Qwen3.5-264B-W4A16": "excluded: Publisher describes a REAP-pruned 264B model with a transplanted vision encoder followed by AutoRound quantization; this modifies the tracked original beyond quantization.",
+    "agentionai/Qwen3.8-Flash-Next-Gyro-Coder-GGUF": "pruned: Publisher states each layer keeps only 256 of 512 experts (50% expert pruning for coding, reducing 126B to 65B) before GGUF quantization.",
+    "Delgon/Qwen3.8-Flash-Next-PLE-GGUF": "excluded: Standalone per-layer embedding (PLE) table sidecar rather than a runnable model.",
     "empero-ai/Qwen3.8-2B-Distill": "distilled: The pinned publisher card explicitly identifies the Qwen3.5 checkpoint as student base weights and describes full-parameter SFT on teacher traces.",
     "empero-ai/Qwen3.8-4B-Distill": "distilled: The pinned publisher card explicitly identifies the Qwen3.5 checkpoint as student base weights and describes full-parameter SFT on teacher traces.",
     "empero-ai/Qwen3.8-9B-Distill": "distilled: The pinned publisher card explicitly identifies the Qwen3.5 checkpoint as student base weights and describes full-parameter SFT on teacher traces.",
+    "farbodtavakkoli/OTel-2.0-Decision-26B-A4B-4bit": "finetune: Domain-specific telecom typed-decision model whose card notes forthcoming training data, training method, and pipeline details rather than a pure conversion of Gemma 4.",
     "fireworks-ai/llama-3-firefunction-v2": "finetune: Pinned config explicitly identifies Meta-Llama-3-70B-Instruct as source.",
     "HauhauCS/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive": "unknown: The pinned publisher card explicitly credits Qwen/Qwen3.5-4B and describes stronger uncensoring and refusal removal.",
     "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF": "abliterated: Publisher states it applies the HauhauCS Aggressive uncensoring profile to Qwen before distributing quantizations.",
     "HF1BitLLM/Llama3-8B-1.58-100B-tokens": "finetune: Pinned publisher card explicitly identifies Llama3-8B-Instruct as the starting model and describes continued BitNet1.58 training on 100B tokens.",
     "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF": "excluded: Publisher describes abliteration of Qwen and additional GGUF series sourced from several derivative repositories, including mixed weights.",
     "JonathanColetti/Qwen3.8-27B-Uncensored-GGUF": "adapter/abliterated: Despite an explicit quantized card relation, the publisher describes bf16 abliteration and a merged LoRA that changes attention and MLP weights.",
+    "ljingjing/deepseek-v4-gguf": "excluded: Third-party mirror of antirez/deepseek-v4-gguf mixing GGUF weights from multiple DeepSeek-V4-Flash checkpoints (base, 0731, and Vision-Exp) in one repository.",
     "mlx-community/gemma-3-4b-it-qat-4bit": "excluded: Publisher metadata names an unrelated InternVL parent and the conversion statement references a local filesystem path rather than a verifiable Hub parent.",
     "OBLITERATUS/Qwen3.8-27B-OBLITERATED": "abliterated: Publisher describes refusal-direction projection and blending weights from different ablation procedures.",
     "prism-ml/Ternary-Bonsai-2-27B-gguf": "unknown: Publisher identifies Qwen3.8-27B as the parent and describes ternary weight quantization and GGUF packing.",
+    "selode-ai/Qwen-3.6-35B-A3B-VRAP-4-bit-AWQ-21.2GB": "pruned: Publisher describes >20% sparse MoE pruning ('AWQ pruned model') in addition to 4-bit AWQ quantization.",
+    "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB": "distilled: Built from the publisher's proximal long-thinking distilled 2-bit weights (LookAtMyQuant-11.4GB) in a custom split-flash format rather than a pure conversion.",
     "winglian/Llama-3-8b-64k-PoSE": "finetune: Pinned config identifies meta-llama/Meta-Llama-3-8B; publisher card documents PoSE context extension using continued training on 300M RedPajama tokens and rank 256 LoRA.",
+    "xCloudinfo/xGemable-12B-coder-v1.5-GGUF": "distilled: Publisher describes execution-verified distillation from Claude coding trajectories onto google/gemma-4-12B-it before GGUF export.",
     "yuxinlu1/gemma-4-12B-agentic-fable5-composer2.5-v2-3.5x-tau2-GGUF": "finetune/distilled: Publisher identifies a focused fine-tune and documents new agentic, coding, and general training data with distilled reasoning."
   }
 }
