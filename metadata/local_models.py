@@ -6,7 +6,7 @@
 # ///
 """Generate and validate local-models.csv.
 
-A local model is a conversion-only copy (GGUF, MLX, AWQ, LiteRT, ...) of a models.csv
+A local model is a conversion-only copy (GGUF, MLX, AWQ, LiteRT, ExecuTorch, ...) of a models.csv
 checkpoint. Fine-tuned, pruned, merged, distilled and other modified
 descendants are excluded. Downloads are credited to the original parent's
 organization and region, never the converter.
@@ -65,6 +65,7 @@ FORMATS = (
     "auto-round",
     "modelopt",
     "litert",
+    "executorch",
 )
 FORMAT_ALIASES = {
     **{fmt: fmt for fmt in FORMATS},
@@ -127,7 +128,7 @@ CONVERSION_WORDS = frozenset(FORMAT_ALIASES) | frozenset(
     int q k m s l xl xxs xs iq i ud bpw bit bits g gs group size imatrix imat static
     dynamic hf cpu gpu cuda npu xpu ov web v model models exl exllama auto runtime lm
     vlm bnb nl w a x actorder true false desc act sym asym triton directml webgpu mxfp
-    nvfp nf autoround round sharded qat""".split()
+    nvfp nf autoround round sharded qat pte""".split()
 )
 
 
@@ -202,6 +203,9 @@ def detect_formats(model: dict) -> list[str]:
             found.add("exl3")
         elif lower.endswith((".litertlm", ".tflite")):
             found.add("litert")
+        elif lower.endswith(".pte"):
+            # PyTorch ExecuTorch on-device program.
+            found.add("executorch")
         elif re.search(r"(^|/)openvino[^/]*\.xml$", lower):
             found.add("openvino")
     return [fmt for fmt in FORMATS if fmt in found]

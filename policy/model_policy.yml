@@ -325,13 +325,12 @@ orgs:
     extra_family_patterns:
       - "^(?:NVIDIA-)?Nemotron-Labs(?:$|[-_])"
       - "^Efficient-DLM(?:$|[-_])"
-      - "^Amazon-FMR-Ergo(?:$|[-_])"
 
     reject_name_patterns:
       - "(?i)(ASR|Parakeet|Canary|Audio|Speech)"
       - "(?i)(Embed|Rerank|Proxy|Classifier|Calibration)"
       # FP8 and FP4 builds of other labs' models are local conversions.
-      - "(?i)^(?!.*nemotron)(?:gemma|diffusiongemma|kimi|minimax|mimo|deepseek|qwen|glm|mistral|muse|llama|phi)[-_.\\d].*(?:nvfp4|fp8|fp4)"
+      - "(?i)^(?!.*nemotron)(?:amazon|gemma|diffusiongemma|kimi|minimax|mimo|deepseek|qwen|glm|mistral|muse|llama|phi)[-_.\\d].*(?:nvfp4|fp8|fp4)"
       - "^EGM-"
       - "(?i)^gpt-oss-"
       - "(?i)(MambaVision|AnyFlow|Wan|PixelDiT|PointWorld)"

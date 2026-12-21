@@ -77,6 +77,14 @@ class LocalModelTests(unittest.TestCase):
             [row["local_formats"] for row in rows_for(("Qwen/Qwen3-8B", official))], ["litert"]
         )
 
+    def test_executorch_exports_are_on_device_conversions(self) -> None:
+        self.assertEqual(detect_formats({"tags": ["executorch"]}), ["executorch"])
+        self.assertEqual(detect_formats({"tags": [], "siblings": ["cuda-int4/model.pte"]}), ["executorch"])
+        official = child("Qwen/Qwen3-8B-ExecuTorch", "Qwen/Qwen3-8B", downloads=50, tags=["executorch"])
+        self.assertEqual(
+            [row["local_formats"] for row in rows_for(("Qwen/Qwen3-8B", official))], ["executorch"]
+        )
+
     def test_format_named_only_in_the_repo_name_is_not_evidence(self) -> None:
         model = child("someone/Qwen3-8B-GGUF-soon", "Qwen/Qwen3-8B")
         self.assertEqual(rejection(model, "Qwen/Qwen3-8B", {}), "no_format_evidence")

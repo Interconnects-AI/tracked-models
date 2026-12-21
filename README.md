@@ -20,7 +20,7 @@ A secondary list of models that are tracked but not yet included in the main cha
 
 ### `local-models.csv` (local conversions)
 
-Conversion-only local copies (GGUF, MLX, AWQ, GPTQ, ONNX, LiteRT, ModelOpt/NVFP4, …) of
+Conversion-only local copies (GGUF, MLX, AWQ, GPTQ, ONNX, LiteRT, ExecuTorch, ModelOpt/NVFP4, …) of
 `models.csv` checkpoints, from first-party and community publishers. Each row names
 its parent checkpoint, the parent's organization and region (local downloads are
 credited to the original model maker, never the converter), its formats, and its
@@ -175,7 +175,7 @@ repository goes in one or the other by who published it and in what form:
 |------------|------|
 | The model maker's own checkpoint at its original precision, BF16 included | `models.csv` |
 | The model maker's own FP8 or FP4 release (FP8, NVFP4, MXFP4) | `models.csv` |
-| The model maker's own GGUF, MLX, ONNX, LiteRT, AWQ, GPTQ, W4A16 or int4/int8 conversion | `local-models.csv` |
+| The model maker's own GGUF, MLX, ONNX, LiteRT, ExecuTorch, AWQ, GPTQ, W4A16 or int4/int8 conversion | `local-models.csv` |
 | Anyone else's conversion of a tracked checkpoint, in any format, FP8 and FP4 included | `local-models.csv` |
 
 In short: first-party FP8 and FP4 are core, and everyone else's are local.
@@ -206,10 +206,11 @@ Models intentionally excluded from tracking despite high download counts:
 ### 2026-12-21
 - Weekly Hugging Face sync, with manual review
 - Added 3 models to `models.csv`: allenai (`Olmo-Research-Preview-72B-A4B-Base`), meta-models (`Muse-Glimmer-1.5-30B`, `Muse-Glimmer-1.5-30B-NVFP4`)
-- Added 10 models to `extra_models.csv`: allenai, apple, ibm-granite (`granite-switch-4.2-preview`), InfiX-ai, nex-agi (`Nex-IC`, `Nex-IC-Flash`, chip-design fine-tunes), nvidia (`Nemotron-Labs-Cascade-3-30B-A3B`, `Amazon-FMR-Ergo-NVFP4`)
+- Added 9 models to `extra_models.csv`: allenai, apple, ibm-granite (`granite-switch-4.2-preview`), InfiX-ai, nex-agi (`Nex-IC`, `Nex-IC-Flash`, chip-design fine-tunes), nvidia (`Nemotron-Labs-Cascade-3-30B-A3B`)
 - New exclusion: Decision models. Removed `nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4` (sync candidate) and `internlm/Intern-Decision-0.8B`, `-2B`, `-4B` from `models.csv`
-- ExecuTorch exports are rejected as format conversions (e.g. `meta-models/Muse-Glimmer-1.5-30B-ExecuTorch`)
-- Policy: Muse-Glimmer primary pattern now covers versioned releases and Meta's own BF16/FP8/NVFP4 builds; new patterns for Olmo-Research-Preview, granite-switch-4.2-preview (extra), Nex-IC (extra) and NVIDIA's Amazon-FMR-Ergo build (extra)
+- New local format: ExecuTorch (`.pte` on-device exports). They stay out of `models.csv`/`extra_models.csv` and go to `local-models.csv`; added `meta-models/Muse-Glimmer-1.5-30B-ExecuTorch` and `meta-models/Muse-Glimmer-30B-ExecuTorch-PTE` (a scan of ~1,100 Hugging Face ExecuTorch repos found no other qualifying conversions)
+- `nvidia/Amazon-FMR-Ergo-NVFP4` is a third-party conversion of `Amazon-FMR/Ergo-bf16`, so it belongs in `local-models.csv`, not `extra_models.csv`; it will be listed there automatically once it passes the 100K lifetime-download threshold for third-party conversions
+- Policy: Muse-Glimmer primary pattern now covers versioned releases and Meta's own BF16/FP8/NVFP4 builds; new patterns for Olmo-Research-Preview, granite-switch-4.2-preview (extra) and Nex-IC (extra); NVIDIA's Amazon-FMR builds are rejected as third-party conversions
 - 265 candidates rejected, 33 left for manual review
 
 ### 2026-12-15
