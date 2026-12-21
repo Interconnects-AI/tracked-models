@@ -103,6 +103,8 @@ def add_models(original, additions):
 - **First-party FP8 and FP4 are core, everyone else's are local**: A model maker's own FP8, NVFP4, MXFP4 and BF16 releases go in `models.csv`. The same formats published by anyone else (for example NVIDIA's NVFP4 build of another lab's model) go in `local-models.csv`, credited to the original maker
 - **Domain-specific fine-tunes go in `extra_models.csv`**: Vertical and narrow task adaptations (healthcare/medical, finance, legal, etc. — e.g. `LingSante`, `BioGPT`, `EXAONE-Path`, `-Extract` variants) belong in `extra_models.csv` rather than `models.csv`
 - **No T5Gemma variants**: Disproportionate download counts relative to real-world impact
+- **No Decision models**: Checkpoints with a `Decision` name segment (Nemotron-3.5-Decision, Intern-/Sage-Decision, WeMM-Decision, ...) are specialized decision/routing fine-tunes with outsized download counts; they are excluded from both lists
+- **No ExecuTorch exports**: They are on-device format conversions, like GGUF or LiteRT
 
 ## Checking Model Eligibility
 

@@ -1816,3 +1816,6 @@ Nanbeige/Nanbeige4.3-3B,4,,false,Official model card reports 3B non-embedding pa
 Nanbeige/Nanbeige4.3-3B-FP8,4,,false,Official FP8 release of Nanbeige4.3-3B (3B non-embedding; 4B total looped dense transformer).
 thinkingmachines/Inkling-2-Mini-Base,26.4,3.4,true,Publisher-reported total and active parameters (5.4B effective active across three looped passes). Base checkpoint.
 Zyphra/ZAYA1.5-8B-Diffusion,8.8,1.3,true,Official model card reports 8.8B total and 1.3B active including embeddings (0.75B non-embedding active); separate 0.67B diffusion draft heads excluded (9.5B checkpoint total).
+allenai/Olmo-Research-Preview-72B-A4B-Base,72.6,4.1,true,Official model card reports 72.6B total and 4.1B active parameters (8 of 256 experts per token).
+meta-models/Muse-Glimmer-1.5-30B,29.6,,false,Official model card reports approximately 29.6B including the vision encoder; checkpoint name rounds to 30B.
+meta-models/Muse-Glimmer-1.5-30B-NVFP4,29.6,,false,Official model card reports approximately 29.6B including the vision encoder; checkpoint name rounds to 30B.

@@ -120,6 +120,7 @@ h2oai,h2o-danube3-500m-chat,h2oai/h2o-danube3-500m-chat
 h2oai,h2ovl-mississippi-2b,h2oai/h2ovl-mississippi-2b
 h2oai,h2ovl-mississippi-800m,h2oai/h2ovl-mississippi-800m
 ibm-granite,granite-docling-v2-2b,ibm-granite/granite-docling-v2-2b
+ibm-granite,granite-switch-4.2-preview,ibm-granite/granite-switch-4.2-preview
 ibm-research,granite-chem,ibm-research/granite-chem
 ibm-research,merlinite-7b,ibm-research/merlinite-7b
 ibm-research,PowerLM-3b,ibm-research/PowerLM-3b
@@ -211,6 +212,8 @@ microsoft,Sico-GUI-2B,microsoft/Sico-GUI-2B
 microsoft,Sico-GUI-4B,microsoft/Sico-GUI-4B
 microsoft,Sico-GUI-9B,microsoft/Sico-GUI-9B
 microsoft,udop-large,microsoft/udop-large
+nex-agi,Nex-IC,nex-agi/Nex-IC
+nex-agi,Nex-IC-Flash,nex-agi/Nex-IC-Flash
 nex-agi,Nex-N2-mini,nex-agi/Nex-N2-mini
 nex-agi,Nex-N2-Mini-NVFP4,nex-agi/Nex-N2-Mini-NVFP4
 nex-agi,Nex-N2-Pro,nex-agi/Nex-N2-Pro
@@ -221,6 +224,7 @@ nex-agi,Nex-N2.5-Pro,nex-agi/Nex-N2.5-Pro
 nex-agi,Nex-N2.6,nex-agi/Nex-N2.6
 nex-agi,Nex-N3-266B-Base,nex-agi/Nex-N3-266B-Base
 nex-agi,Nex-N3-266B-Phase3,nex-agi/Nex-N3-266B-Phase3
+nvidia,Amazon-FMR-Ergo-NVFP4,nvidia/Amazon-FMR-Ergo-NVFP4
 nvidia,Efficient-DLM-4B,nvidia/Efficient-DLM-4B
 nvidia,Efficient-DLM-8B,nvidia/Efficient-DLM-8B
 nvidia,Nemotron-Labs-Audex-2B,nvidia/Nemotron-Labs-Audex-2B

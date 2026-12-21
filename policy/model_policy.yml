@@ -49,6 +49,12 @@ global:
     - "(?i)(litert|tflite)"
     - "(?i)(?:^|[-_])(?:int[48]|[48]-?bits?|w\\d+a\\d+)(?:$|[-_])"
     - "(?i)(sae|probe|interpretability)"
+    # Decision models (Nemotron-Decision, Intern-/Sage-Decision, WeMM-Decision) are
+    # specialized decision/routing fine-tunes whose download counts are out of
+    # proportion to general LLM use; they are excluded from every list.
+    - "(?i)(?:^|[-_])Decision(?:$|[-_])"
+    # ExecuTorch exports are on-device format conversions (local-models.csv).
+    - "(?i)executorch"
     - "(?i)(test|dummy|warmup)"
 
   reject_format_patterns:
@@ -75,6 +81,7 @@ orgs:
       - "^BAR-(?:$|[-_0-9A-Za-z])"
       - "^Molmo[23](?:$|[-_])"
       - "^olmicro(?:$|[-_])"
+      - "^Olmo-Research-Preview(?:$|[-_])"
 
     extra_family_patterns:
       - "^DR-Tulu\\d*(?:$|[-_])"
@@ -164,6 +171,7 @@ orgs:
 
     extra_family_patterns:
       - "^granite-docling(?:$|[-_])"
+      - "^granite-switch-4\\.2-preview(?:$|[-_])"
 
     reject_name_patterns:
       - "(?i)-lib$"
@@ -201,7 +209,6 @@ orgs:
   internlm:
     primary_family_patterns:
       - "^Intern-S2(?:$|[-_])"
-      - "^Intern-Decision(?:$|[-_])"
 
     extra_family_patterns:
       - "^Sage-(?:Evolve|Interaction|Med)(?:$|[-_])"
@@ -239,7 +246,9 @@ orgs:
 
   meta-models:
     primary_family_patterns:
-      - "^Muse-Glimmer-30B$"
+      # Base checkpoints plus Meta's own BF16/FP8/NVFP4 releases (first-party
+      # precisions are core); other formats such as ExecuTorch are local.
+      - "^Muse-Glimmer-(?:\\d+(?:\\.\\d+)?-)?30B(?:-(?:BF16|FP8|NVFP4))?$"
       - "^Muse-Spark-Open(?:$|[-_])"
 
   microsoft:
@@ -299,6 +308,10 @@ orgs:
     primary_family_patterns:
       - "^Nex-N\\d"
 
+    extra_family_patterns:
+      # Nex-IC models are chip-design (IC) domain fine-tunes.
+      - "^Nex-IC(?:$|[-_])"
+
   nvidia:
     primary_family_patterns:
       - "^(?:NVIDIA-)?Nemotron(?!-Labs)(?:$|[-_])"
@@ -312,6 +325,7 @@ orgs:
     extra_family_patterns:
       - "^(?:NVIDIA-)?Nemotron-Labs(?:$|[-_])"
       - "^Efficient-DLM(?:$|[-_])"
+      - "^Amazon-FMR-Ergo(?:$|[-_])"
 
     reject_name_patterns:
       - "(?i)(ASR|Parakeet|Canary|Audio|Speech)"

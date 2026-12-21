@@ -199,13 +199,17 @@ Models intentionally excluded from tracking despite high download counts:
 - **Auxiliary repositories** -- tokenizers, training-checkpoint dumps and configuration repositories.
 - **Format and integer conversions** (GGUF, MLX, ONNX, LiteRT, AWQ, GPTQ, W4A16, int4/int8, 4-bit/8-bit), including first-party ones -- they are tracked in `local-models.csv` when its rules admit them. A model maker's own FP8, FP4 and BF16 releases stay in `models.csv`; see [Core or local](#core-or-local).
 - **Models released before ChatGPT** (Nov 30, 2022).
+- **Decision models** (any checkpoint with a `Decision` name segment, e.g. NVIDIA Nemotron-3.5-Decision, InternLM Intern-Decision and Sage-Decision, Tencent WeMM-Decision) -- specialized decision/routing fine-tunes that can draw very large download counts out of proportion to general LLM use. They are excluded from `models.csv` and `extra_models.csv` (policy: global reject pattern `(?:^|[-_])Decision(?:$|[-_])`); the previously tracked Intern-Decision checkpoints were removed on 2026-12-21.
 
 ## Changelog
 
 ### 2026-12-21
-- Weekly Hugging Face sync
-- Added 1 models to `models.csv`: nvidia
-- Added 6 models to `extra_models.csv`: allenai, apple, InfiX-ai, nvidia
+- Weekly Hugging Face sync, with manual review
+- Added 3 models to `models.csv`: allenai (`Olmo-Research-Preview-72B-A4B-Base`), meta-models (`Muse-Glimmer-1.5-30B`, `Muse-Glimmer-1.5-30B-NVFP4`)
+- Added 10 models to `extra_models.csv`: allenai, apple, ibm-granite (`granite-switch-4.2-preview`), InfiX-ai, nex-agi (`Nex-IC`, `Nex-IC-Flash`, chip-design fine-tunes), nvidia (`Nemotron-Labs-Cascade-3-30B-A3B`, `Amazon-FMR-Ergo-NVFP4`)
+- New exclusion: Decision models. Removed `nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4` (sync candidate) and `internlm/Intern-Decision-0.8B`, `-2B`, `-4B` from `models.csv`
+- ExecuTorch exports are rejected as format conversions (e.g. `meta-models/Muse-Glimmer-1.5-30B-ExecuTorch`)
+- Policy: Muse-Glimmer primary pattern now covers versioned releases and Meta's own BF16/FP8/NVFP4 builds; new patterns for Olmo-Research-Preview, granite-switch-4.2-preview (extra), Nex-IC (extra) and NVIDIA's Amazon-FMR-Ergo build (extra)
 - 265 candidates rejected, 33 left for manual review
 
 ### 2026-12-15
