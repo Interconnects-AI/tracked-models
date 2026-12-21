@@ -21,6 +21,9 @@ allenai,DR-Tulu2-4B,allenai/DR-Tulu2-4B
 allenai,molmoweb2_27B,allenai/molmoweb2_27B
 allenai,molmoweb2_27B_stage1,allenai/molmoweb2_27B_stage1
 allenai,molmoweb2_27B_stage2,allenai/molmoweb2_27B_stage2
+allenai,molmoweb2_2B,allenai/molmoweb2_2B
+allenai,molmoweb2_2B_stage1,allenai/molmoweb2_2B_stage1
+allenai,molmoweb2_2B_stage2,allenai/molmoweb2_2B_stage2
 allenai,molmoweb2_4B,allenai/molmoweb2_4B
 allenai,molmoweb2_4B_stage1,allenai/molmoweb2_4B_stage1
 allenai,molmoweb2_4B_stage2,allenai/molmoweb2_4B_stage2
@@ -31,6 +34,7 @@ allenai,Olmo-3-1025-7B,allenai/Olmo-3-1025-7B
 allenai,tulu-2-dpo-7b,allenai/tulu-2-dpo-7b
 apple,CADD-Base-7B,apple/CADD-Base-7B
 apple,FastVLM-0.5B,apple/FastVLM-0.5B
+apple,FastVLM-0.5B-fp16,apple/FastVLM-0.5B-fp16
 apple,LensVLM-9B,apple/LensVLM-9B
 apple,OpenELM-1_1B-Instruct,apple/OpenELM-1_1B-Instruct
 apple,OpenELM-270M,apple/OpenELM-270M
@@ -116,6 +120,7 @@ h2oai,h2o-danube3-500m-chat,h2oai/h2o-danube3-500m-chat
 h2oai,h2ovl-mississippi-2b,h2oai/h2ovl-mississippi-2b
 h2oai,h2ovl-mississippi-800m,h2oai/h2ovl-mississippi-800m
 ibm-granite,granite-docling-v2-2b,ibm-granite/granite-docling-v2-2b
+ibm-granite,granite-switch-4.2-preview,ibm-granite/granite-switch-4.2-preview
 ibm-research,granite-chem,ibm-research/granite-chem
 ibm-research,merlinite-7b,ibm-research/merlinite-7b
 ibm-research,PowerLM-3b,ibm-research/PowerLM-3b
@@ -142,6 +147,7 @@ inclusionAI,LingSante-3.1-flash-MXFP4,inclusionAI/LingSante-3.1-flash-MXFP4
 inclusionAI,SingVL_S1_27B,inclusionAI/SingVL_S1_27B
 inclusionAI,ZwZ2-27B-Qwen3.8,inclusionAI/ZwZ2-27B-Qwen3.8
 InfiX-ai,InfiX-V1-base,InfiX-ai/InfiX-V1-base
+InfiX-ai,InfiX-V1-preview,InfiX-ai/InfiX-V1-preview
 internlm,Sage-Evolve-35B,internlm/Sage-Evolve-35B
 internlm,Sage-Interaction,internlm/Sage-Interaction
 internlm,Sage-Med-Preview,internlm/Sage-Med-Preview
@@ -206,6 +212,8 @@ microsoft,Sico-GUI-2B,microsoft/Sico-GUI-2B
 microsoft,Sico-GUI-4B,microsoft/Sico-GUI-4B
 microsoft,Sico-GUI-9B,microsoft/Sico-GUI-9B
 microsoft,udop-large,microsoft/udop-large
+nex-agi,Nex-IC,nex-agi/Nex-IC
+nex-agi,Nex-IC-Flash,nex-agi/Nex-IC-Flash
 nex-agi,Nex-N2-mini,nex-agi/Nex-N2-mini
 nex-agi,Nex-N2-Mini-NVFP4,nex-agi/Nex-N2-Mini-NVFP4
 nex-agi,Nex-N2-Pro,nex-agi/Nex-N2-Pro
@@ -220,6 +228,7 @@ nvidia,Efficient-DLM-4B,nvidia/Efficient-DLM-4B
 nvidia,Efficient-DLM-8B,nvidia/Efficient-DLM-8B
 nvidia,Nemotron-Labs-Audex-2B,nvidia/Nemotron-Labs-Audex-2B
 nvidia,Nemotron-Labs-Audex-30B-A3B,nvidia/Nemotron-Labs-Audex-30B-A3B
+nvidia,Nemotron-Labs-Cascade-3-30B-A3B,nvidia/Nemotron-Labs-Cascade-3-30B-A3B
 nvidia,Nemotron-Labs-Diffusion-3B,nvidia/Nemotron-Labs-Diffusion-3B
 nvidia,Nemotron-Labs-Diffusion-3B-Base,nvidia/Nemotron-Labs-Diffusion-3B-Base
 nvidia,Nemotron-Labs-Diffusion-8B,nvidia/Nemotron-Labs-Diffusion-8B
