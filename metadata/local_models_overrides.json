@@ -182,6 +182,9 @@
         "mlx"
       ]
     },
+    "nvidia/Amazon-FMR-Ergo-NVFP4": {
+      "parent": "Amazon-FMR/Ergo-bf16"
+    },
     "openbmb/MiniCPM-2B-dpo-int4": {
       "parent": "openbmb/MiniCPM-2B-dpo-bf16"
     },

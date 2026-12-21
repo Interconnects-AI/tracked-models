@@ -310,7 +310,8 @@ def build_rows(
         key = model["id"].casefold()
         if key in excludes or key in rows:
             continue
-        if key in includes:
+        reviewed = key in includes
+        if reviewed:
             parent_id = canonical_parent(canonical[includes[key]["parent"].casefold()], canonical)
             formats = includes[key].get("formats") or detect_formats(model)
         elif rejection(model, parent_id, overrides["aliases"]):
@@ -318,7 +319,8 @@ def build_rows(
         else:
             parent_id = canonical_parent(parent_id, canonical)
             formats = detect_formats(model)
-        if not formats or not admitted(model, parent_id):
+        # Reviewed includes skip the download floor, which only gates automatic discovery.
+        if not formats or not (reviewed or admitted(model, parent_id)):
             continue
         org, name = model["id"].split("/", 1)
         parent_org = parent_id.split("/")[0]

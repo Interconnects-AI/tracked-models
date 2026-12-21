@@ -37,7 +37,8 @@ parent's name with only conversion modifiers (including `qat`). It must also be 
 at least 100K lifetime downloads. Lifetime downloads never decrease, so an admitted
 row stays admitted.
 [`metadata/local_models_overrides.json`](metadata/local_models_overrides.json)
-holds reviewed exceptions: repository renames, conversions the Hub doesn't tag,
+holds reviewed exceptions: repository renames, conversions the Hub doesn't tag
+or that are manually added below the download floor (reviewed includes skip it),
 and modified descendants that look like conversions. The **Sync local model
 conversions** workflow regenerates the list every Tuesday, the day after the
 model sync, and opens a review PR listing added and removed repositories. To
@@ -208,8 +209,9 @@ Models intentionally excluded from tracking despite high download counts:
 - Added 3 models to `models.csv`: allenai (`Olmo-Research-Preview-72B-A4B-Base`), meta-models (`Muse-Glimmer-1.5-30B`, `Muse-Glimmer-1.5-30B-NVFP4`)
 - Added 9 models to `extra_models.csv`: allenai, apple, ibm-granite (`granite-switch-4.2-preview`), InfiX-ai, nex-agi (`Nex-IC`, `Nex-IC-Flash`, chip-design fine-tunes), nvidia (`Nemotron-Labs-Cascade-3-30B-A3B`)
 - New exclusion: Decision models. Removed `nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4` (sync candidate) and `internlm/Intern-Decision-0.8B`, `-2B`, `-4B` from `models.csv`
+- Reviewed includes in `metadata/local_models_overrides.json` now bypass the 100K lifetime-download floor, which only gates automatic discovery of third-party conversions. This also admits the previously held-back include `mlx-community/Qwen2.5-VL-7B-Instruct-4bit` (~87K downloads)
 - New local format: ExecuTorch (`.pte` on-device exports). They stay out of `models.csv`/`extra_models.csv` and go to `local-models.csv`; added `meta-models/Muse-Glimmer-1.5-30B-ExecuTorch` and `meta-models/Muse-Glimmer-30B-ExecuTorch-PTE` (a scan of ~1,100 Hugging Face ExecuTorch repos found no other qualifying conversions)
-- `nvidia/Amazon-FMR-Ergo-NVFP4` is a third-party conversion of `Amazon-FMR/Ergo-bf16`, so it belongs in `local-models.csv`, not `extra_models.csv`; it will be listed there automatically once it passes the 100K lifetime-download threshold for third-party conversions
+- `nvidia/Amazon-FMR-Ergo-NVFP4` is a third-party conversion of `Amazon-FMR/Ergo-bf16`, so it belongs in `local-models.csv`, not `extra_models.csv`; added there as a reviewed include
 - Policy: Muse-Glimmer primary pattern now covers versioned releases and Meta's own BF16/FP8/NVFP4 builds; new patterns for Olmo-Research-Preview, granite-switch-4.2-preview (extra) and Nex-IC (extra); NVIDIA's Amazon-FMR builds are rejected as third-party conversions
 - 265 candidates rejected, 33 left for manual review
 

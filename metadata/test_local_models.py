@@ -126,6 +126,11 @@ class LocalModelTests(unittest.TestCase):
         rows = rows_for(*(("Qwen/Qwen3-8B", m) for m in (third_party, official, popular)))
         self.assertEqual([row["modelId"] for row in rows], ["other/Qwen3-8B-AWQ", "Qwen/Qwen3-8B-AWQ"])
 
+    def test_reviewed_includes_skip_the_download_floor(self) -> None:
+        reviewed = {"id": "someone/odd-name-awq", "tags": [], "downloads_all_time": 12}
+        rows = rows_for(("", reviewed))
+        self.assertEqual([row["modelId"] for row in rows], ["someone/odd-name-awq"])
+
     def test_overrides_include_exclude_and_resolve_aliases(self) -> None:
         renamed = child(
             "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
