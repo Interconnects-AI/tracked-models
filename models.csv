@@ -1147,6 +1147,7 @@ nvidia,NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-LiLiCorr,nvidia/NVIDIA-Nemotron-3.5
 nvidia,NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16,nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16
 nvidia,NVIDIA-Nemotron-3.5-Bolt-E2B-BF16,nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16
 nvidia,NVIDIA-Nemotron-3.5-Bolt-E4B-BF16,nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16
+nvidia,NVIDIA-Nemotron-3.5-Decision-8B-NVFP4,nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4
 nvidia,NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Base-BF16,nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Base-BF16
 nvidia,NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16,nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
 nvidia,NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4,nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4

@@ -202,6 +202,12 @@ Models intentionally excluded from tracking despite high download counts:
 
 ## Changelog
 
+### 2026-12-21
+- Weekly Hugging Face sync
+- Added 1 models to `models.csv`: nvidia
+- Added 6 models to `extra_models.csv`: allenai, apple, InfiX-ai, nvidia
+- 265 candidates rejected, 33 left for manual review
+
 ### 2026-12-15
 - Added 1 model to `models.csv`: stepfun-ai (`stepfun-ai/Step-5-Preview-BF16`), with reviewed parameter and release-date metadata
 - Improved `sync_hf_models.py` to auto-add first-party BF16/FP16 and official precision siblings of tracked checkpoints (bypassing `--since-days` for BF16/FP16 siblings)
