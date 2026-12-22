@@ -1,4 +1,4 @@
-name: Sync local model conversions
+name: Sync local and uncensored models
 
 on:
   workflow_dispatch:
@@ -18,7 +18,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
 
     steps:
       - name: Check out repository
@@ -36,19 +36,27 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
-          cp local-models.csv "$RUNNER_TEMP/local-models.before.csv"
+          cp local-models.csv uncensored-models.csv "$RUNNER_TEMP/"
           uv run metadata/local_models.py
           python -m unittest metadata/test_local_models.py
+
+      # After local-models.csv, which the uncensored list must not overlap.
+      - name: Add new repositories to uncensored-models.csv
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          uv run metadata/uncensored_models.py
+          python -m unittest metadata/test_uncensored_models.py
 
       - name: Summarize changes
         id: changes
         run: |
-          if git diff --quiet -- local-models.csv; then
+          if git diff --quiet -- local-models.csv uncensored-models.csv; then
             echo "has_changes=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           echo "has_changes=true" >> "$GITHUB_OUTPUT"
-          python - "$RUNNER_TEMP/local-models.before.csv" local-models.csv > "$RUNNER_TEMP/local_models.md" <<'PYTHON'
+          python - "$RUNNER_TEMP" > "$RUNNER_TEMP/local_models.md" <<'PYTHON'
           import csv
           import json
           import sys
@@ -68,29 +76,36 @@ jobs:
               except Exception:  # deleted, renamed or rate limited
                   return "unknown | unknown"
 
-          before, after = rows(sys.argv[1]), rows(sys.argv[2])
-          added = sorted(set(after) - set(before), key=str.casefold)
-          removed = sorted(set(before) - set(after), key=str.casefold)
-          changed = sorted(
-              (m for m in set(before) & set(after) if before[m] != after[m]), key=str.casefold
-          )
-          print("Weekly regeneration of `local-models.csv` (conversion-only local copies of")
-          print("`models.csv` checkpoints). Review additions for fine-tunes or pruned models")
-          print("that slipped through; add those to `exclude` in")
-          print("`metadata/local_models_overrides.json`.\n")
-          print(f"**{len(before):,} → {len(after):,} rows**: {len(added)} added, "
-                f"{len(removed)} removed, {len(changed)} changed.\n")
-          for title, ids, source in (("Added", added, after), ("Removed", removed, before),
-                                     ("Changed", changed, after)):
-              if not ids:
-                  continue
-              print(f"<details><summary>{title} ({len(ids)})</summary>\n")
-              print("| Repository | Parent | Formats | Downloads | Last 30 days |\n|---|---|---|---|---|")
-              for model_id in ids:
-                  row = source[model_id]
-                  print(f"| [{model_id}](https://huggingface.co/{model_id}) | "
-                        f"{row['parent_model_id']} | {row['local_formats']} | {downloads(model_id)} |")
-              print("\n</details>\n")
+          def summarize(name, intro):
+              before, after = rows(f"{sys.argv[1]}/{name}"), rows(name)
+              added = sorted(set(after) - set(before), key=str.casefold)
+              removed = sorted(set(before) - set(after), key=str.casefold)
+              changed = sorted(
+                  (m for m in set(before) & set(after) if before[m] != after[m]), key=str.casefold
+              )
+              print(f"## `{name}`\n\n{intro}\n")
+              print(f"**{len(before):,} → {len(after):,} rows**: {len(added)} added, "
+                    f"{len(removed)} removed, {len(changed)} changed.\n")
+              for title, ids, source in (("Added", added, after), ("Removed", removed, before),
+                                         ("Changed", changed, after)):
+                  if not ids:
+                      continue
+                  print(f"<details><summary>{title} ({len(ids)})</summary>\n")
+                  print("| Repository | Parent | Formats | Downloads | Last 30 days |\n|---|---|---|---|---|")
+                  for model_id in ids:
+                      row = source[model_id]
+                      print(f"| [{model_id}](https://huggingface.co/{model_id}) | {row['parent_model_id']} | "
+                            f"{row['local_formats'] or 'full weights'} | {downloads(model_id)} |")
+                  print("\n</details>\n")
+
+          summarize("local-models.csv",
+                    "Conversion-only local copies of `models.csv` checkpoints. Review additions for "
+                    "fine-tunes or pruned models that slipped through; add those to `exclude` in "
+                    "`metadata/local_models_overrides.json`.")
+          summarize("uncensored-models.csv",
+                    "Uncensored derivatives of `models.csv` checkpoints. Review additions for wrong "
+                    "parents and image-model text encoders; fix those in "
+                    "`metadata/uncensored_models_overrides.json`.")
           PYTHON
           cat "$RUNNER_TEMP/local_models.md" >> "$GITHUB_STEP_SUMMARY"
 
@@ -100,9 +115,10 @@ jobs:
         with:
           branch: bot/sync-local-models-${{ github.run_id }}
           delete-branch: true
-          commit-message: Update local model conversions
-          title: Update local model conversions
+          commit-message: Update local and uncensored models
+          title: Update local and uncensored models
           body-path: ${{ runner.temp }}/local_models.md
           reviewers: natolambert
           add-paths: |
             local-models.csv
+            uncensored-models.csv

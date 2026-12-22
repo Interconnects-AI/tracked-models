@@ -1,0 +1,35 @@
+{
+  "include": {
+    "bartowski/Lexi-Llama-3-8B-Uncensored-GGUF": {
+      "parent": "meta-llama/Meta-Llama-3-8B-Instruct"
+    },
+    "DavidAU/Llama-3.2-4X3B-MOE-Hell-California-Uncensored-10B-GGUF": {
+      "parent": "meta-llama/Llama-3.2-3B-Instruct"
+    },
+    "DavidAU/Llama-3.2-8X3B-MOE-Dark-Champion-Instruct-uncensored-abliterated-18.4B-GGUF": {
+      "parent": "meta-llama/Llama-3.2-3B-Instruct"
+    },
+    "failspy/llama-3-70B-Instruct-abliterated": {
+      "parent": "meta-llama/Meta-Llama-3-70B-Instruct"
+    },
+    "failspy/Smaug-Llama-3-70B-Instruct-abliterated-v3": {
+      "parent": "meta-llama/Meta-Llama-3-70B-Instruct"
+    },
+    "HauhauCS/Qwen3VL-8B-Uncensored-HauhauCS-Aggressive": {
+      "parent": "Qwen/Qwen3-VL-8B-Instruct"
+    },
+    "Orenguteng/Llama-3-8B-Lexi-Uncensored-GGUF": {
+      "parent": "meta-llama/Meta-Llama-3-8B-Instruct"
+    },
+    "QuixiAI/Llama-3-8B-Instruct-abliterated-v2": {
+      "parent": "meta-llama/Meta-Llama-3-8B-Instruct"
+    }
+  },
+  "exclude": {
+    "AtomicChat/FLUX-3-Image-Klein-pup-Uncensored-GGUF": "prompt upsampler for an image generator, not a standalone LLM",
+    "AtomicChat/FLUX-3-Image-Klein-TE-Uncensored-GGUF": "text encoder for an image or video generator, not a standalone LLM",
+    "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF": "text encoder for an image or video generator, not a standalone LLM",
+    "BennyDaBall/Qwen3-4b-Z-Image-Turbo-AbliteratedV1": "text encoder for an image or video generator, not a standalone LLM",
+    "nif0/Qwen3-VL-32B-Instruct-ultra-uncensored-heretic-H3-GGUF": "text encoder for an image or video generator, not a standalone LLM"
+  }
+}
