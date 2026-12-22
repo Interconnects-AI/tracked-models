@@ -297,7 +297,8 @@ def name_preserves_parent(model_id: str, parent_id: str, *, declared: bool = Fal
     prefix, and the "-unquantized"/"-transformers" suffix of QAT source weights.
     """
     org, name = model_id.split("/", 1)
-    parent_org, parent_name = parent_id.split("/", 1)
+    # Cards sometimes declare legacy IDs with no organization, such as "gpt2".
+    parent_org, _, parent_name = parent_id.rpartition("/")
     compact = _compact(name)
     # Converters often drop the Transformers "-hf" suffix, "-BF16"/"-FP16", and the Meta- prefix.
     candidates = [
@@ -328,7 +329,7 @@ def name_preserves_parent(model_id: str, parent_id: str, *, declared: bool = Fal
 def best_parent(model_id: str, matches: list[str]) -> str:
     """The most specific parent the name supports; makers win over community mirrors."""
     named = [p for p in matches if name_preserves_parent(model_id, p, declared=True)] or matches
-    return max(named, key=lambda p: (len(p.split("/")[1]), "community" not in p.split("/")[0]))
+    return max(named, key=lambda p: (len(p.split("/")[-1]), "community" not in p.split("/")[0]))
 
 
 def rejection(model: dict, parent_id: str, aliases: dict[str, str]) -> str | None:
