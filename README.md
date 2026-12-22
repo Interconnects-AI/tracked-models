@@ -35,8 +35,9 @@ of one `models.csv` parent, it has format evidence (library, tag, quantization
 config or file type), and its name keeps the parent's name with only conversion
 modifiers (including `qat` and `mtp`). A name may drop `-it`/`-instruct`/`-pt` or
 NVIDIA's `NVIDIA-` prefix when the card declares the parent. Cards that list several
-builds or dated snapshots of one checkpoint count as one parent, the one the name
-matches. First-party releases, and the known converters in `CONVERTER_ORGS` in
+builds or dated snapshots of one model are credited to the one the name matches.
+Dated snapshots (e.g. DeepSeek's `-1017` and `-1214`) are otherwise separate parents,
+and a conversion that names a snapshot is always credited to that snapshot. First-party releases, and the known converters in `CONVERTER_ORGS` in
 `metadata/local_models.py`, may lack a declared parent; those converters are also
 read directly, because the Hub labels some of their conversions as fine-tunes. It must also be published by the parent organization or have
 at least 100K lifetime downloads. Lifetime downloads never decrease, so an admitted

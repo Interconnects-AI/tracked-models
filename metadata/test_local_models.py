@@ -125,8 +125,16 @@ class LocalModelTests(unittest.TestCase):
         dated = [flash, f"{flash}-1017", f"{flash}-1214"]
         repo = child("antirez/deepseek-v4.1-flash-gguf", flash, tags=["gguf"], card_data={"base_model": dated})
         self.assertIsNone(rejection(repo, flash, {}))
-        self.assertEqual(rejection(repo, dated[1], {}), "name_not_corroborated")
+        self.assertEqual(rejection(repo, dated[1], {}), "names_another_parent")
         self.assertEqual(best_parent(repo["id"], dated), flash)
+        # A conversion that names a snapshot is credited to that snapshot.
+        for parent in dated[1:]:
+            named = child(f"x/{parent.split('/')[1]}-GGUF", parent, tags=["gguf"], card_data={"base_model": dated})
+            self.assertEqual(best_parent(named["id"], dated), parent)
+            self.assertIsNone(rejection(named, parent, {}))
+            self.assertEqual(rejection(named, flash, {}), "names_another_parent")
+            rows = build_rows([(flash, named)], dated, set(), {"deepseek-ai": "china"}, OVERRIDES)
+            self.assertEqual([row["parent_model_id"] for row in rows], [parent])
         merge = child("x/Qwen3-8B-GGUF", "Qwen/Qwen3-8B", tags=["gguf"],
                       card_data={"base_model": ["Qwen/Qwen3-8B", "Qwen/Qwen3-14B"]})
         self.assertEqual(rejection(merge, "Qwen/Qwen3-8B", {}), "not_single_parent")

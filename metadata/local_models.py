@@ -345,6 +345,9 @@ def rejection(model: dict, parent_id: str, aliases: dict[str, str]) -> str | Non
             return "not_single_parent"
     elif parent_id.casefold() not in bases or not all(same_checkpoint(b, parent_id) for b in bases):
         return "not_single_parent"
+    # With several builds declared, the name says which one is the parent.
+    if len(bases) > 1 and best_parent(model["id"], sorted(bases)) != parent_id.casefold():
+        return "names_another_parent"
     explicit = (model.get("card_data") or {}).get("base_model_relation")
     # The Hub infers "finetune" when a converter's card declares no relation.
     inferred = {"finetune"} if converter and not explicit else set()
@@ -355,7 +358,6 @@ def rejection(model: dict, parent_id: str, aliases: dict[str, str]) -> str | Non
     added = set(re.findall(r"[a-z]+", name)) - set(re.findall(r"[a-z]+", parent_name))
     if added & set(MODIFICATION_WORDS) or {t.casefold() for t in model.get("tags", [])} & MODIFICATION_TAGS:
         return "modified_name_or_tag"
-    # With several builds declared, the name has to say which one is the parent.
     if (explicit != "quantized" or len(bases) > 1) and not name_preserves_parent(model["id"], parent_id, declared=bool(bases)):
         return "name_not_corroborated"
     return None
@@ -374,6 +376,18 @@ def _created(value) -> str:
     if isinstance(value, datetime):
         return value.astimezone(timezone.utc).date().isoformat()
     return date.isoformat(value)
+
+
+def declared_parent(model: dict, parent_id: str, canonical: dict[str, str], aliases: dict[str, str]) -> str:
+    """Of several declared builds or snapshots, the one the repository's name matches.
+
+    The Hub may tag, or the query may reach first, a different one of them.
+    """
+    bases, _ = base_models(model, aliases)
+    if len(bases) < 2:
+        return parent_id
+    best = best_parent(model["id"], sorted(bases))
+    return canonical.get(best, parent_id)
 
 
 def build_rows(
@@ -396,7 +410,8 @@ def build_rows(
         if reviewed:
             parent_id = canonical_parent(canonical[includes[key]["parent"].casefold()], canonical)
             formats = includes[key].get("formats") or detect_formats(model)
-        elif rejection(model, parent_id, overrides["aliases"]):
+        elif rejection(model, parent_id := declared_parent(model, parent_id, canonical, overrides["aliases"]),
+                       overrides["aliases"]):
             continue
         else:
             parent_id = canonical_parent(parent_id, canonical)
