@@ -539,15 +539,22 @@ def fetch_candidates(parents: list[str], overrides: dict) -> list[tuple[str, dic
     for alias, target in overrides["aliases"].items():
         if target.casefold() in canonical:
             names[canonical[target.casefold()]].append(alias)
-    def listing(**query) -> list:
-        for attempt in range(8):
+    def patient(call):
+        """Wait out the Hub's five-minute rate-limit windows."""
+        for attempt in range(12):
             try:
-                return list(api.list_models(expand=expand, **query))
+                return call()
             except HfHubHTTPError as exc:
-                if exc.response is None or exc.response.status_code != 429 or attempt == 7:
+                if exc.response is None or exc.response.status_code != 429 or attempt == 11:
                     raise
                 print("  rate limited; waiting a minute", file=sys.stderr)
                 time.sleep(60)
+
+    def listing(**query) -> list:
+        return patient(lambda: list(api.list_models(expand=expand, **query)))
+
+    def details(model_id: str, fields: list[str]) -> dict:
+        return _to_dict(patient(lambda: api.model_info(model_id, expand=fields)))
 
     candidates = []
     for index, parent in enumerate(parents, start=1):
@@ -587,13 +594,15 @@ def fetch_candidates(parents: list[str], overrides: dict) -> list[tuple[str, dic
                 candidates.append((best_parent(info.id, matches), model))
     # Reviewed includes may lack the quantized tag; fetch them directly.
     for model_id in overrides["include"]:
-        candidates.append(("", _to_dict(api.model_info(model_id, expand=expand))))
+        candidates.append(("", details(model_id, expand)))
     # Tags miss some formats (EXL3, ONNX, quant configs); look closer only at
-    # repositories that would otherwise be admitted.
+    # repositories that would otherwise be admitted. Logged rows are final.
+    logged = {row["modelId"].casefold() for row in read_logged()}
     for position, (parent, model) in enumerate(candidates):
+        if model["id"].casefold() in logged:
+            continue
         if parent and not detect_formats(model) and admitted(model, parent):
-            info = api.model_info(model["id"], expand=[*expand, "config", "siblings"])
-            candidates[position] = (parent, _to_dict(info))
+            candidates[position] = (parent, details(model["id"], [*expand, "config", "siblings"]))
     return candidates
 
 
