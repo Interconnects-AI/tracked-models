@@ -121,6 +121,12 @@ class LocalModelTests(unittest.TestCase):
         model = child("someone/Qwen3-8B-GGUF-2", "Qwen/Qwen3-8B", tags=["gguf", "base_model:Qwen/Qwen3-14B"])
         self.assertEqual(rejection(model, "Qwen/Qwen3-8B", {}), "not_single_parent")
 
+    def test_legacy_parent_ids_without_an_organization_are_handled(self) -> None:
+        model = child("someone/Qwen3-8B-GGUF", "Qwen/Qwen3-8B", tags=["gguf"],
+                      card_data={"base_model": ["gpt2", "Qwen/Qwen3-8B"]})
+        self.assertEqual(best_parent(model["id"], ["gpt2", "qwen/qwen3-8b"]), "qwen/qwen3-8b")
+        self.assertEqual(rows_for(("Qwen/Qwen3-8B", model)), [])
+
     def test_builds_and_snapshots_of_one_checkpoint_count_as_one_parent(self) -> None:
         flash = "deepseek-ai/DeepSeek-V4.1-Flash"
         dated = [flash, f"{flash}-1017", f"{flash}-1214"]
