@@ -20,7 +20,8 @@ A secondary list of models that are tracked but not yet included in the main cha
 
 ### `local-models.csv` (local conversions)
 
-Conversion-only local copies (GGUF, MLX, AWQ, GPTQ, ONNX, LiteRT, ExecuTorch, ModelOpt/NVFP4, …) of
+Conversion-only local copies (GGUF, MLX, AWQ, GPTQ, ONNX, LiteRT, ExecuTorch, ModelOpt/NVFP4,
+Basalt, NInfer, Strata, …) of
 `models.csv` checkpoints, from first-party and community publishers. Each row names
 its parent checkpoint, the parent's organization and region (local downloads are
 credited to the original model maker, never the converter), its formats, and its
@@ -30,12 +31,19 @@ so totals are never double counted. This list does not change the primary or
 secondary lists.
 
 A repository is included when the Hugging Face Hub records it as a quantized child
-of exactly one `models.csv` parent (or, for first-party releases that predate Hub
-base-model metadata, it is published by the parent's organization), it has format
-evidence (library, tag, quantization config or file type), and its name keeps the
-parent's name with only conversion modifiers (including `qat`). It must also be published by the parent organization or have
-at least 100K lifetime downloads. Lifetime downloads never decrease, so an admitted
-row stays admitted.
+of one `models.csv` parent, it has format evidence (library, tag, quantization
+config or file type), and its name keeps the parent's name with only conversion
+modifiers (including `qat` and `mtp`). A name may drop `-it`/`-instruct`/`-pt` or
+NVIDIA's `NVIDIA-` prefix when the card declares the parent. Cards that list several
+builds or dated snapshots of one model are credited to the one the name matches.
+Dated snapshots (e.g. DeepSeek's `-1017` and `-1214`) are otherwise separate parents,
+and a conversion that names a snapshot is always credited to that snapshot. When
+the name and card disagree, a reviewed include follows the card. First-party releases, and the known converters in `CONVERTER_ORGS` in
+`metadata/local_models.py`, may lack a declared parent; those converters are also
+read directly, because the Hub labels some of their conversions as fine-tunes. It must also be published by the parent organization or have
+at least 100K lifetime downloads. A repository is
+classified once, from its card when it is logged. Later edits to the card or files never
+reclassify or remove it; only a reviewed override or a change to our own model lists does.
 [`metadata/local_models_overrides.json`](metadata/local_models_overrides.json)
 holds reviewed exceptions: repository renames, conversions the Hub doesn't tag
 or that are manually added below the download floor (reviewed includes skip it),
@@ -203,6 +211,13 @@ Models intentionally excluded from tracking despite high download counts:
 - **Decision models** (any checkpoint with a `Decision` name segment, e.g. NVIDIA Nemotron-3.5-Decision, InternLM Intern-Decision and Sage-Decision, Tencent WeMM-Decision) -- specialized decision/routing fine-tunes that can draw very large download counts out of proportion to general LLM use. They are excluded from `models.csv` and `extra_models.csv` (policy: global reject pattern `(?:^|[-_])Decision(?:$|[-_])`); the previously tracked Intern-Decision checkpoints were removed on 2026-12-21.
 
 ## Changelog
+
+### 2026-12-22
+- Added Mistral 5 Nano and Flash previews (`mistralai/NemoChonk-Nano-95B-A7B-Preview`, `mistralai/NemoChonk-Flash-422B-A24B-Preview`) to `models.csv`. The sync had rejected them because Mistral's native format ships `params.json` instead of `config.json`; it now accepts either
+- Added Ornith (`ornith-ai`, by DeepReinforce) to `models.csv` as a core organization: 16 first-party Ornith-1.0 and 1.5 checkpoints, including FP8 and NVFP4 releases, with 30 local conversions in `local-models.csv`. Ornith builds on Qwen3.5 with further training; it is core by manual review. DFlash draft models stay excluded
+- Broader local-model coverage: new formats Basalt, NInfer and Strata; MTP, QAT and hardware-specific builds; cards listing several builds of one checkpoint (restores `antirez/deepseek-v4.1-flash-gguf`, dropped in the previous update; credited to `-1214`, which its card names for the current Q2 and MXFP4 downloads); and conversions by known converters that the Hub mislabels as fine-tunes or that declare no parent
+- Logged local rows are now final: the weekly run only adds repositories and no longer reclassifies or drops existing ones when their cards change
+- The weekly local-model PR lists downloads for added and removed repositories
 
 ### 2026-12-21
 - Weekly Hugging Face sync, with manual review

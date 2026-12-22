@@ -31,6 +31,8 @@ HF_METADATA_SUFFIXES = (
     "model_index.json",
     "preprocessor_config.json",
     "processor_config.json",
+    # Mistral's native format (consolidated*.safetensors) ships no config.json.
+    "params.json",
 )
 WEIGHT_SUFFIXES = (
     ".safetensors",

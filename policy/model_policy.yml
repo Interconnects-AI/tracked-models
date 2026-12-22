@@ -269,6 +269,8 @@ orgs:
   mistralai:
     primary_family_patterns:
       - "^Mistral-Medium-3\\.5(?:$|[-_])"
+      # Mistral 5 family (Nano, Flash).
+      - "^NemoChonk-(?:Nano|Flash)(?:$|[-_])"
 
   moondream:
     primary_family_patterns:
@@ -348,6 +350,12 @@ orgs:
   opendatalab:
     primary_family_patterns:
       - "^MinerU2\\.5-Pro(?:$|[-_])"
+
+  ornith-ai:
+    # DeepReinforce's Ornith series: Qwen3.5-based with continued pretraining.
+    # Reviewed as core despite the third-party base.
+    primary_family_patterns:
+      - "^Ornith-\\d+\\.\\d+-"
 
   poolside:
     primary_family_patterns:

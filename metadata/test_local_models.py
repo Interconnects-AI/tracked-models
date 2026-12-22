@@ -8,9 +8,11 @@ from pathlib import Path
 
 from metadata.local_models import (
     CatalogError,
+    best_parent,
     build_rows,
     canonical_parent,
     detect_formats,
+    keep_logged,
     name_preserves_parent,
     rejection,
     validate_catalog,
@@ -118,6 +120,72 @@ class LocalModelTests(unittest.TestCase):
     def test_multi_parent_repositories_are_excluded(self) -> None:
         model = child("someone/Qwen3-8B-GGUF-2", "Qwen/Qwen3-8B", tags=["gguf", "base_model:Qwen/Qwen3-14B"])
         self.assertEqual(rejection(model, "Qwen/Qwen3-8B", {}), "not_single_parent")
+
+    def test_legacy_parent_ids_without_an_organization_are_handled(self) -> None:
+        model = child("someone/Qwen3-8B-GGUF", "Qwen/Qwen3-8B", tags=["gguf"],
+                      card_data={"base_model": ["gpt2", "Qwen/Qwen3-8B"]})
+        self.assertEqual(best_parent(model["id"], ["gpt2", "qwen/qwen3-8b"]), "qwen/qwen3-8b")
+        self.assertEqual(rows_for(("Qwen/Qwen3-8B", model)), [])
+
+    def test_builds_and_snapshots_of_one_checkpoint_count_as_one_parent(self) -> None:
+        flash = "deepseek-ai/DeepSeek-V4.1-Flash"
+        dated = [flash, f"{flash}-1017", f"{flash}-1214"]
+        repo = child("antirez/deepseek-v4.1-flash-gguf", flash, tags=["gguf"], card_data={"base_model": dated})
+        self.assertIsNone(rejection(repo, flash, {}))
+        self.assertEqual(rejection(repo, dated[1], {}), "names_another_parent")
+        self.assertEqual(best_parent(repo["id"], dated), flash)
+        # A conversion that names a snapshot is credited to that snapshot.
+        for parent in dated[1:]:
+            named = child(f"x/{parent.split('/')[1]}-GGUF", parent, tags=["gguf"], card_data={"base_model": dated})
+            self.assertEqual(best_parent(named["id"], dated), parent)
+            self.assertIsNone(rejection(named, parent, {}))
+            self.assertEqual(rejection(named, flash, {}), "names_another_parent")
+            rows = build_rows([(flash, named)], dated, set(), {"deepseek-ai": "china"}, OVERRIDES)
+            self.assertEqual([row["parent_model_id"] for row in rows], [parent])
+        merge = child("x/Qwen3-8B-GGUF", "Qwen/Qwen3-8B", tags=["gguf"],
+                      card_data={"base_model": ["Qwen/Qwen3-8B", "Qwen/Qwen3-14B"]})
+        self.assertEqual(rejection(merge, "Qwen/Qwen3-8B", {}), "not_single_parent")
+
+    def test_declared_parents_allow_routine_name_omissions(self) -> None:
+        for name, parent in (
+            ("nvidia/Gemma-4-26B-A4B-NVFP4", "google/gemma-4-26B-A4B-it"),
+            ("google/gemma-4-12B-it-qat-q4_0-gguf", "google/gemma-4-12B-it-qat-q4_0-unquantized"),
+            ("unsloth/Nemotron-3-Nano-30B-A3B-GGUF", "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16"),
+        ):
+            self.assertTrue(name_preserves_parent(name, parent, declared=True), name)
+            self.assertFalse(name_preserves_parent(name, parent), name)
+        self.assertTrue(name_preserves_parent("unsloth/Qwen3-8B-MTP-GGUF", "Qwen/Qwen3-8B"))
+        self.assertFalse(name_preserves_parent("x/Qwen3-8B-Coder-GGUF", "Qwen/Qwen3-8B", declared=True))
+
+    def test_known_converters_survive_missing_or_inferred_relations(self) -> None:
+        inferred = child("litert-community/Qwen3-8B", "Qwen/Qwen3-8B", relation="finetune", library_name="litert-lm")
+        self.assertIsNone(rejection(inferred, "Qwen/Qwen3-8B", {}))
+        stated = {**inferred, "card_data": {"base_model_relation": "finetune"}}
+        self.assertEqual(rejection(stated, "Qwen/Qwen3-8B", {}), "modified_relation")
+        self.assertEqual(rejection({**inferred, "id": "x/Qwen3-8B"}, "Qwen/Qwen3-8B", {}), "modified_relation")
+        bare = {**inferred, "id": "mlx-community/Qwen3-8B-4bit", "tags": ["mlx"]}
+        self.assertIsNone(rejection(bare, "Qwen/Qwen3-8B", {}))
+        self.assertEqual(rejection({**bare, "id": "x/Qwen3-8B-4bit"}, "Qwen/Qwen3-8B", {}), "not_single_parent")
+
+    def test_local_engine_packs_are_conversions(self) -> None:
+        for fmt in ("basalt", "strata", "ninfer"):
+            repo = {"id": "x/y", "siblings": [f"model.{fmt}"]}
+            self.assertEqual(detect_formats(repo), [fmt])
+
+    def test_logged_rows_are_never_reclassified_or_dropped(self) -> None:
+        def row(model_id, parent):
+            return build_rows([(parent, child(model_id, parent, tags=["gguf"], relation="quantized",
+                              card_data={"base_model_relation": "quantized"}))], PARENTS, set(), REGIONS, OVERRIDES)[0]
+
+        logged = [row("a/one", PARENTS[0]), row("b/two", PARENTS[0]), row("c/three", PARENTS[0])]
+        fresh = [row("a/one", PARENTS[2]), row("d/four", PARENTS[2])]
+        overrides = {**OVERRIDES, "exclude": {"c/three": "reviewed."}}
+        result = keep_logged(fresh, logged, PARENTS, set(), overrides)
+        self.assertEqual(
+            {r["modelId"]: r["parent_model_id"] for r in result},
+            {"a/one": PARENTS[0], "b/two": PARENTS[0], "d/four": PARENTS[2]},
+        )
+        self.assertNotIn("b/two", [r["modelId"] for r in keep_logged([], logged, PARENTS, {"b/two"}, overrides)])
 
     def test_admission_requires_official_publisher_or_lifetime_downloads(self) -> None:
         third_party = child("someone/Qwen3-8B-AWQ", "Qwen/Qwen3-8B", tags=["awq"], downloads=99_999)
