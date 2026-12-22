@@ -1002,6 +1002,8 @@ mistralai,Mixtral-8x22B-Instruct-v0.1,mistralai/Mixtral-8x22B-Instruct-v0.1
 mistralai,Mixtral-8x22B-v0.1,mistralai/Mixtral-8x22B-v0.1
 mistralai,Mixtral-8x7B-Instruct-v0.1,mistralai/Mixtral-8x7B-Instruct-v0.1
 mistralai,Mixtral-8x7B-v0.1,mistralai/Mixtral-8x7B-v0.1
+mistralai,NemoChonk-Flash-422B-A24B-Preview,mistralai/NemoChonk-Flash-422B-A24B-Preview
+mistralai,NemoChonk-Nano-95B-A7B-Preview,mistralai/NemoChonk-Nano-95B-A7B-Preview
 mistralai,Pixtral-12B-2409,mistralai/Pixtral-12B-2409
 mistralai,Pixtral-12B-Base-2409,mistralai/Pixtral-12B-Base-2409
 mistralai,Pixtral-Large-Instruct-2411,mistralai/Pixtral-Large-Instruct-2411

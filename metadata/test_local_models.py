@@ -8,6 +8,7 @@ from pathlib import Path
 
 from metadata.local_models import (
     CatalogError,
+    best_parent,
     build_rows,
     canonical_parent,
     detect_formats,
@@ -118,6 +119,43 @@ class LocalModelTests(unittest.TestCase):
     def test_multi_parent_repositories_are_excluded(self) -> None:
         model = child("someone/Qwen3-8B-GGUF-2", "Qwen/Qwen3-8B", tags=["gguf", "base_model:Qwen/Qwen3-14B"])
         self.assertEqual(rejection(model, "Qwen/Qwen3-8B", {}), "not_single_parent")
+
+    def test_builds_and_snapshots_of_one_checkpoint_count_as_one_parent(self) -> None:
+        flash = "deepseek-ai/DeepSeek-V4.1-Flash"
+        dated = [flash, f"{flash}-1017", f"{flash}-1214"]
+        repo = child("antirez/deepseek-v4.1-flash-gguf", flash, tags=["gguf"], card_data={"base_model": dated})
+        self.assertIsNone(rejection(repo, flash, {}))
+        self.assertEqual(rejection(repo, dated[1], {}), "name_not_corroborated")
+        self.assertEqual(best_parent(repo["id"], dated), flash)
+        merge = child("x/Qwen3-8B-GGUF", "Qwen/Qwen3-8B", tags=["gguf"],
+                      card_data={"base_model": ["Qwen/Qwen3-8B", "Qwen/Qwen3-14B"]})
+        self.assertEqual(rejection(merge, "Qwen/Qwen3-8B", {}), "not_single_parent")
+
+    def test_declared_parents_allow_routine_name_omissions(self) -> None:
+        for name, parent in (
+            ("nvidia/Gemma-4-26B-A4B-NVFP4", "google/gemma-4-26B-A4B-it"),
+            ("google/gemma-4-12B-it-qat-q4_0-gguf", "google/gemma-4-12B-it-qat-q4_0-unquantized"),
+            ("unsloth/Nemotron-3-Nano-30B-A3B-GGUF", "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16"),
+        ):
+            self.assertTrue(name_preserves_parent(name, parent, declared=True), name)
+            self.assertFalse(name_preserves_parent(name, parent), name)
+        self.assertTrue(name_preserves_parent("unsloth/Qwen3-8B-MTP-GGUF", "Qwen/Qwen3-8B"))
+        self.assertFalse(name_preserves_parent("x/Qwen3-8B-Coder-GGUF", "Qwen/Qwen3-8B", declared=True))
+
+    def test_known_converters_survive_missing_or_inferred_relations(self) -> None:
+        inferred = child("litert-community/Qwen3-8B", "Qwen/Qwen3-8B", relation="finetune", library_name="litert-lm")
+        self.assertIsNone(rejection(inferred, "Qwen/Qwen3-8B", {}))
+        stated = {**inferred, "card_data": {"base_model_relation": "finetune"}}
+        self.assertEqual(rejection(stated, "Qwen/Qwen3-8B", {}), "modified_relation")
+        self.assertEqual(rejection({**inferred, "id": "x/Qwen3-8B"}, "Qwen/Qwen3-8B", {}), "modified_relation")
+        bare = {**inferred, "id": "mlx-community/Qwen3-8B-4bit", "tags": ["mlx"]}
+        self.assertIsNone(rejection(bare, "Qwen/Qwen3-8B", {}))
+        self.assertEqual(rejection({**bare, "id": "x/Qwen3-8B-4bit"}, "Qwen/Qwen3-8B", {}), "not_single_parent")
+
+    def test_local_engine_packs_are_conversions(self) -> None:
+        for fmt in ("basalt", "strata", "ninfer"):
+            repo = {"id": "x/y", "siblings": [f"model.{fmt}"]}
+            self.assertEqual(detect_formats(repo), [fmt])
 
     def test_admission_requires_official_publisher_or_lifetime_downloads(self) -> None:
         third_party = child("someone/Qwen3-8B-AWQ", "Qwen/Qwen3-8B", tags=["awq"], downloads=99_999)

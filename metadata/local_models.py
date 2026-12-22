@@ -66,6 +66,9 @@ FORMATS = (
     "modelopt",
     "litert",
     "executorch",
+    "basalt",
+    "strata",
+    "ninfer",
 )
 FORMAT_ALIASES = {
     **{fmt: fmt for fmt in FORMATS},
@@ -115,6 +118,10 @@ MODIFICATION_WORDS = (
     "obliterated",
     "heretic",
     "uncensored",
+    "unbound",
+    "derisked",
+    "unrestricted",
+    "crack",
     "distill",
     "distilled",
 )
@@ -128,7 +135,8 @@ CONVERSION_WORDS = frozenset(FORMAT_ALIASES) | frozenset(
     int q k m s l xl xxs xs iq i ud bpw bit bits g gs group size imatrix imat static
     dynamic hf cpu gpu cuda npu xpu ov web v model models exl exllama auto runtime lm
     vlm bnb nl w a x actorder true false desc act sym asym triton directml webgpu mxfp
-    nvfp nf autoround round sharded qat pte""".split()
+    nvfp nf autoround round sharded qat pte
+    basalt stq strata ninfer mtp block mixed b blackwell rtx gb quark rocmfp gsq rco exlr""".split()
 )
 
 
@@ -139,6 +147,38 @@ QUANT_PARENT_SUFFIX = re.compile(
     re.IGNORECASE,
 )
 NON_QUANT_SUFFIX = re.compile(r"[-_.](?:bf16|fp16)$", re.IGNORECASE)
+
+
+# Large converters that publish conversions only under the parent's own name. The
+# Hub defaults their base-model relation to "finetune" when a repository has no
+# recognized quantization tag, and many of their older cards declare no base
+# model at all, so the quantized-children query misses them.
+CONVERTER_ORGS = (
+    "amd",
+    "AngelSlim",
+    "bartowski",
+    "casperhansen",
+    "ggml-org",
+    "hugging-quants",
+    "litert-community",
+    "lmstudio-community",
+    "mlx-community",
+    "Mungert",
+    "nm-testing",
+    "nvidia",
+    "onnx-community",
+    "OpenVINO",
+    "RedHatAI",
+    "TechxGenus",
+    "TheBloke",
+    "unsloth",
+)
+_CONVERTERS = frozenset(org.casefold() for org in CONVERTER_ORGS)
+# Parts of a name that distinguish builds, dated snapshots or bundled draft
+# models of one checkpoint rather than different models.
+SAME_CHECKPOINT_SUFFIX = re.compile(
+    r"[-_.](?:fp8|fp4|nvfp4|mxfp4|mxfp8|int4|bf16|fp16|assistant|mtp|dflash\d*|\d{4})$", re.IGNORECASE
+)
 
 
 class CatalogError(ValueError):
@@ -206,6 +246,9 @@ def detect_formats(model: dict) -> list[str]:
         elif lower.endswith(".pte"):
             # PyTorch ExecuTorch on-device program.
             found.add("executorch")
+        elif lower.endswith((".basalt", ".strata", ".ninfer")):
+            # Single-file packs for local inference engines.
+            found.add(lower.rsplit(".", 1)[1])
         elif re.search(r"(^|/)openvino[^/]*\.xml$", lower):
             found.add("openvino")
     return [fmt for fmt in FORMATS if fmt in found]
@@ -230,8 +273,29 @@ def base_models(model: dict, aliases: dict[str, str]) -> tuple[set[str], set[str
     return {folded.get(base.casefold(), base).casefold() for base in bases}, relations
 
 
-def name_preserves_parent(model_id: str, parent_id: str) -> bool:
-    """The parent's name survives, surrounded only by conversion modifiers."""
+def same_checkpoint(model_id: str, other_id: str) -> bool:
+    """Whether two ids are builds, dated snapshots or bundled drafters of one model."""
+
+    def stem(value: str) -> str:
+        value = value.casefold()
+        while (shorter := SAME_CHECKPOINT_SUFFIX.sub("", value)) != value:
+            value = shorter
+        return value
+
+    return stem(model_id) == stem(other_id)
+
+
+def is_converter(model_id: str) -> bool:
+    return model_id.split("/")[0].casefold() in _CONVERTERS
+
+
+def name_preserves_parent(model_id: str, parent_id: str, *, declared: bool = False) -> bool:
+    """The parent's name survives, surrounded only by conversion modifiers.
+
+    When the repository declares this parent (``declared``), its name may also
+    drop parts that converters routinely omit: the chat suffix, NVIDIA's name
+    prefix, and the "-unquantized"/"-transformers" suffix of QAT source weights.
+    """
     org, name = model_id.split("/", 1)
     parent_org, parent_name = parent_id.split("/", 1)
     compact = _compact(name)
@@ -243,6 +307,11 @@ def name_preserves_parent(model_id: str, parent_id: str) -> bool:
     ]
     if parent_org.casefold() == "meta-llama":
         candidates.append(re.sub(r"^meta[._-]", "", candidates[1], flags=re.IGNORECASE))
+    if declared:
+        qat = re.sub(r"[._-](?:q4_0-)?(?:unquantized|transformers)$", "", parent_name, flags=re.IGNORECASE)
+        candidates.append(qat)
+        candidates.append(re.sub(r"^nvidia[._-]", "", candidates[2], flags=re.IGNORECASE))
+        candidates.append(re.sub(r"[._-](?:it|instruct|chat|pt)$", "", candidates[2], flags=re.IGNORECASE))
     parent = next((_compact(c) for c in candidates if _compact(c) and _compact(c) in compact), None)
     if parent is None:
         return False
@@ -256,6 +325,12 @@ def name_preserves_parent(model_id: str, parent_id: str) -> bool:
     return all(token in allowed for token in re.findall(r"[a-z]+", before + " " + after))
 
 
+def best_parent(model_id: str, matches: list[str]) -> str:
+    """The most specific parent the name supports; makers win over community mirrors."""
+    named = [p for p in matches if name_preserves_parent(model_id, p, declared=True)] or matches
+    return max(named, key=lambda p: (len(p.split("/")[1]), "community" not in p.split("/")[0]))
+
+
 def rejection(model: dict, parent_id: str, aliases: dict[str, str]) -> str | None:
     """Why a quantized child of parent_id is not a conversion-only local copy."""
     if not detect_formats(model):
@@ -264,17 +339,24 @@ def rejection(model: dict, parent_id: str, aliases: dict[str, str]) -> str | Non
     # Older first-party releases often declare no base model; their name and
     # publisher still identify the parent (checked below).
     official = model["id"].split("/")[0].casefold() == parent_id.split("/")[0].casefold()
-    if bases != {parent_id.casefold()} and not (official and not bases):
+    converter = is_converter(model["id"])
+    if not bases:
+        if not (official or converter):
+            return "not_single_parent"
+    elif parent_id.casefold() not in bases or not all(same_checkpoint(b, parent_id) for b in bases):
         return "not_single_parent"
-    if relations - {"quantized"}:
+    explicit = (model.get("card_data") or {}).get("base_model_relation")
+    # The Hub infers "finetune" when a converter's card declares no relation.
+    inferred = {"finetune"} if converter and not explicit else set()
+    if relations - {"quantized"} - inferred:
         return "modified_relation"
     name = model["id"].split("/", 1)[1].casefold()
     parent_name = parent_id.split("/", 1)[1].casefold()
     added = set(re.findall(r"[a-z]+", name)) - set(re.findall(r"[a-z]+", parent_name))
     if added & set(MODIFICATION_WORDS) or {t.casefold() for t in model.get("tags", [])} & MODIFICATION_TAGS:
         return "modified_name_or_tag"
-    explicit = (model.get("card_data") or {}).get("base_model_relation")
-    if explicit != "quantized" and not name_preserves_parent(model["id"], parent_id):
+    # With several builds declared, the name has to say which one is the parent.
+    if (explicit != "quantized" or len(bases) > 1) and not name_preserves_parent(model["id"], parent_id, declared=bool(bases)):
         return "name_not_corroborated"
     return None
 
@@ -417,11 +499,11 @@ def fetch_candidates(parents: list[str], overrides: dict) -> list[tuple[str, dic
         if target.casefold() in canonical:
             names[canonical[target.casefold()]].append(alias)
     def listing(**query) -> list:
-        for attempt in range(4):
+        for attempt in range(8):
             try:
                 return list(api.list_models(expand=expand, **query))
             except HfHubHTTPError as exc:
-                if exc.response is None or exc.response.status_code != 429 or attempt == 3:
+                if exc.response is None or exc.response.status_code != 429 or attempt == 7:
                     raise
                 print("  rate limited; waiting a minute", file=sys.stderr)
                 time.sleep(60)
@@ -445,6 +527,23 @@ def fetch_candidates(parents: list[str], overrides: dict) -> list[tuple[str, dic
             matches = [p for p in org_parents if name_preserves_parent(info.id, p)]
             if matches:
                 candidates.append((max(matches, key=len), _to_dict(info)))
+    # Popular conversions by known converters that the Hub does not record as
+    # quantized children: resolve the declared parent, or else the parent's name.
+    aliases = {key.casefold(): value.casefold() for key, value in overrides["aliases"].items()}
+    seen = {model["id"].casefold() for _, model in candidates}
+    for org in CONVERTER_ORGS:
+        for info in listing(author=org):
+            key = info.id.casefold()
+            if key in seen or key in canonical or (info.downloads_all_time or 0) < MIN_LIFETIME_DOWNLOADS:
+                continue
+            model = _to_dict(info)
+            bases, _ = base_models(model, aliases)
+            if bases:
+                matches = [canonical[base] for base in sorted(bases) if base in canonical]
+            else:
+                matches = [p for p in parents if name_preserves_parent(info.id, p)]
+            if matches:
+                candidates.append((best_parent(info.id, matches), model))
     # Reviewed includes may lack the quantized tag; fetch them directly.
     for model_id in overrides["include"]:
         candidates.append(("", _to_dict(api.model_info(model_id, expand=expand))))

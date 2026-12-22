@@ -50,11 +50,23 @@ jobs:
           echo "has_changes=true" >> "$GITHUB_OUTPUT"
           python - "$RUNNER_TEMP/local-models.before.csv" local-models.csv > "$RUNNER_TEMP/local_models.md" <<'PYTHON'
           import csv
+          import json
           import sys
+          import urllib.request
 
           def rows(path):
               with open(path, newline="") as handle:
                   return {row["modelId"]: row for row in csv.DictReader(handle)}
+
+          def downloads(model_id):
+              url = (f"https://huggingface.co/api/models/{model_id}"
+                     "?expand[]=downloads&expand[]=downloadsAllTime")
+              try:
+                  with urllib.request.urlopen(url, timeout=30) as response:
+                      data = json.load(response)
+                  return f"{data['downloadsAllTime']:,} | {data['downloads']:,}"
+              except Exception:  # deleted, renamed or rate limited
+                  return "unknown | unknown"
 
           before, after = rows(sys.argv[1]), rows(sys.argv[2])
           added = sorted(set(after) - set(before), key=str.casefold)
@@ -73,11 +85,11 @@ jobs:
               if not ids:
                   continue
               print(f"<details><summary>{title} ({len(ids)})</summary>\n")
-              print("| Repository | Parent | Formats |\n|---|---|---|")
+              print("| Repository | Parent | Formats | Downloads | Last 30 days |\n|---|---|---|---|---|")
               for model_id in ids:
                   row = source[model_id]
                   print(f"| [{model_id}](https://huggingface.co/{model_id}) | "
-                        f"{row['parent_model_id']} | {row['local_formats']} |")
+                        f"{row['parent_model_id']} | {row['local_formats']} | {downloads(model_id)} |")
               print("\n</details>\n")
           PYTHON
           cat "$RUNNER_TEMP/local_models.md" >> "$GITHUB_STEP_SUMMARY"

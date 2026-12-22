@@ -9,6 +9,25 @@ import yaml
 import sync_hf_models
 
 
+class NativeMistralFormatTests(unittest.TestCase):
+    def test_params_json_counts_as_model_metadata(self):
+        policy = yaml.safe_load(Path("policy/model_policy.yml").read_text())
+        for name in ("NemoChonk-Nano-95B-A7B-Preview", "NemoChonk-Flash-422B-A24B-Preview"):
+            model = SimpleNamespace(
+                id=f"mistralai/{name}",
+                tags=["vLLM", "conversational", "image-text-to-text"],
+                pipeline_tag="image-text-to-text",
+                downloads=500_000,
+                siblings=[
+                    SimpleNamespace(rfilename="consolidated-00001-of-00002.safetensors"),
+                    SimpleNamespace(rfilename="params.json"),
+                ],
+            )
+            self.assertEqual(sync_hf_models.classify_model(model, policy, set()).bucket, "primary")
+            model.siblings.pop()
+            self.assertEqual(sync_hf_models.classify_model(model, policy, set()).bucket, "reject")
+
+
 class ManualReviewOrderingTests(unittest.TestCase):
     def test_sorted_review_rows_puts_newest_dates_first_and_unknown_last(self):
         rows = [

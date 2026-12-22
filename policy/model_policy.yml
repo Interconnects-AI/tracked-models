@@ -269,6 +269,8 @@ orgs:
   mistralai:
     primary_family_patterns:
       - "^Mistral-Medium-3\\.5(?:$|[-_])"
+      # Mistral 5 family (Nano, Flash).
+      - "^NemoChonk-(?:Nano|Flash)(?:$|[-_])"
 
   moondream:
     primary_family_patterns:
