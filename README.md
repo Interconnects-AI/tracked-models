@@ -37,7 +37,9 @@ modifiers (including `qat` and `mtp`). A name may drop `-it`/`-instruct`/`-pt` o
 NVIDIA's `NVIDIA-` prefix when the card declares the parent. Cards that list several
 builds or dated snapshots of one model are credited to the one the name matches.
 Dated snapshots (e.g. DeepSeek's `-1017` and `-1214`) are otherwise separate parents,
-and a conversion that names a snapshot is always credited to that snapshot. First-party releases, and the known converters in `CONVERTER_ORGS` in
+and a conversion that names a snapshot is always credited to that snapshot. When a
+repository is updated in place, a reviewed include credits the snapshot its model card
+says the current downloads use. First-party releases, and the known converters in `CONVERTER_ORGS` in
 `metadata/local_models.py`, may lack a declared parent; those converters are also
 read directly, because the Hub labels some of their conversions as fine-tunes. It must also be published by the parent organization or have
 at least 100K lifetime downloads. Lifetime downloads never decrease, so an admitted
@@ -213,7 +215,7 @@ Models intentionally excluded from tracking despite high download counts:
 
 ### 2026-12-22
 - Added Mistral 5 Nano and Flash previews (`mistralai/NemoChonk-Nano-95B-A7B-Preview`, `mistralai/NemoChonk-Flash-422B-A24B-Preview`) to `models.csv`. The sync had rejected them because Mistral's native format ships `params.json` instead of `config.json`; it now accepts either
-- Broader local-model coverage: new formats Basalt, NInfer and Strata; MTP, QAT and hardware-specific builds; cards listing several builds of one checkpoint (restores `antirez/deepseek-v4.1-flash-gguf`, dropped in the previous update); and conversions by known converters that the Hub mislabels as fine-tunes or that declare no parent
+- Broader local-model coverage: new formats Basalt, NInfer and Strata; MTP, QAT and hardware-specific builds; cards listing several builds of one checkpoint (restores `antirez/deepseek-v4.1-flash-gguf`, dropped in the previous update; credited to `-1214`, which its card names for the current Q2 and MXFP4 downloads); and conversions by known converters that the Hub mislabels as fine-tunes or that declare no parent
 - The weekly local-model PR lists downloads for added and removed repositories
 
 ### 2026-12-21

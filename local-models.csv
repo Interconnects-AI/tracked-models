@@ -26,7 +26,7 @@ AngelSlim,Hy3-GGUF,AngelSlim/Hy3-GGUF,tencent/Hy3,tencent,china,gguf,2026-07-13
 AngelSlim,Hy4-flash-GGUF,AngelSlim/Hy4-flash-GGUF,tencent/Hy4-flash,tencent,china,gguf,2026-11-16
 AngelSlim,Hy4-preview-GGUF,AngelSlim/Hy4-preview-GGUF,tencent/Hy4-preview,tencent,china,gguf,2026-08-28
 antirez,deepseek-v4-gguf,antirez/deepseek-v4-gguf,deepseek-ai/DeepSeek-V4-Flash,deepseek-ai,china,gguf,2026-04-26
-antirez,deepseek-v4.1-flash-gguf,antirez/deepseek-v4.1-flash-gguf,deepseek-ai/DeepSeek-V4.1-Flash,deepseek-ai,china,gguf,2026-09-11
+antirez,deepseek-v4.1-flash-gguf,antirez/deepseek-v4.1-flash-gguf,deepseek-ai/DeepSeek-V4.1-Flash-1214,deepseek-ai,china,gguf,2026-09-11
 antirez,ergo-gguf,antirez/ergo-gguf,Amazon-FMR/Ergo-bf16,Amazon-FMR,us,gguf,2026-12-02
 antirez,qwen3.8-flash-next-gguf,antirez/qwen3.8-flash-next-gguf,Qwen/Qwen3.8-Flash-Next,Qwen,china,gguf,2026-09-14
 apolo13x,Qwen3.5-27B-NVFP4,apolo13x/Qwen3.5-27B-NVFP4,Qwen/Qwen3.5-27B,Qwen,china,compressed-tensors,2026-02-26

@@ -12,6 +12,9 @@
     "PY007/TinyLlama-1.1B-Chat-v0.3": "TinyLlama/TinyLlama-1.1B-Chat-v0.3"
   },
   "include": {
+    "antirez/deepseek-v4.1-flash-gguf": {
+      "parent": "deepseek-ai/DeepSeek-V4.1-Flash-1214"
+    },
     "bartowski/DeepSeek-Coder-V2-Lite-Instruct-GGUF": {
       "parent": "deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct",
       "formats": [
