@@ -12,6 +12,7 @@ from metadata.local_models import (
     build_rows,
     canonical_parent,
     detect_formats,
+    keep_logged,
     name_preserves_parent,
     rejection,
     validate_catalog,
@@ -164,6 +165,21 @@ class LocalModelTests(unittest.TestCase):
         for fmt in ("basalt", "strata", "ninfer"):
             repo = {"id": "x/y", "siblings": [f"model.{fmt}"]}
             self.assertEqual(detect_formats(repo), [fmt])
+
+    def test_logged_rows_are_never_reclassified_or_dropped(self) -> None:
+        def row(model_id, parent):
+            return build_rows([(parent, child(model_id, parent, tags=["gguf"], relation="quantized",
+                              card_data={"base_model_relation": "quantized"}))], PARENTS, set(), REGIONS, OVERRIDES)[0]
+
+        logged = [row("a/one", PARENTS[0]), row("b/two", PARENTS[0]), row("c/three", PARENTS[0])]
+        fresh = [row("a/one", PARENTS[2]), row("d/four", PARENTS[2])]
+        overrides = {**OVERRIDES, "exclude": {"c/three": "reviewed."}}
+        result = keep_logged(fresh, logged, PARENTS, set(), overrides)
+        self.assertEqual(
+            {r["modelId"]: r["parent_model_id"] for r in result},
+            {"a/one": PARENTS[0], "b/two": PARENTS[0], "d/four": PARENTS[2]},
+        )
+        self.assertNotIn("b/two", [r["modelId"] for r in keep_logged([], logged, PARENTS, {"b/two"}, overrides)])
 
     def test_admission_requires_official_publisher_or_lifetime_downloads(self) -> None:
         third_party = child("someone/Qwen3-8B-AWQ", "Qwen/Qwen3-8B", tags=["awq"], downloads=99_999)

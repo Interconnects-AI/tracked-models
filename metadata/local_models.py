@@ -434,6 +434,32 @@ def build_rows(
     return sorted(rows.values(), key=lambda row: (row["modelId"].casefold(), row["modelId"]))
 
 
+def keep_logged(rows: list[dict], logged: list[dict], parents: list[str], excluded: set[str], overrides: dict) -> list[dict]:
+    """Logged rows are final: later edits to a repository never reclassify or drop it.
+
+    Only our own decisions change one: an override, or a catalog change that makes
+    the repository tracked itself or its parent untracked.
+    """
+    canonical = {pid.casefold(): pid for pid in parents}
+    includes = {key.casefold() for key in overrides["include"]}
+    dropped = {key.casefold() for key in overrides["exclude"]} | {e.casefold() for e in excluded}
+    merged = {row["modelId"].casefold(): row for row in rows}
+    for row in logged:
+        key, parent = row["modelId"].casefold(), row["parent_model_id"].casefold()
+        if key in dropped or parent not in canonical or (key in includes and key in merged):
+            continue
+        kept = canonical_parent(canonical[parent], canonical)
+        merged[key] = {**row, "parent_model_id": kept}
+    return sorted(merged.values(), key=lambda row: (row["modelId"].casefold(), row["modelId"]))
+
+
+def read_logged(path: Path = CATALOG_PATH) -> list[dict]:
+    if not path.exists():
+        return []
+    with path.open(newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
 def write_catalog(rows: list[dict], path: Path = CATALOG_PATH) -> None:
     with path.open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=COLUMNS, lineterminator="\n")
@@ -583,7 +609,8 @@ def main(argv: list[str] | None = None) -> int:
         if not args.validate:
             overrides = load_overrides()
             candidates = fetch_candidates(parents, overrides)
-            write_catalog(build_rows(candidates, parents, set(tracked), regions, overrides), args.output)
+            rows = build_rows(candidates, parents, set(tracked), regions, overrides)
+            write_catalog(keep_logged(rows, read_logged(), parents, set(tracked), overrides), args.output)
         rows = validate_catalog(args.output, parents, tracked, regions)
     except CatalogError as exc:
         print(f"error: {exc}", file=sys.stderr)
