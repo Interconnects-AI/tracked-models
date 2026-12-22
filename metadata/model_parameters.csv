@@ -1821,3 +1821,19 @@ meta-models/Muse-Glimmer-1.5-30B,29.6,,false,Official model card reports approxi
 meta-models/Muse-Glimmer-1.5-30B-NVFP4,29.6,,false,Official model card reports approximately 29.6B including the vision encoder; checkpoint name rounds to 30B.
 mistralai/NemoChonk-Flash-422B-A24B-Preview,422.1,24.1,true,Total and active counts from the official model card.
 mistralai/NemoChonk-Nano-95B-A7B-Preview,95.2,6.7,true,Total and active counts from the official model card.
+ornith-ai/Ornith-1.0-9B,9,,false,Reported language-model scale from the official model card; excludes vision encoder.
+ornith-ai/Ornith-1.0-35B,35,3,true,Reported language-model scale from the official model card; excludes vision encoder. Active count inferred from the matching Qwen3.5 MoE configuration.
+ornith-ai/Ornith-1.0-35B-FP8,35,3,true,Reported language-model scale from the official model card; excludes vision encoder. Active count inferred from the matching Qwen3.5 MoE configuration.
+ornith-ai/Ornith-1.0-397B,397,17,true,Reported language-model scale from the official model card; excludes vision encoder. Active count inferred from the matching Qwen3.5 MoE configuration.
+ornith-ai/Ornith-1.0-397B-FP8,397,17,true,Reported language-model scale from the official model card; excludes vision encoder. Active count inferred from the matching Qwen3.5 MoE configuration.
+ornith-ai/Ornith-1.5-9B,9,,false,Reported language-model scale from the official model card; excludes vision encoder.
+ornith-ai/Ornith-1.5-9B-NVFP4,9,,false,Reported language-model scale from the official model card; excludes vision encoder.
+ornith-ai/Ornith-1.5-35B-A3B,35,3,true,Reported language-model scale from the official model card; excludes vision encoder. Active count from the card.
+ornith-ai/Ornith-1.5-35B-A3B-FP8,35,3,true,Reported language-model scale from the official model card; excludes vision encoder. Active count from the card.
+ornith-ai/Ornith-1.5-35B-A3B-NVFP4,35,3,true,Reported language-model scale from the official model card; excludes vision encoder. Active count from the card.
+ornith-ai/Ornith-1.5-122B,122,10,true,Reported language-model scale from the official model card; excludes vision encoder. Active count inferred from the matching Qwen3.5 MoE configuration.
+ornith-ai/Ornith-1.5-122B-FP8,122,10,true,Reported language-model scale from the official model card; excludes vision encoder. Active count inferred from the matching Qwen3.5 MoE configuration.
+ornith-ai/Ornith-1.5-122B-NVFP4,122,10,true,Reported language-model scale from the official model card; excludes vision encoder. Active count inferred from the matching Qwen3.5 MoE configuration.
+ornith-ai/Ornith-1.5-397B,397,17,true,Reported language-model scale from the official model card; excludes vision encoder. Active count inferred from the matching Qwen3.5 MoE configuration.
+ornith-ai/Ornith-1.5-397B-FP8,397,17,true,Reported language-model scale from the official model card; excludes vision encoder. Active count inferred from the matching Qwen3.5 MoE configuration.
+ornith-ai/Ornith-1.5-397B-NVFP4,397,17,true,Reported language-model scale from the official model card; excludes vision encoder. Active count inferred from the matching Qwen3.5 MoE configuration.

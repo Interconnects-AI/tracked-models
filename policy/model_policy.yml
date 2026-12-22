@@ -351,6 +351,12 @@ orgs:
     primary_family_patterns:
       - "^MinerU2\\.5-Pro(?:$|[-_])"
 
+  ornith-ai:
+    # DeepReinforce's Ornith series: Qwen3.5-based with continued pretraining.
+    # Reviewed as core despite the third-party base.
+    primary_family_patterns:
+      - "^Ornith-\\d+\\.\\d+-"
+
   poolside:
     primary_family_patterns:
       - "^Laguna-(?:M\\.1|XS\\.2|(?:S|XS)-2\\.1)(?:$|[-_])"

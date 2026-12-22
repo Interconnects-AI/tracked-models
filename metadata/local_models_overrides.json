@@ -1,5 +1,10 @@
 {
   "aliases": {
+    "deepreinforce-ai/Ornith-1.0-35B": "ornith-ai/Ornith-1.0-35B",
+    "deepreinforce-ai/Ornith-1.0-35B-FP8": "ornith-ai/Ornith-1.0-35B-FP8",
+    "deepreinforce-ai/Ornith-1.0-397B": "ornith-ai/Ornith-1.0-397B",
+    "deepreinforce-ai/Ornith-1.0-397B-FP8": "ornith-ai/Ornith-1.0-397B-FP8",
+    "deepreinforce-ai/Ornith-1.0-9B": "ornith-ai/Ornith-1.0-9B",
     "meta-llama/Meta-Llama-3.1-405B": "meta-llama/Llama-3.1-405B",
     "meta-llama/Meta-Llama-3.1-405B-FP8": "meta-llama/Llama-3.1-405B-FP8",
     "meta-llama/Meta-Llama-3.1-405B-Instruct": "meta-llama/Llama-3.1-405B-Instruct",
@@ -236,6 +241,24 @@
     },
     "openbmb/MiniCPM5-2B-MLX": {
       "parent": "openbmb/MiniCPM5-2B",
+      "formats": [
+        "mlx"
+      ]
+    },
+    "ornith-ai/Ornith-1.5-122B-MLX": {
+      "parent": "ornith-ai/Ornith-1.5-122B",
+      "formats": [
+        "mlx"
+      ]
+    },
+    "ornith-ai/Ornith-1.5-122B-MLX-4bit": {
+      "parent": "ornith-ai/Ornith-1.5-122B",
+      "formats": [
+        "mlx"
+      ]
+    },
+    "ornith-ai/Ornith-1.5-122B-MLX-8bit": {
+      "parent": "ornith-ai/Ornith-1.5-122B",
       "formats": [
         "mlx"
       ]

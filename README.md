@@ -214,6 +214,7 @@ Models intentionally excluded from tracking despite high download counts:
 
 ### 2026-12-22
 - Added Mistral 5 Nano and Flash previews (`mistralai/NemoChonk-Nano-95B-A7B-Preview`, `mistralai/NemoChonk-Flash-422B-A24B-Preview`) to `models.csv`. The sync had rejected them because Mistral's native format ships `params.json` instead of `config.json`; it now accepts either
+- Added Ornith (`ornith-ai`, by DeepReinforce) to `models.csv` as a core organization: 16 first-party Ornith-1.0 and 1.5 checkpoints, including FP8 and NVFP4 releases, with 30 local conversions in `local-models.csv`. Ornith builds on Qwen3.5 with further training; it is core by manual review. DFlash draft models stay excluded
 - Broader local-model coverage: new formats Basalt, NInfer and Strata; MTP, QAT and hardware-specific builds; cards listing several builds of one checkpoint (restores `antirez/deepseek-v4.1-flash-gguf`, dropped in the previous update; credited to `-1214`, which its card names for the current Q2 and MXFP4 downloads); and conversions by known converters that the Hub mislabels as fine-tunes or that declare no parent
 - Logged local rows are now final: the weekly run only adds repositories and no longer reclassifies or drops existing ones when their cards change
 - The weekly local-model PR lists downloads for added and removed repositories
