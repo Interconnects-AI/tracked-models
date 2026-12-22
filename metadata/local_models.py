@@ -468,7 +468,8 @@ def write_catalog(rows: list[dict], path: Path = CATALOG_PATH) -> None:
 
 
 def validate_catalog(
-    path: Path, parents: list[str], tracked: list[str], regions: dict[str, str]
+    path: Path, parents: list[str], tracked: list[str], regions: dict[str, str],
+    formats: tuple[str, ...] = FORMATS, formats_required: bool = True,
 ) -> list[dict]:
     with path.open(newline="") as handle:
         reader = csv.DictReader(handle)
@@ -495,8 +496,8 @@ def validate_catalog(
             if regions.get(row["parent_org"].casefold()) != row["parent_region"]
             else "",
             "unknown or unordered formats"
-            if not row["local_formats"]
-            or [f for f in FORMATS if f in row["local_formats"].split(";")]
+            if (formats_required or row["local_formats"])
+            and [f for f in formats if f in row["local_formats"].split(";")]
             != row["local_formats"].split(";")
             else "",
             "bad created_at" if row["created_at"] and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", row["created_at"]) else "",
@@ -523,24 +524,23 @@ def _to_dict(info) -> dict:
     }
 
 
-def fetch_candidates(parents: list[str], overrides: dict) -> list[tuple[str, dict]]:
-    """Quantized children of each parent (and its renamed aliases), plus
-    first-party repositories named as conversions of a parent."""
-    import logging
+LISTING_FIELDS = ("tags", "library_name", "downloadsAllTime", "createdAt", "cardData")
 
-    from huggingface_hub import HfApi
-    from huggingface_hub.errors import HfHubHTTPError
 
-    logging.getLogger("huggingface_hub").setLevel(logging.ERROR)  # malformed model-index noise
-    api = HfApi()
-    expand = ["tags", "library_name", "downloadsAllTime", "createdAt", "cardData"]
-    names = {parent: [parent] for parent in parents}
-    canonical = {pid.casefold(): pid for pid in parents}
-    for alias, target in overrides["aliases"].items():
-        if target.casefold() in canonical:
-            names[canonical[target.casefold()]].append(alias)
-    def patient(call):
-        """Wait out the Hub's five-minute rate-limit windows."""
+class Hub:
+    """Hugging Face reads that wait out the Hub's five-minute rate-limit windows."""
+
+    def __init__(self) -> None:
+        import logging
+
+        from huggingface_hub import HfApi
+
+        logging.getLogger("huggingface_hub").setLevel(logging.ERROR)  # malformed model-index noise
+        self.api = HfApi()
+
+    def _patient(self, call):
+        from huggingface_hub.errors import HfHubHTTPError
+
         for attempt in range(12):
             try:
                 return call()
@@ -550,12 +550,23 @@ def fetch_candidates(parents: list[str], overrides: dict) -> list[tuple[str, dic
                 print("  rate limited; waiting a minute", file=sys.stderr)
                 time.sleep(60)
 
-    def listing(**query) -> list:
-        return patient(lambda: list(api.list_models(expand=expand, **query)))
+    def listing(self, **query) -> list:
+        return self._patient(lambda: list(self.api.list_models(expand=list(LISTING_FIELDS), **query)))
 
-    def details(model_id: str, fields: list[str]) -> dict:
-        return _to_dict(patient(lambda: api.model_info(model_id, expand=fields)))
+    def details(self, model_id: str, *extra: str) -> dict:
+        return _to_dict(self._patient(lambda: self.api.model_info(model_id, expand=[*LISTING_FIELDS, *extra])))
 
+
+def fetch_candidates(parents: list[str], overrides: dict) -> list[tuple[str, dict]]:
+    """Quantized children of each parent (and its renamed aliases), plus
+    first-party repositories named as conversions of a parent."""
+    hub = Hub()
+    listing = hub.listing
+    names = {parent: [parent] for parent in parents}
+    canonical = {pid.casefold(): pid for pid in parents}
+    for alias, target in overrides["aliases"].items():
+        if target.casefold() in canonical:
+            names[canonical[target.casefold()]].append(alias)
     candidates = []
     for index, parent in enumerate(parents, start=1):
         for name in names[parent]:
@@ -594,7 +605,7 @@ def fetch_candidates(parents: list[str], overrides: dict) -> list[tuple[str, dic
                 candidates.append((best_parent(info.id, matches), model))
     # Reviewed includes may lack the quantized tag; fetch them directly.
     for model_id in overrides["include"]:
-        candidates.append(("", details(model_id, expand)))
+        candidates.append(("", hub.details(model_id)))
     # Tags miss some formats (EXL3, ONNX, quant configs); look closer only at
     # repositories that would otherwise be admitted. Logged rows are final.
     logged = {row["modelId"].casefold() for row in read_logged()}
@@ -602,7 +613,7 @@ def fetch_candidates(parents: list[str], overrides: dict) -> list[tuple[str, dic
         if model["id"].casefold() in logged:
             continue
         if parent and not detect_formats(model) and admitted(model, parent):
-            candidates[position] = (parent, details(model["id"], [*expand, "config", "siblings"]))
+            candidates[position] = (parent, hub.details(model["id"], "config", "siblings"))
     return candidates
 
 

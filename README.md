@@ -47,11 +47,30 @@ reclassify or remove it; only a reviewed override or a change to our own model l
 [`metadata/local_models_overrides.json`](metadata/local_models_overrides.json)
 holds reviewed exceptions: repository renames, conversions the Hub doesn't tag
 or that are manually added below the download floor (reviewed includes skip it),
-and modified descendants that look like conversions. The **Sync local model
-conversions** workflow regenerates the list every Tuesday, the day after the
+and modified descendants that look like conversions. The **Sync local and
+uncensored models** workflow regenerates the list every Tuesday, the day after the
 model sync, and opens a review PR listing added and removed repositories. To
 regenerate it by hand, run `uv run metadata/local_models.py` (it needs `HF_TOKEN`
 for rate limits); CI runs `python metadata/local_models.py --validate`.
+
+### `uncensored-models.csv` (uncensored derivatives)
+
+Community derivatives of `models.csv` checkpoints with the refusals removed
+("abliterated", "uncensored", "heretic" and similar). The weights are modified, so
+they are different models: `local-models.csv` excludes them, the lists never
+overlap, and they count toward none of the main or local totals.
+
+A repository is included when its name or author tags carry one of those markers,
+it has at least 100K lifetime downloads, and its declared base models (followed up
+to five levels, with the name as a fallback) lead to one `models.csv` parent. Full
+weights and quantized copies are both listed; an empty `local_formats` means full
+weights. Fine-tunes and merges count if they carry the marker. Text encoders for
+image or video generators, adapters and steering vectors do not. Downloads are
+credited to the original model maker, and rows are final once logged, as in
+`local-models.csv`.
+[`metadata/uncensored_models_overrides.json`](metadata/uncensored_models_overrides.json)
+holds reviewed exceptions. The Tuesday local-models workflow updates this list in
+the same review PR. To update it by hand, run `uv run metadata/uncensored_models.py`.
 
 ### `arxiv_models.csv` (research-paper mentions)
 
@@ -108,6 +127,7 @@ Curated, project-neutral model metadata for reuse across analysis projects:
 - `validate_model_parameters.py`: validator for `model_parameters.csv`.
 - `organization_regions.csv`: canonical ATOM region buckets for exact Hugging Face organization namespaces, including explicit `unknown` classifications.
 - `local_models.py`, `local_models_overrides.json`: generator, validator, and reviewed exceptions for `local-models.csv`.
+- `uncensored_models.py`, `uncensored_models_overrides.json`: the same for `uncensored-models.csv`.
 - `release_date_corrections.csv`: public release-date corrections for models whose Hugging Face `created_at` differs from the actual release date.
 
 Legacy values remain usable and are labeled `Legacy data; not recently
@@ -167,6 +187,9 @@ curl -s https://raw.githubusercontent.com/Interconnects-AI/tracked-models/main/e
 # Fetch local conversions (a separate cohort; do not add to main totals)
 curl -s https://raw.githubusercontent.com/Interconnects-AI/tracked-models/main/local-models.csv
 
+# Fetch uncensored derivatives (also separate)
+curl -s https://raw.githubusercontent.com/Interconnects-AI/tracked-models/main/uncensored-models.csv
+
 # Get just the model IDs from primary list
 curl -s https://raw.githubusercontent.com/Interconnects-AI/tracked-models/main/models.csv | tail -n +2 | cut -d',' -f3
 ```
@@ -218,6 +241,7 @@ Models intentionally excluded from tracking despite high download counts:
 - Broader local-model coverage: new formats Basalt, NInfer and Strata; MTP, QAT and hardware-specific builds; cards listing several builds of one checkpoint (restores `antirez/deepseek-v4.1-flash-gguf`, dropped in the previous update; credited to `-1214`, which its card names for the current Q2 and MXFP4 downloads); and conversions by known converters that the Hub mislabels as fine-tunes or that declare no parent
 - Logged local rows are now final: the weekly run only adds repositories and no longer reclassifies or drops existing ones when their cards change
 - The weekly local-model PR lists downloads for added and removed repositories
+- Added `uncensored-models.csv`: 577 uncensored or abliterated derivatives of 115 `models.csv` checkpoints with over 100K downloads each, plus its generator, validator and reviewed overrides. It is a separate list, outside the main and local totals, and updates with the weekly local-model PR
 
 ### 2026-12-21
 - Weekly Hugging Face sync, with manual review

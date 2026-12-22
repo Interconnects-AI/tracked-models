@@ -21,6 +21,10 @@ on:
       - "metadata/local_models.py"
       - "metadata/local_models_overrides.json"
       - "metadata/test_local_models.py"
+      - "uncensored-models.csv"
+      - "metadata/uncensored_models.py"
+      - "metadata/uncensored_models_overrides.json"
+      - "metadata/test_uncensored_models.py"
       - ".github/workflows/validate-metadata.yml"
   push:
     branches:
@@ -43,6 +47,10 @@ on:
       - "metadata/local_models.py"
       - "metadata/local_models_overrides.json"
       - "metadata/test_local_models.py"
+      - "uncensored-models.csv"
+      - "metadata/uncensored_models.py"
+      - "metadata/uncensored_models_overrides.json"
+      - "metadata/test_uncensored_models.py"
       - ".github/workflows/validate-metadata.yml"
 
 permissions:
@@ -107,3 +115,9 @@ jobs:
 
       - name: Test local model conversion rules
         run: python -m unittest metadata/test_local_models.py
+
+      - name: Validate uncensored models
+        run: python metadata/uncensored_models.py --validate
+
+      - name: Test uncensored model rules
+        run: python -m unittest metadata/test_uncensored_models.py

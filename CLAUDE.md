@@ -105,6 +105,7 @@ def add_models(original, additions):
 - **No T5Gemma variants**: Disproportionate download counts relative to real-world impact
 - **No Decision models**: Checkpoints with a `Decision` name segment (Nemotron-3.5-Decision, Intern-/Sage-Decision, WeMM-Decision, ...) are specialized decision/routing fine-tunes with outsized download counts; they are excluded from both lists
 - **No ExecuTorch exports**: They are on-device format conversions, like GGUF or LiteRT, and belong in `local-models.csv` (format `executorch`)
+- **No uncensored or abliterated derivatives**: They are modified models and belong in `uncensored-models.csv`, never in `models.csv`, `extra_models.csv` or `local-models.csv`
 
 ## Checking Model Eligibility
 
