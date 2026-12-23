@@ -1837,3 +1837,15 @@ ornith-ai/Ornith-1.5-122B-NVFP4,122,10,true,Reported language-model scale from t
 ornith-ai/Ornith-1.5-397B,397,17,true,Reported language-model scale from the official model card; excludes vision encoder. Active count inferred from the matching Qwen3.5 MoE configuration.
 ornith-ai/Ornith-1.5-397B-FP8,397,17,true,Reported language-model scale from the official model card; excludes vision encoder. Active count inferred from the matching Qwen3.5 MoE configuration.
 ornith-ai/Ornith-1.5-397B-NVFP4,397,17,true,Reported language-model scale from the official model card; excludes vision encoder. Active count inferred from the matching Qwen3.5 MoE configuration.
+Cloudflare/clairic,27,,,Rounded multimodal model size reported by Cloudflare.
+Cloudflare/clef,27,,,Rounded multimodal model size reported by Cloudflare.
+GeneralReasoning/Relic-Y2K-20B-Chat,20,,false,Reported dense decoder-only model size.
+OVHaiLLM/Olala-v1.0-mini-7A1B,6.8,1,true,Approximately 1B active per token.
+baidu/Unlimited-SVG,3,0.5,true,Paper reports a 3B MoE decoder with approximately 0.5B active per token.
+black-forest-labs/flung-8b,9,,,Includes embeddings; 7.9B without embeddings.
+ibm-granite/granite-docling-v2-2b,2.48,,,Excludes speculative MTP heads included in the 2.68B checkpoint.
+ibm-granite/granite-vision-5.0-4b,4,,,Includes the 3.4B language model plus 0.6B for the vision encoder and projectors.
+inception42/Jais-3-32B,32,32,false,Official comparison table reports 32B total and activated.
+nvidia/NVIDIA-NemotronLabs-AI-for-Media-Sports-Basketball,31,3,true,Reported hybrid MoE backbone size; approximately 3B active per token.
+sensenova/SenseNova-Loop-9B,9,,,Approximate total; repeated execution of shared layers does not add parameters.
+tencent/Hy-MT3-30B-A3B,30,3,true,Reported translation model size and activated count.
