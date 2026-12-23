@@ -1847,6 +1847,5 @@ ibm-granite/granite-docling-v2-2b,2.48,,,Excludes speculative MTP heads included
 ibm-granite/granite-vision-5.0-4b,4,,,Includes the 3.4B language model plus 0.6B for the vision encoder and projectors.
 inception42/Jais-3-32B,32,32,false,Official comparison table reports 32B total and activated.
 nvidia/NVIDIA-NemotronLabs-AI-for-Media-Sports-Basketball,31,3,true,Reported hybrid MoE backbone size; approximately 3B active per token.
-perplexity-ai/pplx-decider-v1.1-27b,27,,,Nominal 27B size from the published checkpoint name.
 sensenova/SenseNova-Loop-9B,9,,,Approximate total; repeated execution of shared layers does not add parameters.
 tencent/Hy-MT3-30B-A3B,30,3,true,Reported translation model size and activated count.
