@@ -137,13 +137,19 @@ IFM,K2-Horizon-7B,IFM/K2-Horizon-7B
 IFM,K2-Horizon-7B-FP8,IFM/K2-Horizon-7B-FP8
 IFM,K2-Horizon-MoVA-36B-A4B,IFM/K2-Horizon-MoVA-36B-A4B
 IFM,K2-Horizon-MoVA-36B-A4B-FP8,IFM/K2-Horizon-MoVA-36B-A4B-FP8
+inclusionAI,Agent-Venus-125BA6B,inclusionAI/Agent-Venus-125BA6B
+inclusionAI,Agent-Venus-35BA3B,inclusionAI/Agent-Venus-35BA3B
 inclusionAI,Duo-1.0-causal-base,inclusionAI/Duo-1.0-causal-base
 inclusionAI,Duo-1.0-distill-quant,inclusionAI/Duo-1.0-distill-quant
 inclusionAI,Duo-1.2-causal-base,inclusionAI/Duo-1.2-causal-base
+inclusionAI,finerich_27B,inclusionAI/finerich_27B
+inclusionAI,finerich_4B,inclusionAI/finerich_4B
+inclusionAI,finerich_8B,inclusionAI/finerich_8B
 inclusionAI,LingSante-3.1-air-VL,inclusionAI/LingSante-3.1-air-VL
 inclusionAI,LingSante-3.1-air-VL-MXFP4,inclusionAI/LingSante-3.1-air-VL-MXFP4
 inclusionAI,LingSante-3.1-flash,inclusionAI/LingSante-3.1-flash
 inclusionAI,LingSante-3.1-flash-MXFP4,inclusionAI/LingSante-3.1-flash-MXFP4
+inclusionAI,LingSante-Pulse-RefineICL-2,inclusionAI/LingSante-Pulse-RefineICL-2
 inclusionAI,SingVL_S1_27B,inclusionAI/SingVL_S1_27B
 inclusionAI,ZwZ2-27B-Qwen3.8,inclusionAI/ZwZ2-27B-Qwen3.8
 InfiX-ai,InfiX-V1-base,InfiX-ai/InfiX-V1-base
@@ -151,6 +157,8 @@ InfiX-ai,InfiX-V1-preview,InfiX-ai/InfiX-V1-preview
 internlm,Sage-Evolve-35B,internlm/Sage-Evolve-35B
 internlm,Sage-Interaction,internlm/Sage-Interaction
 internlm,Sage-Med-Preview,internlm/Sage-Med-Preview
+internlm,Sage-NCP-Preview-9B-Base,internlm/Sage-NCP-Preview-9B-Base
+internlm,Sage-NCP-Preview-9B-Instruct,internlm/Sage-NCP-Preview-9B-Instruct
 LGAI-EXAONE,EXAONE-3.0-7.8B-Instruct,LGAI-EXAONE/EXAONE-3.0-7.8B-Instruct
 LGAI-EXAONE,EXAONE-3.5-2.4B-Instruct,LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct
 LGAI-EXAONE,EXAONE-3.5-32B-Instruct,LGAI-EXAONE/EXAONE-3.5-32B-Instruct
@@ -195,6 +203,8 @@ llm-jp,llm-jp-4.1-8b-thinking,llm-jp/llm-jp-4.1-8b-thinking
 llm-jp,llm-jp-4.1-8b-thinking-eagle3,llm-jp/llm-jp-4.1-8b-thinking-eagle3
 llm-jp,llm-jp-4.1-8b-thinking-interleaved-sft,llm-jp/llm-jp-4.1-8b-thinking-interleaved-sft
 llm-jp,llm-jp-4.1-8b-thinking-sft,llm-jp/llm-jp-4.1-8b-thinking-sft
+llm-jp,llm-jp-4.2-8b-thinking,llm-jp/llm-jp-4.2-8b-thinking
+llm-jp,llm-jp-4.2-8b-thinking-FP8,llm-jp/llm-jp-4.2-8b-thinking-FP8
 marin-community,marin-32b-base,marin-community/marin-32b-base
 marin-community,marin-8b-base,marin-community/marin-8b-base
 marin-community,marin-8b-instruct,marin-community/marin-8b-instruct
@@ -252,6 +262,8 @@ nvidia,NVIDIA-Nemotron-Labs-3-Puzzle-75B-A9B-NVFP4,nvidia/NVIDIA-Nemotron-Labs-3
 nvidia,NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16,nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16
 nvidia,NVIDIA-Nemotron-Labs-Dory1.0-4B-MXFP8,nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-MXFP8
 nvidia,NVIDIA-Nemotron-Labs-Dory1.0-4B-NVFP4,nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-NVFP4
+nvidia,NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16,nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16
+nvidia,NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4,nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4
 nvidia,NVIDIA-Nemotron-Labs-Teacher-Chat,nvidia/NVIDIA-Nemotron-Labs-Teacher-Chat
 nvidia,NVIDIA-Nemotron-Labs-Teacher-Competition-Coding,nvidia/NVIDIA-Nemotron-Labs-Teacher-Competition-Coding
 nvidia,NVIDIA-Nemotron-Labs-Teacher-General-Reasoning,nvidia/NVIDIA-Nemotron-Labs-Teacher-General-Reasoning

@@ -235,6 +235,11 @@ Models intentionally excluded from tracking despite high download counts:
 
 ## Changelog
 
+### 2026-12-28
+- Weekly Hugging Face sync
+- Added 5 models to `models.csv` with parameter metadata: Ling-3.3-flash, Hy4.1-flash and three GLM-5.4 releases. Tencent Hy releases with dotted versions now match the primary family rule.
+- Added 12 models to `extra_models.csv`: Agent-Venus, FineRich, LingSante, Sage-NCP Base and Instruct, LLM-jp 4.2 Thinking and FP8, and NVIDIA Dory2.0.
+
 ### 2026-12-22
 - Added Mistral 5 Nano and Flash previews (`mistralai/NemoChonk-Nano-95B-A7B-Preview`, `mistralai/NemoChonk-Flash-422B-A24B-Preview`) to `models.csv`. The sync had rejected them because Mistral's native format ships `params.json` instead of `config.json`; it now accepts either
 - Added Ornith (`ornith-ai`, by DeepReinforce) to `models.csv` as a core organization: 16 first-party Ornith-1.0 and 1.5 checkpoints, including FP8 and NVFP4 releases, with 30 local conversions in `local-models.csv`. Ornith builds on Qwen3.5 with further training; it is core by manual review. DFlash draft models stay excluded

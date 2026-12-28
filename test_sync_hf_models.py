@@ -174,6 +174,17 @@ class ManualReviewOrderingTests(unittest.TestCase):
             sync_hf_models.classify_model(nvidia_mimo, policy, set()).bucket, "reject"
         )
 
+    def test_tencent_hy_numeric_releases(self):
+        policy = yaml.safe_load(Path("policy/model_policy.yml").read_text())
+        for name in ("Hy4", "Hy4.1-flash", "Hy4.2-flash-FP8", "Hy5.1", "Hy4.1-Decision", "Hy4X"):
+            model = SimpleNamespace(
+                id=f"tencent/{name}", tags=["image-text-to-text"],
+                pipeline_tag="image-text-to-text", downloads=500_000,
+                siblings=[SimpleNamespace(rfilename=f) for f in ("config.json", "model.safetensors")],
+            )
+            result = sync_hf_models.classify_model(model, policy, set())
+            self.assertEqual(result.bucket == "primary", name not in ("Hy4.1-Decision", "Hy4X"), name)
+
     def test_bf16_precision_sibling_of_tracked_model_auto_adds_even_when_untagged(self):
         policy = yaml.safe_load(
             (sync_hf_models.REPO_ROOT / "policy" / "model_policy.yml").read_text()
