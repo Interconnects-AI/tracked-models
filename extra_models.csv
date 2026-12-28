@@ -144,6 +144,7 @@ inclusionAI,LingSante-3.1-air-VL,inclusionAI/LingSante-3.1-air-VL
 inclusionAI,LingSante-3.1-air-VL-MXFP4,inclusionAI/LingSante-3.1-air-VL-MXFP4
 inclusionAI,LingSante-3.1-flash,inclusionAI/LingSante-3.1-flash
 inclusionAI,LingSante-3.1-flash-MXFP4,inclusionAI/LingSante-3.1-flash-MXFP4
+inclusionAI,LingSante-Pulse-RefineICL-2,inclusionAI/LingSante-Pulse-RefineICL-2
 inclusionAI,SingVL_S1_27B,inclusionAI/SingVL_S1_27B
 inclusionAI,ZwZ2-27B-Qwen3.8,inclusionAI/ZwZ2-27B-Qwen3.8
 InfiX-ai,InfiX-V1-base,InfiX-ai/InfiX-V1-base
@@ -252,6 +253,8 @@ nvidia,NVIDIA-Nemotron-Labs-3-Puzzle-75B-A9B-NVFP4,nvidia/NVIDIA-Nemotron-Labs-3
 nvidia,NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16,nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16
 nvidia,NVIDIA-Nemotron-Labs-Dory1.0-4B-MXFP8,nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-MXFP8
 nvidia,NVIDIA-Nemotron-Labs-Dory1.0-4B-NVFP4,nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-NVFP4
+nvidia,NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16,nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16
+nvidia,NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4,nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4
 nvidia,NVIDIA-Nemotron-Labs-Teacher-Chat,nvidia/NVIDIA-Nemotron-Labs-Teacher-Chat
 nvidia,NVIDIA-Nemotron-Labs-Teacher-Competition-Coding,nvidia/NVIDIA-Nemotron-Labs-Teacher-Competition-Coding
 nvidia,NVIDIA-Nemotron-Labs-Teacher-General-Reasoning,nvidia/NVIDIA-Nemotron-Labs-Teacher-General-Reasoning

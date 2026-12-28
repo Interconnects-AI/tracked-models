@@ -628,6 +628,7 @@ inclusionAI,Ling-3.1-flash-1019,inclusionAI/Ling-3.1-flash-1019
 inclusionAI,Ling-3.1-flash-base,inclusionAI/Ling-3.1-flash-base
 inclusionAI,Ling-3.2-air,inclusionAI/Ling-3.2-air
 inclusionAI,Ling-3.2-flash,inclusionAI/Ling-3.2-flash
+inclusionAI,Ling-3.3-flash,inclusionAI/Ling-3.3-flash
 inclusionAI,Ling-Coder-lite,inclusionAI/Ling-Coder-lite
 inclusionAI,Ling-Coder-lite-base,inclusionAI/Ling-Coder-lite-base
 inclusionAI,Ling-flash-2.0,inclusionAI/Ling-flash-2.0
@@ -1886,6 +1887,9 @@ zai-org,GLM-5.3,zai-org/GLM-5.3
 zai-org,GLM-5.3-BF16,zai-org/GLM-5.3-BF16
 zai-org,GLM-5.3-Flash,zai-org/GLM-5.3-Flash
 zai-org,GLM-5.3-Flash-BF16,zai-org/GLM-5.3-Flash-BF16
+zai-org,GLM-5.4,zai-org/GLM-5.4
+zai-org,GLM-5.4-BF16,zai-org/GLM-5.4-BF16
+zai-org,GLM-5.4-FP8,zai-org/GLM-5.4-FP8
 zai-org,glm-edge-1.5b-chat,zai-org/glm-edge-1.5b-chat
 zai-org,glm-edge-4b-chat,zai-org/glm-edge-4b-chat
 zai-org,glm-edge-v-2b,zai-org/glm-edge-v-2b

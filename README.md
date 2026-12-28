@@ -235,6 +235,12 @@ Models intentionally excluded from tracking despite high download counts:
 
 ## Changelog
 
+### 2026-12-28
+- Weekly Hugging Face sync
+- Added 4 models to `models.csv`: inclusionAI, zai-org
+- Added 3 models to `extra_models.csv`: inclusionAI, nvidia
+- 273 candidates rejected, 39 left for manual review
+
 ### 2026-12-22
 - Added Mistral 5 Nano and Flash previews (`mistralai/NemoChonk-Nano-95B-A7B-Preview`, `mistralai/NemoChonk-Flash-422B-A24B-Preview`) to `models.csv`. The sync had rejected them because Mistral's native format ships `params.json` instead of `config.json`; it now accepts either
 - Added Ornith (`ornith-ai`, by DeepReinforce) to `models.csv` as a core organization: 16 first-party Ornith-1.0 and 1.5 checkpoints, including FP8 and NVFP4 releases, with 30 local conversions in `local-models.csv`. Ornith builds on Qwen3.5 with further training; it is core by manual review. DFlash draft models stay excluded
