@@ -378,7 +378,7 @@ orgs:
 
   tencent:
     primary_family_patterns:
-      - "^Hy\\d(?:$|[-_])"
+      - "^Hy\\d+(?:\\.\\d+)?(?:$|[-_])"
       - "^Sequential-Hidden-Decoding(?:$|[-_])"
 
     extra_family_patterns:

@@ -237,9 +237,8 @@ Models intentionally excluded from tracking despite high download counts:
 
 ### 2026-12-28
 - Weekly Hugging Face sync
-- Added 4 models to `models.csv`: inclusionAI, zai-org
-- Added 3 models to `extra_models.csv`: inclusionAI, nvidia
-- 273 candidates rejected, 39 left for manual review
+- Added 5 models to `models.csv` with parameter metadata: Ling-3.3-flash, Hy4.1-flash and three GLM-5.4 releases. Tencent Hy releases with dotted versions now match the primary family rule.
+- Added 12 models to `extra_models.csv`: Agent-Venus, FineRich, LingSante, Sage-NCP Base and Instruct, LLM-jp 4.2 Thinking and FP8, and NVIDIA Dory2.0.
 
 ### 2026-12-22
 - Added Mistral 5 Nano and Flash previews (`mistralai/NemoChonk-Nano-95B-A7B-Preview`, `mistralai/NemoChonk-Flash-422B-A24B-Preview`) to `models.csv`. The sync had rejected them because Mistral's native format ships `params.json` instead of `config.json`; it now accepts either
