@@ -29,10 +29,8 @@
     }
   },
   "exclude": {
-    "pengsonal/DeepSeek-V4-All-Devices-GGUF": "Hosts both Qwen3.5 4B and 9B distills; no single parent.",
     "prithivMLmods/Qwen3.5-9B-Uncensored-ComfyUI": "ComfyUI text encoder, not a standalone language model.",
     "TechnoBaptist/Qwen-Image-2.1-Turbo-Uncensored-GGUF": "Text encoder for Qwen Image, not a standalone language model.",
-    "Yanyun233/Qwen4-35B-A3B-Pi-Agent-v5-Mixed-GGUF": "Standard and uncensored weights share one repository; downloads cannot be separated.",
     "AtomicChat/FLUX-3-Image-Klein-pup-Uncensored-GGUF": "prompt upsampler for an image generator, not a standalone LLM",
     "AtomicChat/FLUX-3-Image-Klein-TE-Uncensored-GGUF": "text encoder for an image or video generator, not a standalone LLM",
     "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF": "text encoder for an image or video generator, not a standalone LLM",
