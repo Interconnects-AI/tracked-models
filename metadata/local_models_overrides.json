@@ -322,6 +322,7 @@
     }
   },
   "exclude": {
+    "hiru2005/Sync-shared": "Shared non-expert tensors and tokenizer for separate packs, not a standalone conversion.",
     "006aman/Bharat-Model-V1": "finetune: Publisher describes a custom Mistral fine-tune on 15,001 instruction pairs before GGUF export.",
     "0xSero/deepseek-v4-flash-0731-spark": "pruned: Publisher describes REAP pruning and routed-expert compaction before EXL3 quantization; Classify this local descendant as pruned.",
     "0xSero/DeepSeek-V4-Flash-Spark-GGUF": "pruned: Publisher states the GGUF is produced from a REAP-pruned Spark lineage, despite the original checkpoint in base metadata.",
