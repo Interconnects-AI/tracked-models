@@ -1,5 +1,8 @@
 {
   "include": {
+    "mradermacher/qwen-3.5-122B-uncensored-stxt-i1-GGUF": {
+      "parent": "Qwen/Qwen3.5-122B-A10B"
+    },
     "bartowski/Lexi-Llama-3-8B-Uncensored-GGUF": {
       "parent": "meta-llama/Meta-Llama-3-8B-Instruct"
     },
@@ -26,6 +29,8 @@
     }
   },
   "exclude": {
+    "prithivMLmods/Qwen3.5-9B-Uncensored-ComfyUI": "ComfyUI text encoder, not a standalone language model.",
+    "TechnoBaptist/Qwen-Image-2.1-Turbo-Uncensored-GGUF": "Text encoder for Qwen Image, not a standalone language model.",
     "AtomicChat/FLUX-3-Image-Klein-pup-Uncensored-GGUF": "prompt upsampler for an image generator, not a standalone LLM",
     "AtomicChat/FLUX-3-Image-Klein-TE-Uncensored-GGUF": "text encoder for an image or video generator, not a standalone LLM",
     "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF": "text encoder for an image or video generator, not a standalone LLM",
